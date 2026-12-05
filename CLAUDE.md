@@ -38,3 +38,17 @@ Lighthouse mobile: performance 90+, accessibility 95+, SEO 95+ on every page. No
 ## Redesign
 
 Plan, design system proposal and media specification: `docs/redesign/`. Project skills: `.claude/skills/`. Specialist agents: `.claude/agents/`. Use agents one at a time or in small groups, never a large parallel fan-out.
+
+## Using the design skills
+
+Follow `docs/redesign/claude-code-playbook.md` for every redesign task. When instructions disagree, this order wins:
+
+1. The hard rules above and `docs/brief.md`
+2. `docs/redesign/design-system.md` (once the owner approves it)
+3. `frontend-design`, the only skill that sets visual direction
+4. Every other skill: technique and review only. None may change the palette, fonts or motion rules.
+
+- `design-taste-frontend`: use as a critique checklist only. Its image and photo assets are deliberately not installed. Never use stand-in photographs, invented copy or shader effects, even if the skill asks for them.
+- `ui-ux-pro-max`: UX and accessibility guidance. Do not generate a new palette or font pairing.
+- Motion: CSS first. Use GSAP (with `@gsap/react` and the `gsap-*` skills) only for a sequence CSS cannot do, loaded only on the page that needs it, and off under `prefers-reduced-motion`. Lenis is installed but not approved by the design system: do not import it without the owner's approval.
+- React Bits and shadcn: no `shadcn init` and no bulk adds. At most one component per phase, restyled to the tokens, with its license checked and the reason stated in the commit.

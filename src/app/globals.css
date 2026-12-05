@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Keep Claude Code skills and docs out of Tailwind's class scan. */
+@source not "../../.claude";
+@source not "../../docs";
+
 /* Elevated Acres design tokens. Documented in DESIGN.md and shown at /design-system. */
 @theme {
   /* Brand colours, from the society's logo */
