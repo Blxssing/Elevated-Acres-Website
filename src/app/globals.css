@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Elevated Acres design tokens. Documented in DESIGN.md and shown at /design-system. */
+@theme {
+  /* Brand colours, from the society's logo */
+  --color-brand-green: #1c6605;
+  --color-brand-maroon: #990100;
+  --color-gold-dark: #cb801a;
+  --color-gold-light: #fef9b7;
+
+  /* Supporting colours */
+  --color-green-deep: #123f04;
+  --color-green-night: #0e2a05;
+  --color-ink: #1a2316;
+  --color-muted: #4a5442;
+  --color-mist: #f1f5ec;
+  --color-line: #d5e0cc;
+
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+
+  --radius-plot: 6px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+    letter-spacing: -0.005em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand-maroon);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold-light);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Gold, as in the logo: dark-light-dark sheen. Text on it must be green-night (4.9:1 at
+     the dark end). Never put gold text on white (3.2:1). */
+  .bg-gold {
+    background-image: linear-gradient(
+      105deg,
+      var(--color-gold-dark) 0%,
+      #f2d98a 45%,
+      var(--color-gold-light) 62%,
+      var(--color-gold-dark) 100%
+    );
+  }
+
+  .type-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.75rem, 7vw + 1rem, 5.25rem);
+    line-height: 0.95;
+  }
+  .type-h2 {
+    font-size: clamp(2rem, 3vw + 1.25rem, 3.25rem);
+    line-height: 1;
+  }
+  .type-h3 {
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .type-lead {
+    font-size: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
+    line-height: 1.5;
+  }
+
+  /* The one orchestrated motion: the highlighted plot's boundary is surveyed in on load. */
+  .survey-draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: survey-draw 1.6s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  }
+  .survey-beacon {
+    opacity: 0;
+    animation: beacon-in 0.4s forwards;
+  }
+}
+
+@keyframes survey-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes beacon-in {
+  to {
+    opacity: 1;
+  }
+}
