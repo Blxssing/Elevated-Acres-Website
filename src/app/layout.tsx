@@ -1,21 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Barlow, Barlow_Condensed } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-// Barlow Condensed echoes the condensed lettering in the society's logo; Barlow is its
-// regular-width partner for body text. Both are self-hosted by next/font at build time.
-const barlow = Barlow({
+// Fraunces (display) and Instrument Sans (text and UI), self-hosted by next/font at build
+// time. Only the two Fraunces weights in use (400, 500), without the optical-size axis:
+// that axis more than doubled the preloaded file and pushed mobile LCP past budget.
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-fraunces",
+});
+const instrument = Instrument_Sans({
   subsets: ["latin"],
   weight: ["400", "600"],
   display: "swap",
-  variable: "--font-barlow",
-});
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["600"],
-  display: "swap",
-  variable: "--font-barlow-condensed",
+  variable: "--font-instrument",
 });
 
 // The site's own address, for canonical links and share images. NEXT_PUBLIC_SITE_URL wins
@@ -51,14 +52,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1c6605",
+  themeColor: "#12301a",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-KE" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang="en-KE" className={`${fraunces.variable} ${instrument.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

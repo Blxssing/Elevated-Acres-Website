@@ -11,7 +11,7 @@ export function ProjectMap({ project }: { project: Project }) {
   const c = project.coordinates;
   return (
     <div className="overflow-hidden rounded-[var(--radius-plot)] border border-line">
-      <div className="relative aspect-[16/9] bg-brand-green">
+      <div className="relative aspect-[16/9] bg-forest-900">
         <SurveyPlan className="absolute inset-0 h-full w-full" />
         {!c && (
           <p className="absolute inset-x-3 bottom-3 rounded-sm bg-white/95 px-3 py-2 text-[0.9375rem] leading-snug text-brand-maroon">

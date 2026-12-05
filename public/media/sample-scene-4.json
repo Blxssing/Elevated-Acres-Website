@@ -1,0 +1,17 @@
+{
+  "src": "/media/sample-scene-4-1600.webp",
+  "alt": "Sample illustration 4",
+  "width": 1600,
+  "height": 1067,
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcSet": "/media/sample-scene-4-1600.avif 1600w, /media/sample-scene-4-800.avif 800w"
+    },
+    {
+      "type": "image/webp",
+      "srcSet": "/media/sample-scene-4-1600.webp 1600w, /media/sample-scene-4-800.webp 800w"
+    }
+  ],
+  "source": "sample"
+}

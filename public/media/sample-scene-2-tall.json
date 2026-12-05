@@ -1,0 +1,17 @@
+{
+  "src": "/media/sample-scene-2-tall-800.webp",
+  "alt": "Sample illustration",
+  "width": 800,
+  "height": 1000,
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcSet": "/media/sample-scene-2-tall-800.avif 800w, /media/sample-scene-2-tall-400.avif 400w"
+    },
+    {
+      "type": "image/webp",
+      "srcSet": "/media/sample-scene-2-tall-800.webp 800w, /media/sample-scene-2-tall-400.webp 400w"
+    }
+  ],
+  "source": "sample"
+}

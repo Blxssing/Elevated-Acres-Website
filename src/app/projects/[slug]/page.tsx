@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
 function Block({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-24 border-t border-line py-10 first:border-t-0 first:pt-0">
-      <h2 id={`${id}-title`} className="type-h2 text-brand-green">
+      <h2 id={`${id}-title`} className="type-h2">
         {title}
       </h2>
       <div className="mt-6">{children}</div>
@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <Icon name="ruler" className="size-4 text-gold-light" /> {p.plots.map((x) => plotSizeLabel[x.size]).join(", ")}
           </li>
         </ul>
-        <p className="mt-6 font-display text-[1.75rem] font-semibold leading-none">
+        <p className="mt-6 font-display text-[1.75rem] leading-none">
           <span className="text-gold-light">From </span>
           {formatKES(fromPrice(p))}
         </p>
@@ -108,7 +108,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </div>
       </PageHero>
 
-      <div className="mx-auto grid max-w-6xl gap-x-12 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
+      <div className="container-page grid gap-x-12 py-12 lg:grid-cols-12 lg:py-16">
         <div className="min-w-0 lg:col-span-8">
           <Block id="prices" title="Prices and plot sizes">
             <div className="overflow-x-auto rounded-[var(--radius-plot)] border border-line">
@@ -159,8 +159,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </Block>
 
           <Block id="title" title="Title status">
-            <p className="flex items-center gap-3 font-display text-[1.5rem] font-semibold">
-              <Icon name="fileCheck" className="size-6 text-brand-green" />
+            <p className="flex items-center gap-3 font-display text-[1.5rem]">
+              <Icon name="fileCheck" className="size-6 text-gold-700" />
               {titleStatusLabel[p.titleStatus]}
             </p>
             <p className="mt-3 max-w-[65ch] text-muted">
@@ -200,7 +200,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <p className="text-muted">From</p>
               {p.sample && <SampleBadge />}
             </div>
-            <p className="font-display text-[2.25rem] font-semibold leading-none">{formatKES(fromPrice(p))}</p>
+            <p className="font-display text-[2.25rem] leading-none">{formatKES(fromPrice(p))}</p>
             <p className="mt-2 text-[0.9375rem] text-muted">
               Deposit from {formatKES(p.paymentPlan.minDeposit)}, up to {p.paymentPlan.maxMonths} months
             </p>
@@ -215,7 +215,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   ["#site-visit", "Site visit"],
                 ].map(([href, label]) => (
                   <li key={href}>
-                    <a href={href} className="inline-flex min-h-9 items-center text-brand-green underline-offset-4 hover:underline">
+                    <a href={href} className="inline-flex min-h-9 items-center text-charcoal-900 link-quiet">
                       {label}
                     </a>
                   </li>
@@ -230,9 +230,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       </div>
 
       <section id="site-visit" aria-labelledby="visit-title" className="scroll-mt-20 bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
+        <div className="container-page grid gap-8 py-12 lg:grid-cols-12 lg:py-16">
           <div className="lg:col-span-5">
-            <h2 id="visit-title" className="type-h2 text-brand-green">
+            <h2 id="visit-title" className="type-h2">
               Request a site visit
             </h2>
             <p className="mt-3 max-w-[45ch] text-muted">
@@ -247,8 +247,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
       {others.length > 0 && (
         <section aria-labelledby="more-title" className="border-t border-line bg-mist">
-          <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-            <h2 id="more-title" className="type-h2 text-brand-green">
+          <div className="container-page py-12 lg:py-16">
+            <h2 id="more-title" className="type-h2">
               More in {locName}
             </h2>
             <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

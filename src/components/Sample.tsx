@@ -10,7 +10,7 @@ export function SampleBadge({ className = "" }: { className?: string }) {
   return (
     <span
       data-sample=""
-      className={`inline-flex items-center rounded-sm bg-brand-maroon px-2 py-0.5 font-display text-[0.9375rem] font-semibold leading-tight tracking-[0.08em] text-white ${className}`}
+      className={`inline-flex items-center rounded-[var(--radius-control)] bg-brand-maroon px-2 py-1 text-[0.75rem] font-semibold leading-none tracking-[0.1em] text-white ${className}`}
     >
       SAMPLE
     </span>
@@ -19,8 +19,8 @@ export function SampleBadge({ className = "" }: { className?: string }) {
 
 export function SampleBanner({ children }: { children: ReactNode }) {
   return (
-    <div data-sample="" className="border-b-2 border-brand-maroon bg-[#fbeceb]">
-      <p className="mx-auto flex max-w-6xl items-start gap-3 px-4 py-3 text-[0.9375rem] leading-snug text-brand-maroon sm:px-6">
+    <div data-sample="" className="border-b border-brand-maroon/40 bg-[#f8ebe6]">
+      <p className="container-page type-small flex items-start gap-3 py-3 text-brand-maroon">
         <SampleBadge className="mt-px shrink-0" />
         <span>{children}</span>
       </p>

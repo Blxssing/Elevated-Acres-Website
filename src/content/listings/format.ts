@@ -1,5 +1,5 @@
 // Labels and formatting, safe to import from client components (no listing data here).
-import type { PlotSize, Project, TitleStatus } from "./types";
+import type { Availability, DevelopmentKind, PlotSize, Project, TitleStatus } from "./types";
 
 export const plotSizeLabel: Record<PlotSize, string> = {
   "eighth-acre": "⅛ acre",
@@ -24,4 +24,22 @@ export function formatKES(n: number) {
 /** Lowest cash price across a project's plots. */
 export function fromPrice(p: Project) {
   return Math.min(...p.plots.map((x) => x.cashPrice));
+}
+
+export const developmentKindLabel: Record<DevelopmentKind, string> = {
+  owned: "Owned by the society",
+  managed: "Managed by the society",
+  authorised: "Authorised to market",
+};
+
+export const availabilityLabel: Record<Availability["status"], string> = {
+  available: "Plots available",
+  "few-left": "Few plots left",
+  "sold-out": "Sold out",
+};
+
+const asOf = new Intl.DateTimeFormat("en-KE", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+/** "as of 5 December 2026", from an ISO date. */
+export function asOfLabel(isoDate: string) {
+  return `as of ${asOf.format(new Date(`${isoDate}T00:00:00Z`))}`;
 }

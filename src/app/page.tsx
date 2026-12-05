@@ -48,11 +48,11 @@ export default async function Home() {
 
       <main id="main">
         {/* Hero */}
-        <section id="top" className="on-dark relative isolate overflow-hidden bg-brand-green text-white">
-          <div className="mx-auto grid max-w-6xl px-4 sm:px-6 lg:min-h-[600px] lg:grid-cols-12 lg:items-center">
+        <section id="top" className="on-dark relative isolate overflow-hidden bg-forest-900 text-ivory-50">
+          <div className="container-page grid lg:min-h-[600px] lg:grid-cols-12 lg:items-center">
             <div className="relative z-10 pb-8 pt-10 sm:pt-14 lg:col-span-6 lg:py-20">
               <h1 className="type-display max-w-[11ch]">Your reputable land partners</h1>
-              <p className="type-lead mt-5 max-w-[34ch] text-white/90">
+              <p className="type-lead mt-5 max-w-[34ch] text-ivory-300">
                 {site.name} helps members find and buy land in Kenya. Ask about current projects and site visits on
                 WhatsApp.
               </p>
@@ -74,21 +74,21 @@ export default async function Home() {
           {/* The plan sits below the text on phones and fills the right of the band on large screens. */}
           <div className="relative h-[260px] sm:h-[340px] lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[58%]">
             <SurveyPlan className="absolute inset-0 h-full w-full" />
-            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-40 bg-gradient-to-r from-brand-green to-transparent lg:block" />
+            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-40 bg-gradient-to-r from-forest-900 to-transparent lg:block" />
           </div>
         </section>
 
         {/* Projects */}
-        <section id="projects" aria-labelledby="projects-title" className="bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        <section id="projects" aria-labelledby="projects-title" className="bg-ivory-50">
+          <div className="container-page py-16 lg:py-24">
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-5">
-                <h2 id="projects-title" className="type-h2 text-brand-green">
+                <h2 id="projects-title" className="type-h2">
                   Current projects
                 </h2>
                 <a
                   href="/plots-for-sale"
-                  className="mt-4 inline-flex min-h-12 items-center gap-1.5 font-display text-[1.1875rem] font-semibold text-brand-green underline-offset-4 hover:underline"
+                  className="mt-4 inline-flex min-h-12 items-center gap-1.5 font-semibold text-charcoal-900 link-quiet"
                 >
                   See all plots for sale <Icon name="arrowRight" className="size-5" />
                 </a>
@@ -122,9 +122,9 @@ export default async function Home() {
 
         {/* How it works */}
         <section id="how-it-works" aria-labelledby="how-title" className="bg-mist">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:py-24">
+          <div className="container-page grid gap-10 py-16 lg:grid-cols-12 lg:py-24">
             <div className="lg:col-span-4">
-              <h2 id="how-title" className="type-h2 text-brand-green">
+              <h2 id="how-title" className="type-h2">
                 How buying land with us works
               </h2>
               <div className="mt-6">
@@ -136,7 +136,7 @@ export default async function Home() {
                 <li key={s.title} className="flex gap-5 bg-white p-6">
                   <span
                     aria-hidden="true"
-                    className="font-display text-[3.5rem] font-semibold leading-[0.8] text-brand-maroon"
+                    className="font-display text-[3.5rem] leading-[0.8] text-gold-700"
                   >
                     {i + 1}
                   </span>
@@ -151,16 +151,16 @@ export default async function Home() {
         </section>
 
         {/* Member stories */}
-        <section aria-labelledby="stories-title" className="bg-white">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-24">
-            <h2 id="stories-title" className="type-h2 text-brand-green lg:col-span-5">
+        <section aria-labelledby="stories-title" className="bg-ivory-50">
+          <div className="container-page grid gap-8 py-16 lg:grid-cols-12 lg:items-center lg:py-24">
+            <h2 id="stories-title" className="type-h2 lg:col-span-5">
               Member stories
             </h2>
             <div
               data-placeholder=""
               className="rounded-[var(--radius-plot)] border-2 border-dashed border-line p-6 sm:p-8 lg:col-span-7"
             >
-              <p className="font-display text-[1.5rem] font-semibold text-ink">No member stories yet</p>
+              <p className="font-display text-[1.5rem] text-ink">No member stories yet</p>
               <p className="mt-2 max-w-[52ch] text-muted">
                 Stories from real members will appear here once they agree to share them. Nothing will be written on
                 their behalf.
@@ -174,14 +174,14 @@ export default async function Home() {
 
         {/* Visit */}
         <section id="visit" aria-labelledby="visit-title" className="on-dark bg-green-deep text-white">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+          <div className="container-page py-16 lg:py-24">
             <h2 id="visit-title" className="type-h2 max-w-[16ch]">
               Message us or visit the office
             </h2>
             <div className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
               <div>
                 <h3 className="type-h3 text-gold-light">WhatsApp</h3>
-                <p className="mt-3 font-display text-[2.25rem] font-semibold leading-none tracking-[0.01em]">
+                <p className="mt-3 font-display text-[2.25rem] leading-none">
                   <a href={`tel:${site.whatsapp.e164}`} className="hover:underline">
                     {site.whatsapp.display}
                   </a>
@@ -220,7 +220,7 @@ export default async function Home() {
                     <li key={s.network} className="flex items-center gap-3">
                       <Icon name={s.icon} className="size-5 shrink-0 text-gold-light" />
                       <span>
-                        <span className="text-white/75">{s.network}: </span>
+                        <span className="text-ivory-300">{s.network}: </span>
                         {s.account}
                       </span>
                     </li>

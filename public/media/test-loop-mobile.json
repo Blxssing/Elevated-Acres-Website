@@ -1,0 +1,32 @@
+{
+  "title": "Test pattern loop, portrait",
+  "source": "sample",
+  "files": [
+    {
+      "src": "/media/test-loop-mobile.webm",
+      "type": "video/webm"
+    },
+    {
+      "src": "/media/test-loop-mobile.mp4",
+      "type": "video/mp4"
+    }
+  ],
+  "poster": {
+    "src": "/media/test-loop-mobile-poster-720.webp",
+    "alt": "",
+    "width": 720,
+    "height": 1280,
+    "sources": [
+      {
+        "type": "image/avif",
+        "srcSet": "/media/test-loop-mobile-poster-720.avif 720w"
+      },
+      {
+        "type": "image/webp",
+        "srcSet": "/media/test-loop-mobile-poster-720.webp 720w"
+      }
+    ],
+    "source": "sample"
+  },
+  "durationSeconds": 8
+}

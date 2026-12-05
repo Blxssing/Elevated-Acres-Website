@@ -24,7 +24,7 @@ export default async function LocationsPage() {
         lead="Where we sell land. Choose an area to see its projects."
       />
       <section aria-label="All locations" className="bg-mist">
-        <ul className="mx-auto grid max-w-6xl gap-5 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:py-16">
+        <ul className="container-page grid gap-5 py-12 sm:grid-cols-2 lg:grid-cols-3 lg:py-16">
           {locations.map((l) => {
             const inLoc = projects.filter((p) => p.location === l.slug);
             const from = inLoc.length ? Math.min(...inLoc.map(fromPrice)) : null;
@@ -35,7 +35,7 @@ export default async function LocationsPage() {
                   {l.sample && <SampleBadge />}
                 </div>
                 <h2 className="type-h3">
-                  <a href={`/locations/${l.slug}`} className="after:absolute after:inset-0 group-hover:text-brand-green">
+                  <a href={`/locations/${l.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-gold-500 group-hover:underline-offset-4">
                     {l.name}
                   </a>
                 </h2>
@@ -45,7 +45,7 @@ export default async function LocationsPage() {
                     {inLoc.length} {inLoc.length === 1 ? "project" : "projects"}
                     {from !== null && <> · from {formatKES(from)}</>}
                   </span>
-                  <Icon name="arrowRight" className="size-5 text-brand-green" />
+                  <Icon name="arrowRight" className="size-5 text-gold-700" />
                 </p>
               </li>
             );

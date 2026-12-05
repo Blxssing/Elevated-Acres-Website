@@ -1,6 +1,6 @@
 # Elevated Acres premium design system: proposal
 
-Status: **proposal for the owner's approval.** Nothing here is built yet. The current live system (Phase 1, `DESIGN.md`) stays in place until this is approved and Phase 1 of the redesign implements it.
+Status: **implemented in redesign Phase 1** (`redesign/phase-1-design-system`), as proposed except for one change: Fraunces ships without its optical-size axis, to keep mobile load fast. `DESIGN.md` is the working reference.
 
 ## Direction
 

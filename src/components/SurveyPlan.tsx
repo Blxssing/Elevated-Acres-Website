@@ -39,30 +39,30 @@ export function SurveyPlan({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id="plan-gold" x1="0" y1="0" x2="1" y2="0.35">
-          <stop offset="0" stopColor="#cb801a" />
-          <stop offset="0.5" stopColor="#f2d98a" />
-          <stop offset="0.7" stopColor="#fef9b7" />
-          <stop offset="1" stopColor="#cb801a" />
+          <stop offset="0" stopColor="#8c6a33" />
+          <stop offset="0.5" stopColor="#c9a56a" />
+          <stop offset="0.7" stopColor="#c9a56a" />
+          <stop offset="1" stopColor="#8c6a33" />
         </linearGradient>
         <path id="plan-hill" d={HILL} />
       </defs>
 
       {/* Contours */}
-      <g transform="translate(430 210)" fill="none" stroke="#fef9b7" strokeOpacity="0.2">
+      <g transform="translate(430 210)" fill="none" stroke="#c9a56a" strokeOpacity="0.2">
         {RINGS.map((s) => (
           <use key={s} href="#plan-hill" transform={`scale(${s})`} strokeWidth="1.25" vectorEffect="non-scaling-stroke" />
         ))}
       </g>
       {/* Index contour, drawn heavier as on a printed plan */}
-      <g transform="translate(430 210)" fill="none" stroke="#fef9b7" strokeOpacity="0.38">
+      <g transform="translate(430 210)" fill="none" stroke="#c9a56a" strokeOpacity="0.38">
         <use href="#plan-hill" transform="scale(1.5)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
       </g>
 
       {/* Subdivision, laid on the slope at an angle */}
       <g transform="translate(222 148) rotate(-9) skewX(-8)">
         {/* access road along the lower edge */}
-        <rect x={x0 - 8} y={y0 + gridH + 10} width={gridW + 16} height="22" fill="#0e2a05" fillOpacity="0.55" />
-        <line x1={x0 - 8} y1={y0 + gridH + 21} x2={x0 + gridW + 8} y2={y0 + gridH + 21} stroke="#fef9b7" strokeOpacity="0.5" strokeDasharray="10 8" strokeWidth="1.5" />
+        <rect x={x0 - 8} y={y0 + gridH + 10} width={gridW + 16} height="22" fill="#0b1f0e" fillOpacity="0.55" />
+        <line x1={x0 - 8} y1={y0 + gridH + 21} x2={x0 + gridW + 8} y2={y0 + gridH + 21} stroke="#c9a56a" strokeOpacity="0.5" strokeDasharray="10 8" strokeWidth="1.5" />
 
         {/* highlighted plot */}
         <rect x={px} y={py} width={W} height={H} fill="url(#plan-gold)" fillOpacity="0.92" />
@@ -85,7 +85,7 @@ export function SurveyPlan({ className = "" }: { className?: string }) {
           width={W}
           height={H}
           fill="none"
-          stroke="#0e2a05"
+          stroke="#0b1f0e"
           strokeWidth="2.5"
           pathLength={1}
           className="survey-draw"
@@ -103,14 +103,14 @@ export function SurveyPlan({ className = "" }: { className?: string }) {
         {/* beacons at the highlighted plot's corners */}
         {corners.map(([cx, cy], i) => (
           <g key={i} className="survey-beacon" style={{ animationDelay: `${1.5 + i * 0.12}s` }}>
-            <circle cx={cx} cy={cy} r="7.5" fill="#fef9b7" stroke="#0e2a05" strokeWidth="2" />
+            <circle cx={cx} cy={cy} r="7.5" fill="#c9a56a" stroke="#0b1f0e" strokeWidth="2" />
             <circle cx={cx} cy={cy} r="2.2" fill="#990100" />
           </g>
         ))}
       </g>
 
       {/* North point */}
-      <g transform="translate(598 418)" fill="#fef9b7">
+      <g transform="translate(598 418)" fill="#c9a56a">
         <path d="M0,-26 L9,10 L0,4 L-9,10 Z" fillOpacity="0.9" />
         <text x="0" y="30" textAnchor="middle" fontFamily="var(--font-display)" fontWeight="600" fontSize="18">
           N

@@ -41,11 +41,68 @@ export type PaymentPlan = {
   summary: string;
 };
 
+/**
+ * Where a picture or video came from. "real": the society's own photos or footage of that
+ * place. "illustration": AI-generated or drawn; must be labelled "Illustration" on the site
+ * and never shown as a real development. "sample": made for design review only.
+ */
+export type MediaSource = "real" | "illustration" | "sample";
+
+/** One pre-encoded format of an image, e.g. AVIF at several widths. */
+export type ImageSourceSet = { type: "image/avif" | "image/webp"; srcSet: string };
+
 export type GalleryImage = {
+  /** Fallback file (JPEG, WebP or SVG). */
   src: string;
   alt: string;
   width: number;
   height: number;
+  /** Modern formats from scripts/media/encode.sh, best first. */
+  sources?: ImageSourceSet[];
+  /** Defaults to "sample" while sample data is in use. */
+  source?: MediaSource;
+  credit?: string;
+};
+
+export type ImageAsset = GalleryImage;
+
+export type VideoFile = { src: string; type: "video/mp4" | "video/webm" };
+
+export type VideoAsset = {
+  title: string;
+  /** Desktop or landscape encodes, best first (WebM, then MP4). */
+  files: VideoFile[];
+  poster: ImageAsset;
+  /** Optional portrait encode for phones (under 768px). */
+  mobile?: { files: VideoFile[]; poster: ImageAsset };
+  /** WebVTT captions; required when the video has speech. */
+  captions?: string;
+  durationSeconds?: number;
+  source: MediaSource;
+};
+
+/** How the society is connected to a development. Shown to buyers. */
+export type DevelopmentKind = "owned" | "managed" | "authorised";
+
+export type Amenity = {
+  name: string;
+  /** As the society states it, e.g. "2 km" or "10 minutes' drive". */
+  distance?: string;
+};
+
+export type Faq = { question: string; answer: string };
+
+export type ProjectDocument = {
+  label: string;
+  /** "on-request": shared on WhatsApp or at the office. "download": a public file. */
+  access: "on-request" | "download";
+  href?: string;
+};
+
+export type Availability = {
+  status: "available" | "few-left" | "sold-out";
+  /** ISO date (YYYY-MM-DD) the society last confirmed this. Shown as "as of". */
+  verifiedOn: string;
 };
 
 export type Project = {
@@ -66,4 +123,12 @@ export type Project = {
   directions: string;
   gallery: GalleryImage[];
   sample: boolean;
+  // Redesign additions. Optional until the society supplies them; pages show a
+  // Placeholder, never a guess, when one is missing.
+  kind?: DevelopmentKind;
+  videos?: VideoAsset[];
+  amenities?: Amenity[];
+  faqs?: Faq[];
+  documents?: ProjectDocument[];
+  availability?: Availability;
 };

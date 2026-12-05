@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ContourLines } from "@/components/content";
 
 type Props = {
   title: ReactNode;
@@ -8,35 +9,17 @@ type Props = {
   children?: ReactNode;
 };
 
-/** The green title band at the top of inner pages. */
+/** The forest title band at the top of inner pages. */
 export function PageHero({ title, lead, crumbs, children }: Props) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-brand-green text-white">
-      <ContourBackdrop />
-      <div className="relative mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 lg:pb-14 lg:pt-8">
+    <section className="on-dark relative isolate overflow-hidden bg-forest-900 text-ivory-50">
+      <ContourLines />
+      <div className="container-page relative pb-14 pt-8 lg:pb-24 lg:pt-12">
         <Breadcrumbs items={crumbs} />
-        <h1 className="type-h1 mt-5 max-w-[20ch]">{title}</h1>
-        {lead && <p className="type-lead mt-4 max-w-[52ch] text-white/90">{lead}</p>}
+        <h1 className="type-h1 mt-8 max-w-[20ch] lg:mt-12">{title}</h1>
+        {lead && <p className="type-lead mt-5 max-w-[52ch] text-ivory-300">{lead}</p>}
         {children}
       </div>
     </section>
-  );
-}
-
-function ContourBackdrop() {
-  return (
-    <svg
-      viewBox="0 0 600 300"
-      preserveAspectRatio="xMaxYMid slice"
-      className="absolute inset-y-0 right-0 -z-10 h-full w-full max-w-3xl"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <g fill="none" stroke="#fef9b7" strokeOpacity="0.16" strokeWidth="1.25">
-        {[40, 75, 110, 145, 180, 215, 250].map((r) => (
-          <ellipse key={r} cx="520" cy="150" rx={r * 1.35} ry={r} />
-        ))}
-      </g>
-    </svg>
   );
 }

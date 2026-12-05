@@ -41,19 +41,19 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         title={<>Plots for sale in {l.name}</>}
         lead={l.summary}
       >
-        <p className="mt-4 flex items-center gap-3 text-white/85">
+        <p className="mt-4 flex items-center gap-3 text-ivory-300">
           {l.county}
           {l.sample && <SampleBadge />}
         </p>
       </PageHero>
 
       <section aria-labelledby="projects-title" className="bg-mist">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
+        <div className="container-page py-12 lg:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="projects-title" className="type-h2 text-brand-green">
+            <h2 id="projects-title" className="type-h2">
               Projects in {l.name}
             </h2>
-            <a href={`/plots-for-sale?location=${l.slug}`} className="inline-flex min-h-12 items-center font-semibold text-brand-green underline underline-offset-4">
+            <a href={`/plots-for-sale?location=${l.slug}`} className="inline-flex min-h-12 items-center font-semibold text-charcoal-900 link-quiet">
               Filter by size and budget
             </a>
           </div>
@@ -68,8 +68,8 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
       </section>
 
       <section aria-labelledby="about-title" className="bg-white">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">
-          <h2 id="about-title" className="type-h2 text-brand-green lg:col-span-4">
+        <div className="container-page grid gap-8 py-12 lg:grid-cols-12 lg:py-16">
+          <h2 id="about-title" className="type-h2 lg:col-span-4">
             About {l.name}
           </h2>
           <div className="space-y-4 lg:col-span-8">

@@ -1,21 +1,41 @@
 import Link from "next/link";
+import { HeaderFrame } from "@/components/HeaderFrame";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { nav, whatsappLink } from "@/content/site";
 
-export function SiteHeader() {
+/**
+ * Site navigation.
+ * - "solid" (default): ivory bar, sticky.
+ * - "overlay": transparent over a full-bleed hero, turning forest green once the page
+ *   scrolls. The page must start with a dark hero for its text to stay readable.
+ * The phone menu is a native <details>, so it works without JavaScript.
+ */
+export function SiteHeader({ variant = "solid" }: { variant?: "solid" | "overlay" }) {
+  const overlay = variant === "overlay";
+  const frame = overlay
+    ? "on-dark fixed inset-x-0 top-0 z-40 text-ivory-50 transition-colors duration-300 data-[scrolled]:bg-forest-900/97 data-[scrolled]:shadow-[0_1px_0_rgba(201,165,106,0.18)]"
+    : "sticky top-0 z-40 border-b border-ivory-200 bg-ivory-50/95 text-charcoal-900 backdrop-blur supports-[backdrop-filter]:bg-ivory-50/85";
+
   return (
-    <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-        <Link href="/" className="shrink-0" aria-label="Elevated Acres home">
-          <Logo className="h-[62px] w-auto lg:h-[75px]" preload />
+    <HeaderFrame className={frame}>
+      <div className="container-page flex h-20 items-center justify-between gap-6 lg:h-24">
+        <Link
+          href="/"
+          aria-label="Elevated Acres home"
+          className={`shrink-0 ${overlay ? "rounded-[var(--radius-card)] bg-white px-2 py-1" : ""}`}
+        >
+          <Logo className={`w-auto ${overlay ? "h-12 lg:h-14" : "h-14 mix-blend-multiply lg:h-[68px]"}`} preload />
         </Link>
 
-        <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-6 font-display text-[1.1875rem] font-semibold">
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center gap-9 text-[0.9375rem] font-semibold tracking-[0.01em]">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="text-ink underline-offset-8 hover:text-brand-green hover:underline">
+                <a
+                  href={item.href}
+                  className="relative inline-flex min-h-12 items-center after:absolute after:inset-x-0 after:bottom-3 after:h-px after:origin-left after:scale-x-0 after:bg-gold-500 after:transition-transform after:duration-300 hover:after:scale-x-100"
+                >
                   {item.label}
                 </a>
               </li>
@@ -28,31 +48,37 @@ export function SiteHeader() {
             href={whatsappLink("Hello Elevated Acres, I would like to ask about your land.")}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-plot)] bg-brand-green px-4 font-display text-[1.125rem] font-semibold text-white hover:bg-green-deep"
+            className={`inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-control)] px-4 text-[0.9375rem] font-semibold transition-colors sm:px-5 ${
+              overlay ? "bg-gold-400 text-forest-950 hover:bg-[#d4b37c]" : "bg-brand-green text-white hover:bg-forest-800"
+            }`}
           >
-            <Icon name="whatsapp" className="size-5" />
-            <span>WhatsApp</span>
+            <Icon name="whatsapp" className="size-[1.125rem]" />
+            <span>
+              <span className="hidden sm:inline">Chat on </span>WhatsApp
+            </span>
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
 
-          {/* Mobile menu: a native disclosure, so it works with no JavaScript. */}
-          <details className="group relative md:hidden">
+          <details className="group lg:hidden">
             <summary
-              className="flex size-12 cursor-pointer list-none items-center justify-center rounded-[var(--radius-plot)] border border-line text-ink [&::-webkit-details-marker]:hidden"
-              aria-label="Menu"
+              className={`flex size-12 cursor-pointer list-none items-center justify-center rounded-[var(--radius-control)] border [&::-webkit-details-marker]:hidden ${
+                overlay ? "border-ivory-50/40" : "border-ivory-300"
+              }`}
             >
-              <Icon name="menu" className="size-6 group-open:hidden" />
-              <Icon name="close" className="hidden size-6 group-open:block" />
+              <Icon name="menu" className="size-5 group-open:hidden" />
+              <Icon name="close" className="hidden size-5 group-open:block" />
+              <span className="sr-only">Menu</span>
             </summary>
             <nav
               aria-label="Main"
-              className="absolute right-0 top-[calc(100%+0.5rem)] w-56 rounded-[var(--radius-plot)] border border-line bg-white p-2 shadow-[0_12px_32px_-12px_rgba(14,42,5,0.35)]"
+              className="on-dark absolute inset-x-0 top-full border-t border-gold-400/20 bg-forest-900 text-ivory-50 shadow-[0_24px_48px_-24px_rgba(11,31,14,0.7)]"
             >
-              <ul className="font-display text-[1.25rem] font-semibold">
+              <ul className="container-page py-4">
                 {nav.map((item) => (
-                  <li key={item.href}>
-                    <a href={item.href} className="flex min-h-12 items-center rounded-sm px-3 text-ink hover:bg-mist">
+                  <li key={item.href} className="border-b border-ivory-50/10 last:border-0">
+                    <a href={item.href} className="flex min-h-14 items-center justify-between font-display text-[1.375rem]">
                       {item.label}
+                      <Icon name="arrowRight" className="size-4 text-gold-400" />
                     </a>
                   </li>
                 ))}
@@ -61,6 +87,6 @@ export function SiteHeader() {
           </details>
         </div>
       </div>
-    </header>
+    </HeaderFrame>
   );
 }

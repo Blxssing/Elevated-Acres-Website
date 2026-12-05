@@ -32,7 +32,7 @@ export default async function PlotsForSalePage() {
         lead="Choose a location, plot size and budget. Every project lists its price, payment plan and title status."
       />
       <section aria-label="Plots" className="bg-mist">
-        <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:pb-24">
+        <div className="container-page pb-16 pt-6 lg:pb-24">
           <Suspense fallback={<PlotFinder {...props} />}>
             <PlotFinderFromUrl {...props} />
           </Suspense>

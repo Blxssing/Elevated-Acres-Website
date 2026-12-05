@@ -6,11 +6,17 @@
 
 import type { GalleryImage, Location, Project } from "./types";
 
+// The sample scenes, encoded by scripts/media/encode.sh into AVIF and WebP at 1600 and 800.
 const g = (n: 1 | 2 | 3 | 4, alt: string): GalleryImage => ({
-  src: `/sample/scene-${n}.svg`,
+  src: `/media/sample-scene-${n}-1600.webp`,
   alt: `Sample illustration, not a photo of real land: ${alt}`,
-  width: 1200,
-  height: 800,
+  width: 1600,
+  height: 1067,
+  sources: [
+    { type: "image/avif", srcSet: `/media/sample-scene-${n}-1600.avif 1600w, /media/sample-scene-${n}-800.avif 800w` },
+    { type: "image/webp", srcSet: `/media/sample-scene-${n}-1600.webp 1600w, /media/sample-scene-${n}-800.webp 800w` },
+  ],
+  source: "sample",
 });
 
 export const sampleLocations: Location[] = [

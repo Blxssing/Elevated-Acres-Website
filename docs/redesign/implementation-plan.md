@@ -15,11 +15,11 @@ Every phase ends with the same gate, using the project skills and agents:
 
 Agents run one at a time or in pairs (for example design-review and accessibility together), never a large parallel fan-out.
 
-## Phase 0: setup and inspection (this branch). Done, awaiting approval
+## Phase 0: setup and inspection. Done (`redesign/premium-foundation`)
 
 Project instructions (`CLAUDE.md`), 11 project skills, 9 agents, QA scripts, design system proposal, media specification, this plan. No website source changed.
 
-## Phase 1: design system and frontend architecture
+## Phase 1: design system and frontend architecture. Built, awaiting review (`redesign/phase-1-design-system`)
 
 - Tokens from `design-system.md` in `src/app/globals.css`; fonts via `next/font`.
 - Restyle and extend components: navigation, buttons, section header, development card, location tile, fact list, price table, media frame, video rail, gallery and lightbox, FAQ accordion, CTA band, footer, floating WhatsApp, SAMPLE and Placeholder.

@@ -1,9 +1,21 @@
 import type { Metadata } from "next";
-import { ButtonLink } from "@/components/Button";
-import { Logo } from "@/components/Logo";
-import { ParcelShape } from "@/components/ParcelShape";
+import type { ReactNode } from "react";
+import { ArrowLink, ButtonLink } from "@/components/Button";
+import { CtaBand, FactList, FaqList, FeatureList, PriceTable } from "@/components/content";
+import { Gallery } from "@/components/Gallery";
+import { LocationTile } from "@/components/LocationTile";
+import { MediaFrame } from "@/components/media/MediaFrame";
+import { ResponsiveImage } from "@/components/media/ResponsiveImage";
+import { VideoLoop } from "@/components/media/VideoLoop";
+import { VideoRail } from "@/components/media/VideoRail";
+import { PageShell } from "@/components/PageShell";
 import { Placeholder, PlaceholderNote } from "@/components/Placeholder";
-import { SurveyPlan } from "@/components/SurveyPlan";
+import { ProjectCard } from "@/components/ProjectCard";
+import { SampleBadge, SampleBanner } from "@/components/Sample";
+import { Eyebrow, SectionHeader } from "@/components/Section";
+import { getLocations, getProjects } from "@/content/listings";
+import { developmentKindLabel, titleStatusLabel } from "@/content/listings/format";
+import { demoClips, demoIllustration, demoLoop, demoTall } from "@/content/media/demo";
 
 export const metadata: Metadata = {
   title: "Design system",
@@ -11,164 +23,340 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const colours = [
-  { name: "Brand green", token: "brand-green", hex: "#1C6605", use: "Hero and section bands, primary buttons, headings on white. 7.1:1 with white.", dark: true },
-  { name: "Brand maroon", token: "brand-maroon", hex: "#990100", use: "Step numbers, placeholders, focus rings, secondary actions. 8.9:1 with white.", dark: true },
-  { name: "Gold dark", token: "gold-dark", hex: "#CB801A", use: "Gradient start and end. Decoration only: 3.2:1 on white, too low for text.", dark: true },
-  { name: "Gold light", token: "gold-light", hex: "#FEF9B7", use: "Gradient highlight, labels on dark green (6.6:1 on brand green).", dark: false },
-  { name: "Green deep", token: "green-deep", hex: "#123F04", use: "Contact band, hover state for green buttons.", dark: true },
-  { name: "Green night", token: "green-night", hex: "#0E2A05", use: "Footer; text on the gold button (4.9:1 at the gold's darkest point).", dark: true },
-  { name: "Ink", token: "ink", hex: "#1A2316", use: "Body text and headings on white.", dark: true },
-  { name: "Muted", token: "muted", hex: "#4A5442", use: "Secondary text. 8.0:1 on white, 7.2:1 on mist.", dark: true },
-  { name: "Mist", token: "mist", hex: "#F1F5EC", use: "Alternate section background, card picture panels.", dark: false },
-  { name: "Line", token: "line", hex: "#D5E0CC", use: "Borders and dividers.", dark: false },
+type Swatch = { token: string; hex: string; use: string; text: "light" | "dark" };
+
+const palette: { group: string; swatches: Swatch[] }[] = [
+  {
+    group: "Forest",
+    swatches: [
+      { token: "forest-950", hex: "#0B1F0E", use: "Footer, deepest bands, video scrims. Ivory on it 16.3:1.", text: "light" },
+      { token: "forest-900", hex: "#12301A", use: "Primary dark bands, header on scroll. Ivory on it 13.5:1.", text: "light" },
+      { token: "forest-800", hex: "#1A4425", use: "Hover on dark, cards on dark. Ivory on it 10.4:1.", text: "light" },
+      { token: "brand-green", hex: "#1C6605", use: "Logo green. Primary buttons on ivory. White on it 7.1:1.", text: "light" },
+    ],
+  },
+  {
+    group: "Ivory",
+    swatches: [
+      { token: "ivory-50", hex: "#FBF8F2", use: "Page background.", text: "dark" },
+      { token: "ivory-100", hex: "#F5F0E6", use: "Alternate sections, table heads.", text: "dark" },
+      { token: "ivory-200", hex: "#EAE2D3", use: "Lines and dividers; image loading colour.", text: "dark" },
+      { token: "ivory-300", hex: "#D9D2C3", use: "Secondary text on dark. 9.5:1 on forest-900.", text: "dark" },
+    ],
+  },
+  {
+    group: "Charcoal",
+    swatches: [
+      { token: "charcoal-900", hex: "#1C1F1D", use: "Body text and headings. 15.7:1 on ivory-50.", text: "light" },
+      { token: "charcoal-700", hex: "#3A403C", use: "Strong secondary text, intros.", text: "light" },
+      { token: "charcoal-500", hex: "#5E655F", use: "Captions, labels. 5.7:1 on ivory-50.", text: "light" },
+    ],
+  },
+  {
+    group: "Gold and maroon",
+    swatches: [
+      { token: "gold-400", hex: "#C9A56A", use: "On dark only: eyebrows, numerals, the gold button. 6.2:1 on forest-900.", text: "dark" },
+      { token: "gold-500", hex: "#B8904F", use: "Hairlines and icons on ivory. Never text (2.8:1).", text: "dark" },
+      { token: "gold-700", hex: "#8C6A33", use: "Gold text on ivory: eyebrows, small labels. 4.7:1.", text: "light" },
+      { token: "brand-maroon", hex: "#990100", use: "Rare: SAMPLE labels, placeholders, focus ring. 8.4:1 on ivory.", text: "light" },
+    ],
+  },
 ];
 
 const typeScale = [
-  { cls: "type-display", label: "Display, Barlow Condensed 600", sample: "Your reputable land partners", note: "44–84px, line height 0.95. Hero headline only." },
-  { cls: "type-h2", label: "Heading 2, Barlow Condensed 600", sample: "Current projects", note: "32–52px, line height 1." },
-  { cls: "type-h3", label: "Heading 3, Barlow Condensed 600", sample: "Visit the land", note: "24px, line height 1.1." },
-  { cls: "type-lead", label: "Lead, Barlow 400", sample: "Ask about current projects and site visits on WhatsApp.", note: "18–21px, line height 1.5." },
-  { cls: "", label: "Body, Barlow 400", sample: "See the plot and its beacons in person before you decide.", note: "17px, line height 1.6, under 70 characters a line." },
+  { cls: "type-display", label: "Display", spec: "Fraunces 400, 44–96px, line 1.0", sample: "Land you can stand on" },
+  { cls: "type-h1", label: "Heading 1", spec: "Fraunces 400, 38–64px, line 1.05", sample: "Plots for sale" },
+  { cls: "type-h2", label: "Heading 2", spec: "Fraunces 400, 30–48px, line 1.1", sample: "How buying works" },
+  { cls: "type-h3", label: "Heading 3", spec: "Fraunces 500, 22–28px, line 1.2", sample: "Visit the land first" },
+  { cls: "type-lead", label: "Lead", spec: "Instrument Sans 400, 18–22px, line 1.5", sample: "See the plot and its beacons in person before you decide." },
+  { cls: "", label: "Body", spec: "Instrument Sans 400, 17px, line 1.65, at most 68 characters", sample: "Before you pay, ask to see the title documents and carry out an official search on the land." },
+  { cls: "type-small", label: "Small", spec: "Instrument Sans 400, 15px, line 1.5", sample: "Captions, labels and table text." },
 ];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Block({ id, title, intro, children }: { id: string; title: string; intro?: ReactNode; children: ReactNode }) {
   return (
-    <section className="border-t border-line py-12">
-      <h2 className="type-h2 text-brand-green">{title}</h2>
-      <div className="mt-8">{children}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-ivory-200 py-16 lg:py-20">
+      <div className="grid gap-8 lg:grid-cols-12">
+        <div className="lg:col-span-3">
+          <h2 id={`${id}-title`} className="type-h3">
+            {title}
+          </h2>
+          {intro && <p className="type-small mt-3 max-w-[36ch] text-charcoal-500">{intro}</p>}
+        </div>
+        <div className="min-w-0 lg:col-span-9">{children}</div>
+      </div>
     </section>
   );
 }
 
-export default function DesignSystem() {
+const toc = [
+  ["colour", "Colour"],
+  ["type", "Type"],
+  ["buttons", "Buttons and links"],
+  ["headers", "Section headers"],
+  ["cards", "Cards and tiles"],
+  ["facts", "Facts, prices, features"],
+  ["media", "Images and video"],
+  ["gallery", "Gallery"],
+  ["faq", "FAQ"],
+  ["labels", "Placeholders and labels"],
+  ["cta", "Enquiry band"],
+] as const;
+
+export default async function DesignSystem() {
+  const [projects, locations] = await Promise.all([getProjects(), getLocations()]);
+  const p = projects[0];
+  const locName = (slug: string) => locations.find((l) => l.slug === slug)?.name ?? slug;
+
   return (
-    <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
-      <header className="flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h1 className="type-display text-brand-green">Design system</h1>
-          <p className="type-lead mt-3 max-w-[52ch] text-muted">
-            The tokens and components behind the Elevated Acres website. Source of truth: src/app/globals.css and
-            src/components. Notes in DESIGN.md.
+    <PageShell>
+      <SampleBanner>
+        This reference page shows the components with fictional sample data and test media. Nothing on it describes a
+        real development.
+      </SampleBanner>
+
+      <div className="container-page">
+        <header className="py-16 lg:py-24">
+          <Eyebrow>Elevated Acres</Eyebrow>
+          <h1 className="type-display mt-5">Design system</h1>
+          <p className="type-lead mt-6 max-w-[56ch] text-charcoal-700">
+            Premium editorial, quiet confidence: ivory pages, deep forest bands, charcoal type and gold as a thin line.
+            Tokens live in <code className="text-[0.9em]">src/app/globals.css</code>, components in{" "}
+            <code className="text-[0.9em]">src/components</code>, rules in DESIGN.md.
           </p>
-        </div>
-        <Logo className="h-28 w-auto" />
-      </header>
+          <nav aria-label="On this page" className="mt-10">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-[0.9375rem]">
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="link-quiet inline-flex min-h-11 items-center">
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </header>
 
-      <Section title="Colour">
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {colours.map((c) => (
-            <li key={c.token} className="overflow-hidden rounded-[var(--radius-plot)] border border-line">
-              <div className="flex h-24 items-end p-3" style={{ background: c.hex }}>
-                <span className={`font-display text-xl font-semibold ${c.dark ? "text-white" : "text-ink"}`}>{c.hex}</span>
+        <Block id="colour" title="Colour" intro="Contrast ratios are computed (WCAG 2.x). One dark band per screen at most; gold never fills a large area.">
+          <div className="space-y-10">
+            {palette.map((g) => (
+              <div key={g.group}>
+                <h3 className="type-eyebrow text-charcoal-500">{g.group}</h3>
+                <ul className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                  {g.swatches.map((c) => (
+                    <li key={c.token}>
+                      <div
+                        className={`flex h-24 items-end rounded-[var(--radius-card)] p-3 ring-1 ring-inset ring-charcoal-900/5 ${c.text === "light" ? "text-ivory-50" : "text-charcoal-900"}`}
+                        style={{ background: c.hex }}
+                      >
+                        <span className="text-[0.8125rem] font-semibold tabular-nums">{c.hex}</span>
+                      </div>
+                      <p className="mt-3 text-[0.9375rem] font-semibold">
+                        <code>{c.token}</code>
+                      </p>
+                      <p className="type-small mt-1 text-charcoal-500">{c.use}</p>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="p-4">
-                <p className="font-semibold">{c.name}</p>
-                <p className="text-[0.9375rem] text-muted">
-                  <code>{c.token}</code>
-                </p>
-                <p className="mt-2 text-[0.9375rem]">{c.use}</p>
-              </div>
-            </li>
-          ))}
-          <li className="overflow-hidden rounded-[var(--radius-plot)] border border-line">
-            <div className="bg-gold flex h-24 items-end p-3">
-              <span className="font-display text-xl font-semibold text-green-night">Gold gradient</span>
-            </div>
-            <div className="p-4">
-              <p className="font-semibold">Gold sheen</p>
-              <p className="text-[0.9375rem] text-muted">
-                <code>.bg-gold</code>
-              </p>
-              <p className="mt-2 text-[0.9375rem]">#CB801A to #FEF9B7 and back, as in the logo. Main action on dark green only.</p>
-            </div>
-          </li>
-        </ul>
-      </Section>
+            ))}
+          </div>
+        </Block>
 
-      <Section title="Type">
-        <ul className="divide-y divide-line">
-          {typeScale.map((t) => (
-            <li key={t.label} className="grid gap-2 py-6 md:grid-cols-[16rem_1fr]">
+        <Block id="type" title="Type" intro="Fraunces for display, Instrument Sans for text and interface. Sentence case everywhere.">
+          <ul className="divide-y divide-ivory-200 border-y border-ivory-200">
+            {typeScale.map((t) => (
+              <li key={t.label} className="grid gap-3 py-6 md:grid-cols-[12rem_1fr]">
+                <div>
+                  <p className="text-[0.9375rem] font-semibold">{t.label}</p>
+                  <p className="type-small text-charcoal-500">{t.spec}</p>
+                </div>
+                <p className={`${t.cls} min-w-0`}>{t.sample}</p>
+              </li>
+            ))}
+            <li className="grid gap-3 py-6 md:grid-cols-[12rem_1fr]">
               <div>
-                <p className="font-semibold">{t.label}</p>
-                <p className="text-[0.9375rem] text-muted">{t.note}</p>
+                <p className="text-[0.9375rem] font-semibold">Eyebrow</p>
+                <p className="type-small text-charcoal-500">Instrument Sans 600, 13–14px, +0.12em</p>
               </div>
-              <p className={`${t.cls} ${t.cls.startsWith("type-h") || t.cls === "type-display" ? "font-display font-semibold" : ""}`}>
-                {t.sample}
-              </p>
+              <Eyebrow>Current developments</Eyebrow>
             </li>
-          ))}
-        </ul>
-        <p className="mt-4 max-w-[70ch] text-muted">
-          Sentence case everywhere. No all-caps labels, no single highlighted word in a headline.
-        </p>
-      </Section>
+          </ul>
+        </Block>
 
-      <Section title="Buttons">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="on-dark flex flex-wrap gap-3 rounded-[var(--radius-plot)] bg-brand-green p-6">
-            <ButtonLink href="#" variant="gold" icon="whatsapp">
-              Chat on WhatsApp
-            </ButtonLink>
-            <ButtonLink href="#" variant="outline-light">
-              See current projects
-            </ButtonLink>
-          </div>
-          <div className="flex flex-wrap gap-3 rounded-[var(--radius-plot)] border border-line p-6">
-            <ButtonLink href="#" variant="green" icon="whatsapp">
-              WhatsApp
-            </ButtonLink>
-            <ButtonLink href="#" variant="maroon">
-              Book a site visit
-            </ButtonLink>
-            <ButtonLink href="#" variant="outline-green">
-              Ask about this project
-            </ButtonLink>
-          </div>
-        </div>
-        <p className="mt-4 max-w-[70ch] text-muted">
-          At least 48px tall. Labels say exactly what happens. Gold is reserved for the single main action on dark green.
-        </p>
-      </Section>
-
-      <Section title="Placeholders">
-        <div className="grid gap-6 md:grid-cols-2">
-          <div className="space-y-4 rounded-[var(--radius-plot)] border border-line p-6">
-            <p>
-              Price: <Placeholder>price</Placeholder>
-            </p>
-            <PlaceholderNote>The society has not supplied this yet.</PlaceholderNote>
-          </div>
-          <div className="on-dark space-y-4 rounded-[var(--radius-plot)] bg-green-deep p-6 text-white">
-            <p>
-              Office hours: <Placeholder tone="dark">opening hours</Placeholder>
-            </p>
-            <PlaceholderNote tone="dark">The society has not supplied this yet.</PlaceholderNote>
-          </div>
-        </div>
-        <p className="mt-4 max-w-[70ch] text-muted">
-          Used for anything the society has not confirmed: listings, prices, title status, testimonials, address details.
-          Every placeholder carries <code>data-placeholder</code>, so none can slip into launch unnoticed.
-        </p>
-      </Section>
-
-      <Section title="Survey motif">
-        <div className="grid gap-6 md:grid-cols-[2fr_1fr]">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-plot)] bg-brand-green">
-            <SurveyPlan className="absolute inset-0 h-full w-full" />
-          </div>
-          <div className="space-y-4">
-            <div className="aspect-[206/126] overflow-hidden rounded-[var(--radius-plot)] border border-line bg-mist">
-              <ParcelShape variant={1} />
+        <Block id="buttons" title="Buttons and links" intro="48px minimum height, 2px corners. Labels say exactly what happens. One gold action per dark band.">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] border border-ivory-200 p-6">
+              <ButtonLink href="#buttons" icon="whatsapp">
+                Chat on WhatsApp
+              </ButtonLink>
+              <ButtonLink href="#buttons" variant="secondary">
+                See plots for sale
+              </ButtonLink>
+              <ArrowLink href="#buttons">All developments</ArrowLink>
             </div>
-            <p className="text-muted">
-              Contour lines for elevation, parcel lines and gold beacons for land. Drawn in SVG: no photos until the
-              society supplies real ones, and no names or measurements, because these are illustrations, not projects.
-            </p>
+            <div className="on-dark flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] bg-forest-900 p-6 text-ivory-50">
+              <ButtonLink href="#buttons" variant="gold" icon="whatsapp">
+                Chat on WhatsApp
+              </ButtonLink>
+              <ButtonLink href="#buttons" variant="light">
+                Book a site visit
+              </ButtonLink>
+              <ArrowLink href="#buttons" tone="dark">
+                How buying works
+              </ArrowLink>
+            </div>
           </div>
-        </div>
-      </Section>
-    </main>
+          <p className="mt-6 max-w-[68ch]">
+            Inline links use a gold hairline underline that firms up on hover:{" "}
+            <a href="#buttons" className="link-quiet">
+              read the due diligence guide
+            </a>
+            .
+          </p>
+        </Block>
+
+        <Block id="headers" title="Section headers" intro="Eyebrow, heading, optional intro and one action. Headings stay under 22 characters a line.">
+          <div className="space-y-6">
+            <div className="rounded-[var(--radius-card)] border border-ivory-200 p-6 sm:p-10">
+              <SectionHeader
+                eyebrow="Current developments"
+                title="Land that is ready to visit"
+                intro="Every development lists its price, plot sizes, payment plan and title status."
+                action={<ArrowLink href="#headers">See all plots</ArrowLink>}
+              />
+            </div>
+            <div className="on-dark rounded-[var(--radius-card)] bg-forest-900 p-6 text-ivory-50 sm:p-10">
+              <SectionHeader dark eyebrow="How it works" title="From first message to title deed" />
+            </div>
+          </div>
+        </Block>
+
+        <Block id="cards" title="Cards and tiles" intro="The whole card is one link. Badges sit top right so they never cover a label in the picture.">
+          <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-3">
+            {projects.slice(0, 2).map((x) => (
+              <ProjectCard key={x.slug} project={{ ...x, kind: x.kind ?? "owned" }} locationName={locName(x.location)} />
+            ))}
+            <div className="grid grid-cols-2 gap-4 md:col-span-2 xl:col-span-1 xl:grid-cols-1">
+              {locations.slice(0, 1).map((l) => (
+                <LocationTile
+                  key={l.slug}
+                  href={`/locations/${l.slug}`}
+                  name={l.name}
+                  county={l.county}
+                  count={projects.filter((x) => x.location === l.slug).length}
+                  image={demoTall}
+                  sample={l.sample}
+                />
+              ))}
+            </div>
+          </div>
+          <p className="type-small mt-6 text-charcoal-500">
+            Development kinds shown on cards: {Object.values(developmentKindLabel).join(", ")}. The kind on these sample
+            cards is sample data too.
+          </p>
+        </Block>
+
+        <Block id="facts" title="Facts, prices, features" intro="Values come only from the listing data. Missing facts show a placeholder, never a guess.">
+          <div className="space-y-10">
+            <div className="flex items-center gap-3">
+              <SampleBadge />
+              <span className="type-small text-charcoal-500">All values below are from {p.name}, a fictional project.</span>
+            </div>
+            <FactList
+              columns={3}
+              items={[
+                { label: "Location", value: locName(p.location) },
+                { label: "Title status", value: titleStatusLabel[p.titleStatus] },
+                { label: "Smallest deposit", value: `KES ${p.paymentPlan.minDeposit.toLocaleString("en-KE")}` },
+                { label: "Longest plan", value: `${p.paymentPlan.maxMonths} months` },
+                { label: "Availability", value: <Placeholder>availability, with the date confirmed</Placeholder> },
+                { label: "Kind", value: <Placeholder>owned, managed or authorised</Placeholder> },
+              ]}
+            />
+            <PriceTable plots={p.plots} caption={`Plot sizes and prices at ${p.name}`} />
+            <FeatureList items={p.features} />
+          </div>
+        </Block>
+
+        <Block
+          id="media"
+          title="Images and video"
+          intro="Pre-encoded AVIF and WebP from scripts/media/encode.sh. Video loads only in view, never under reduced motion or Save-Data, and always has a pause button."
+        >
+          <div className="space-y-12">
+            <div className="grid gap-6 md:grid-cols-2">
+              <MediaFrame ratio="3/2" source="illustration" caption="MediaFrame with an illustration: the label is automatic.">
+                <ResponsiveImage image={demoIllustration} sizes="(min-width: 1024px) 440px, 100vw" />
+              </MediaFrame>
+              <MediaFrame ratio="3/2" caption="VideoLoop: a silent background loop with its poster. Test pattern, not footage.">
+                <VideoLoop video={demoLoop} sizes="(min-width: 1024px) 440px, 100vw" />
+              </MediaFrame>
+            </div>
+            <div>
+              <h3 className="type-eyebrow text-charcoal-500">Video rail</h3>
+              <p className="type-small mt-2 max-w-[60ch] text-charcoal-500">
+                Click to play. Starting one pauses any other; scrolling away pauses too. Clips here are a test pattern.
+              </p>
+              <div className="mt-6">
+                <VideoRail videos={demoClips} label="Test video clips" />
+              </div>
+            </div>
+          </div>
+        </Block>
+
+        <Block id="gallery" title="Gallery" intro="A link to each full-size file without JavaScript; a lightbox with it. Arrow keys, swipe, Escape.">
+          <Gallery images={p.gallery} label={`${p.name} pictures`} />
+        </Block>
+
+        <Block id="faq" title="FAQ" intro="Native details and summary: no JavaScript, keyboard and screen-reader friendly.">
+          <FaqList
+            faqs={[
+              {
+                question: "Example question: how do I book a site visit?",
+                answer: "Example answer. The society will write and approve every real answer before launch.",
+              },
+              {
+                question: "Example question: can I pay in instalments?",
+                answer: "Example answer. Real payment terms come from each development's listing data.",
+              },
+              {
+                question: "Example question: how do I check the title?",
+                answer: "Example answer. The Due Diligence page will explain an official search in the society's words.",
+              },
+            ]}
+          />
+        </Block>
+
+        <Block id="labels" title="Placeholders and labels" intro="Each carries a data attribute (data-placeholder, data-sample, data-illustration) so none reaches launch unnoticed.">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-4 rounded-[var(--radius-card)] border border-ivory-200 p-6">
+              <p>
+                Office hours: <Placeholder>opening hours</Placeholder>
+              </p>
+              <PlaceholderNote>The society has not supplied this yet.</PlaceholderNote>
+              <p className="flex items-center gap-3">
+                <SampleBadge /> <span className="type-small text-charcoal-500">Fictional listing data</span>
+              </p>
+            </div>
+            <div className="on-dark space-y-4 rounded-[var(--radius-card)] bg-forest-900 p-6 text-ivory-50">
+              <p>
+                Office hours: <Placeholder tone="dark">opening hours</Placeholder>
+              </p>
+              <PlaceholderNote tone="dark">The society has not supplied this yet.</PlaceholderNote>
+            </div>
+          </div>
+        </Block>
+      </div>
+
+      <div id="cta">
+        <CtaBand
+          title="Ask about a development"
+          body="Tell us the area and budget you have in mind. We reply on WhatsApp."
+          message="Hello Elevated Acres, I would like to ask about your developments."
+          secondary={{ href: "/plots-for-sale", label: "See plots for sale" }}
+        />
+      </div>
+    </PageShell>
   );
 }

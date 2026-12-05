@@ -120,7 +120,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
         </div>
         <button
           type="submit"
-          className="min-h-12 rounded-[var(--radius-plot)] bg-brand-green px-6 font-display text-[1.1875rem] font-semibold text-white hover:bg-green-deep sm:col-span-2 lg:col-span-1"
+          className="min-h-12 rounded-[var(--radius-control)] bg-brand-green px-6 text-[0.9375rem] font-semibold tracking-[0.02em] text-white hover:bg-forest-800 sm:col-span-2 lg:col-span-1"
         >
           Show plots
         </button>
@@ -135,7 +135,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
             <button
               type="button"
               onClick={() => update(EMPTY)}
-              className="inline-flex min-h-11 items-center font-semibold text-brand-green underline underline-offset-4"
+              className="inline-flex min-h-11 items-center font-semibold text-charcoal-900 link-quiet"
             >
               Clear filters
             </button>
@@ -152,7 +152,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
           </ul>
         ) : (
           <div className="mt-4 rounded-[var(--radius-plot)] border-2 border-dashed border-line p-6 sm:p-8">
-            <p className="font-display text-[1.5rem] font-semibold">No plots match those filters</p>
+            <p className="font-display text-[1.5rem]">No plots match those filters</p>
             <p className="mt-2 max-w-[52ch] text-muted">
               Try a different size or budget, or tell us what you are looking for and we will let you know when
               something comes up.
@@ -168,7 +168,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
               <button
                 type="button"
                 onClick={() => update(EMPTY)}
-                className="min-h-12 rounded-[var(--radius-plot)] border-2 border-brand-green px-5 font-display text-[1.1875rem] font-semibold text-brand-green hover:bg-mist"
+                className="min-h-12 rounded-[var(--radius-plot)] border border-charcoal-900/80 px-5 text-[0.9375rem] font-semibold tracking-[0.02em] text-charcoal-900 hover:bg-charcoal-900 hover:text-ivory-50"
               >
                 Clear filters
               </button>

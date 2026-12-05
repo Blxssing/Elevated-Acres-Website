@@ -1,55 +1,86 @@
 @import "tailwindcss";
 
-/* Elevated Acres design tokens. Documented in DESIGN.md and shown at /design-system. */
+/* Elevated Acres design tokens (premium redesign). Documented in DESIGN.md and
+   docs/redesign/design-system.md, shown at /design-system. */
 @theme {
-  /* Brand colours, from the society's logo */
+  /* Forest: dark bands, footer, scrims */
+  --color-forest-950: #0b1f0e;
+  --color-forest-900: #12301a;
+  --color-forest-800: #1a4425;
+
+  /* Ivory: page and section backgrounds, lines */
+  --color-ivory-50: #fbf8f2;
+  --color-ivory-100: #f5f0e6;
+  --color-ivory-200: #eae2d3;
+  --color-ivory-300: #d9d2c3;
+
+  /* Charcoal: text */
+  --color-charcoal-900: #1c1f1d;
+  --color-charcoal-700: #3a403c;
+  --color-charcoal-500: #5e655f;
+
+  /* Gold: thin lines, eyebrows, numerals. Never a large fill, never a gradient. */
+  --color-gold-400: #c9a56a; /* on dark only (6.2:1 on forest-900) */
+  --color-gold-500: #b8904f; /* hairlines and icons on ivory; not text (2.8:1) */
+  --color-gold-700: #8c6a33; /* gold text on ivory (4.7:1) */
+
+  /* Logo colours */
   --color-brand-green: #1c6605;
   --color-brand-maroon: #990100;
-  --color-gold-dark: #cb801a;
-  --color-gold-light: #fef9b7;
 
-  /* Supporting colours */
-  --color-green-deep: #123f04;
-  --color-green-night: #0e2a05;
-  --color-ink: #1a2316;
-  --color-muted: #4a5442;
-  --color-mist: #f1f5ec;
-  --color-line: #d5e0cc;
+  /* Legacy names from the first design system, pointed at the new palette so older
+     markup restyles consistently. Prefer the new names in new code. */
+  --color-ink: #1c1f1d;
+  --color-muted: #5e655f;
+  --color-mist: #f5f0e6;
+  --color-line: #eae2d3;
+  --color-green-deep: #1a4425;
+  --color-green-night: #0b1f0e;
+  --color-gold-light: #c9a56a;
+  --color-gold-dark: #8c6a33;
 
-  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  --radius-plot: 6px;
+  --radius-control: 2px;
+  --radius-card: 4px;
+  --radius-plot: 4px; /* legacy alias */
+
+  --ease-out-quiet: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
-    background: #fff;
-    color: var(--color-ink);
+    background: var(--color-ivory-50);
+    color: var(--color-charcoal-900);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
-    line-height: 1.6;
+    line-height: 1.65;
   }
   h1,
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 400;
+    font-optical-sizing: auto;
     text-wrap: balance;
-    letter-spacing: -0.005em;
+    letter-spacing: -0.01em;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
-    outline: 3px solid var(--color-brand-maroon);
+    outline: 2px solid var(--color-brand-maroon);
     outline-offset: 3px;
     border-radius: 2px;
   }
   .on-dark :focus-visible {
-    outline-color: var(--color-gold-light);
+    outline-color: var(--color-gold-400);
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -66,44 +97,112 @@
 }
 
 @layer components {
-  /* Gold, as in the logo: dark-light-dark sheen. Text on it must be green-night (4.9:1 at
-     the dark end). Never put gold text on white (3.2:1). */
+  /* Gold action on dark bands. Flat, no sheen: text on it is forest-950 (7.4:1). */
   .bg-gold {
-    background-image: linear-gradient(
-      105deg,
-      var(--color-gold-dark) 0%,
-      #f2d98a 45%,
-      var(--color-gold-light) 62%,
-      var(--color-gold-dark) 100%
-    );
+    background-color: var(--color-gold-400);
+  }
+
+  .container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem; /* 1280px */
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-page {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-page {
+      padding-inline: 3rem;
+    }
+  }
+
+  .section-pad {
+    padding-block: 4.5rem;
+  }
+  @media (min-width: 1024px) {
+    .section-pad {
+      padding-block: 7.5rem;
+    }
   }
 
   .type-display {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.75rem, 7vw + 1rem, 5.25rem);
-    line-height: 0.95;
+    font-weight: 400;
+    font-size: clamp(2.75rem, 5.5vw + 1rem, 6rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
   .type-h1 {
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: clamp(2.5rem, 4vw + 1.25rem, 4rem);
-    line-height: 0.98;
+    font-weight: 400;
+    font-size: clamp(2.375rem, 3vw + 1.5rem, 4rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
   }
   .type-h2 {
-    font-size: clamp(2rem, 3vw + 1.25rem, 3.25rem);
-    line-height: 1;
-  }
-  .type-h3 {
-    font-size: 1.5rem;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.875rem, 2vw + 1.25rem, 3rem);
     line-height: 1.1;
   }
+  .type-h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(1.375rem, 0.5vw + 1.25rem, 1.75rem);
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+  }
+  .type-eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+  }
+  @media (min-width: 1024px) {
+    .type-eyebrow {
+      font-size: 0.875rem;
+    }
+  }
   .type-lead {
-    font-size: clamp(1.125rem, 0.5vw + 1rem, 1.3125rem);
+    font-size: clamp(1.125rem, 0.5vw + 1rem, 1.375rem);
+    line-height: 1.5;
+  }
+  .type-small {
+    font-size: 0.9375rem;
     line-height: 1.5;
   }
 
-  /* The one orchestrated motion: the highlighted plot's boundary is surveyed in on load. */
+  /* Text link with a gold underline that firms up on hover. */
+  .link-quiet {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-gold-500);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 200ms var(--ease-out-quiet);
+  }
+  .link-quiet:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Section entrance: a short fade and rise, only once JS has marked the page ready, so
+     content is never hidden without JavaScript. See components/Reveal.tsx. */
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 400ms var(--ease-out-quiet),
+      transform 400ms var(--ease-out-quiet);
+  }
+  .js-reveal [data-reveal][data-revealed] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* The survey-plan motif's boundary draw, kept for the existing illustrations. */
   .survey-draw {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
@@ -112,6 +211,13 @@
   .survey-beacon {
     opacity: 0;
     animation: beacon-in 0.4s forwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }
 
