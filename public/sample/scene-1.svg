@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#dfe9d3"/>
+<path d="M0,420 C200,330 380,360 560,300 C760,230 980,290 1200,250 L1200,800 L0,800 Z" fill="#9bbf7e"/>
+<path d="M0,520 C260,450 520,500 760,440 C940,395 1080,430 1200,410 L1200,800 L0,800 Z" fill="#6f9d4f"/>
+<path d="M0,640 C300,590 640,640 1200,580 L1200,800 L0,800 Z" fill="#4c7d30"/><path d="M120,560 L300,548 L320,690 L110,700 Z" fill="none" stroke="#fef9b7" stroke-width="4" stroke-dasharray="16 10"/><path d="M320,546 L500,534 L520,676 L310,686 Z" fill="none" stroke="#fef9b7" stroke-width="4" stroke-dasharray="16 10"/>
+<g font-family="Arial Narrow, Arial, sans-serif" font-weight="700">
+<rect x="40" y="40" width="300" height="64" rx="6" fill="#990100"/>
+<text x="190" y="84" text-anchor="middle" font-size="34" fill="#fff" letter-spacing="3">SAMPLE IMAGE</text>
+<text x="1160" y="770" text-anchor="end" font-size="26" fill="#123f04" fill-opacity="0.75">Illustration only. Not a real project.</text>
+</g>
+</svg>

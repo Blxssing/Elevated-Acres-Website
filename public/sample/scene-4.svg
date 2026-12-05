@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800">
+<rect width="1200" height="800" fill="#e4ecd8"/>
+<path d="M0,420 C200,330 380,360 560,300 C760,230 980,290 1200,250 L1200,800 L0,800 Z" fill="#9bbf7e"/>
+<path d="M0,520 C260,450 520,500 760,440 C940,395 1080,430 1200,410 L1200,800 L0,800 Z" fill="#6f9d4f"/>
+<path d="M0,640 C300,590 640,640 1200,580 L1200,800 L0,800 Z" fill="#4c7d30"/><rect x="420" y="430" width="24" height="260" fill="#123f04"/><rect x="756" y="430" width="24" height="260" fill="#123f04"/><g stroke="#123f04" stroke-width="10"><line x1="444" y1="470" x2="756" y2="470"/><line x1="444" y1="560" x2="756" y2="560"/><line x1="470" y1="470" x2="470" y2="690"/><line x1="510" y1="470" x2="510" y2="690"/><line x1="550" y1="470" x2="550" y2="690"/><line x1="590" y1="470" x2="590" y2="690"/><line x1="630" y1="470" x2="630" y2="690"/><line x1="670" y1="470" x2="670" y2="690"/><line x1="710" y1="470" x2="710" y2="690"/><line x1="750" y1="470" x2="750" y2="690"/></g>
+<g font-family="Arial Narrow, Arial, sans-serif" font-weight="700">
+<rect x="40" y="40" width="300" height="64" rx="6" fill="#990100"/>
+<text x="190" y="84" text-anchor="middle" font-size="34" fill="#fff" letter-spacing="3">SAMPLE IMAGE</text>
+<text x="1160" y="770" text-anchor="end" font-size="26" fill="#123f04" fill-opacity="0.75">Illustration only. Not a real project.</text>
+</g>
+</svg>
