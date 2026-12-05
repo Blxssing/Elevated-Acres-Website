@@ -84,6 +84,12 @@
     font-size: clamp(2.75rem, 7vw + 1rem, 5.25rem);
     line-height: 0.95;
   }
+  .type-h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.5rem, 4vw + 1.25rem, 4rem);
+    line-height: 0.98;
+  }
   .type-h2 {
     font-size: clamp(2rem, 3vw + 1.25rem, 3.25rem);
     line-height: 1;

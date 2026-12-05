@@ -1,11 +1,13 @@
 import { ButtonLink } from "@/components/Button";
 import { Icon } from "@/components/Icon";
-import { ParcelShape } from "@/components/ParcelShape";
 import { Placeholder, PlaceholderNote } from "@/components/Placeholder";
+import { ProjectCard } from "@/components/ProjectCard";
+import { SampleBadge } from "@/components/Sample";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SurveyPlan } from "@/components/SurveyPlan";
 import { WhatsAppFab } from "@/components/WhatsAppFab";
+import { getLocations, getProjects } from "@/content/listings";
 import { site, whatsappLink } from "@/content/site";
 
 // Draft copy for the society to approve. Facts come only from src/content/site.ts.
@@ -16,8 +18,6 @@ const steps = [
   { title: "Agree the price and payment", body: "Settle the price and how you will pay, in writing." },
   { title: "Complete the paperwork", body: "Sign the sale agreement and follow the title process with the society." },
 ];
-
-const projectSlots = [0, 1, 2];
 
 const orgJsonLd = {
   "@context": "https://schema.org",
@@ -32,7 +32,10 @@ const orgJsonLd = {
   },
 };
 
-export default function Home() {
+export default async function Home() {
+  const [projects, locations] = await Promise.all([getProjects(), getLocations()]);
+  const featured = projects.slice(0, 3);
+  const locName = (slug: string) => locations.find((l) => l.slug === slug)?.name ?? slug;
   return (
     <>
       <a
@@ -62,8 +65,8 @@ export default function Home() {
                 >
                   Chat on WhatsApp
                 </ButtonLink>
-                <ButtonLink href="#projects" variant="outline-light">
-                  See current projects
+                <ButtonLink href="/plots-for-sale" variant="outline-light">
+                  See plots for sale
                 </ButtonLink>
               </div>
             </div>
@@ -79,63 +82,38 @@ export default function Home() {
         <section id="projects" aria-labelledby="projects-title" className="bg-white">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
             <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-              <h2 id="projects-title" className="type-h2 text-brand-green lg:col-span-5">
-                Current projects
-              </h2>
-              <div className="lg:col-span-7">
-                <PlaceholderNote>
-                  The society has not supplied its project list yet. Each card below holds the place of one project.
-                  Names, locations, plot sizes, prices and title status will be added only from the society&rsquo;s own
-                  records.
-                </PlaceholderNote>
+              <div className="lg:col-span-5">
+                <h2 id="projects-title" className="type-h2 text-brand-green">
+                  Current projects
+                </h2>
+                <a
+                  href="/plots-for-sale"
+                  className="mt-4 inline-flex min-h-12 items-center gap-1.5 font-display text-[1.1875rem] font-semibold text-brand-green underline-offset-4 hover:underline"
+                >
+                  See all plots for sale <Icon name="arrowRight" className="size-5" />
+                </a>
               </div>
+              {featured.some((p) => p.sample) && (
+                <div className="lg:col-span-7">
+                  <p data-sample="" className="flex items-start gap-3 rounded-sm border border-brand-maroon/40 bg-[#fbeceb] px-4 py-3 text-[0.9375rem] leading-snug text-brand-maroon">
+                    <SampleBadge className="mt-px shrink-0" />
+                    <span>
+                      These projects are fictional sample data, there to show how listings will look. The society&rsquo;s
+                      real projects will replace them.
+                    </span>
+                  </p>
+                </div>
+              )}
             </div>
 
             <p className="mt-8 text-[0.9375rem] text-muted md:hidden" aria-hidden="true">
-              Swipe sideways to see all three.
+              Swipe sideways to see more.
             </p>
-            {/* Phones: a swipeable row, so placeholder cards don't stack into a long scroll. */}
+            {/* Phones: a swipeable row, so cards don't stack into a long scroll. */}
             <ul className="-mx-4 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-3 md:mx-0 md:mt-10 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
-              {projectSlots.map((i) => (
-                <li
-                  key={i}
-                  className="flex w-[84%] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-plot)] border border-line bg-white md:w-auto"
-                >
-                  <div className="aspect-[206/126] bg-mist">
-                    <ParcelShape variant={i} />
-                  </div>
-                  <div className="flex flex-1 flex-col gap-4 p-5">
-                    <h3 className="type-h3 text-ink">
-                      <Placeholder>project name</Placeholder>
-                    </h3>
-                    <dl className="grid grid-cols-[6.25rem_1fr] gap-x-2 gap-y-2.5 text-[0.9375rem]">
-                      <dt className="text-muted">Location</dt>
-                      <dd>
-                        <Placeholder>location</Placeholder>
-                      </dd>
-                      <dt className="text-muted">Plot sizes</dt>
-                      <dd>
-                        <Placeholder>plot sizes</Placeholder>
-                      </dd>
-                      <dt className="text-muted">Price</dt>
-                      <dd>
-                        <Placeholder>price</Placeholder>
-                      </dd>
-                      <dt className="text-muted">Title status</dt>
-                      <dd>
-                        <Placeholder>title status</Placeholder>
-                      </dd>
-                    </dl>
-                    <ButtonLink
-                      href={whatsappLink("Hello Elevated Acres, please send me details of your current projects.")}
-                      variant="outline-green"
-                      icon="whatsapp"
-                      external
-                      className="mt-auto"
-                    >
-                      Ask about this project
-                    </ButtonLink>
-                  </div>
+              {featured.map((p) => (
+                <li key={p.slug} className="w-[84%] shrink-0 snap-start md:w-auto">
+                  <ProjectCard project={p} locationName={locName(p.location)} />
                 </li>
               ))}
             </ul>

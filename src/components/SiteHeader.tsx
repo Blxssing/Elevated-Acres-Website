@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { nav, whatsappLink } from "@/content/site";
@@ -6,12 +7,12 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
-        <a href="#top" className="shrink-0" aria-label="Elevated Acres, back to top">
+        <Link href="/" className="shrink-0" aria-label="Elevated Acres home">
           <Logo className="h-[62px] w-auto lg:h-[75px]" preload />
-        </a>
+        </Link>
 
         <nav aria-label="Main" className="hidden md:block">
-          <ul className="flex items-center gap-7 font-display text-[1.1875rem] font-semibold">
+          <ul className="flex items-center gap-6 font-display text-[1.1875rem] font-semibold">
             {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="text-ink underline-offset-8 hover:text-brand-green hover:underline">

@@ -49,12 +49,19 @@ Sentence case everywhere. No all-caps labels, no single highlighted word in a he
 - `Placeholder` and `PlaceholderNote`: dashed maroon, or gold on dark backgrounds. They mark anything the society has not confirmed. Each carries `data-placeholder`.
 - `SiteHeader`: logo, menu and WhatsApp button. The phone menu is a native `<details>` element, so the page ships no menu JavaScript.
 - `SurveyPlan` and `ParcelShape`: the illustrations.
+- `PageShell` and `PageHero`: every inner page (skip link, header, green title band with breadcrumbs, footer).
+- `SampleBadge` and `SampleBanner`: maroon SAMPLE label on fictional listings. Each carries `data-sample`.
+- `ProjectCard`: one link per card; picture, location, from-price, sizes, title status.
+- `PlotFinder`: GET form with location, size and budget filters; filters live, keeps the URL in step.
+- `InstalmentCalculator`: (instalment price − deposit) ÷ months, no interest added.
+- `SiteVisitRequest`: builds a WhatsApp message; nothing is submitted.
+- `Gallery` and `ProjectMap`: the map is an illustration unless a project has real coordinates.
 - `SiteFooter` and `WhatsAppFab` (the floating WhatsApp button on phones).
 
 ## Rules
 
 1. Never invent listings, prices, title status, testimonials or address details. Use `Placeholder` until the society supplies them.
-2. Before launch, this must return 0: `document.querySelectorAll('[data-placeholder]').length`
+2. Before launch, this must return 0 on every page: `document.querySelectorAll('[data-placeholder], [data-sample]').length`
 3. Never copy optiven.co.ke text, images, code or branding.
 4. One orchestrated motion only: the highlighted plot's boundary is surveyed in on load. It is turned off under `prefers-reduced-motion`.
 5. Lighthouse mobile targets: performance 90+, SEO 95+, accessibility 95+.
