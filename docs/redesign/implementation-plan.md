@@ -28,7 +28,10 @@ Project instructions (`CLAUDE.md`), 11 project skills, 9 agents, QA scripts, des
 - `/design-system` reference page updated.
 - Done when: all components on the reference page pass the gate; existing pages still build.
 
-## Phase 2: homepage
+## Phase 2: homepage. Built, awaiting review (`redesign/phase-2-homepage`)
+
+Built with the design-taste-frontend skill under the site's rules (plan and copy: `phase-2-homepage-plan.md`; screens: `docs/review/redesign-phase-2/`). Waiting on the owner's photographs: six "Photo to come" slots in `public/media/home`, replaced with `node scripts/media/encode-image.mjs <photo> <slot> --out public/media/home --source real --alt "..."`. The original Phase 2 notes follow.
+
 
 Sections, in order, each with one job:
 
