@@ -35,7 +35,7 @@ Projects and locations are typed (`src/content/listings/types.ts`) and read only
 
 The current listings are **fictional SAMPLE data** (`src/content/listings/sample-data.ts`), each marked `sample: true` and labelled SAMPLE on the page. A build with `LAUNCH=1` fails while any sample record remains.
 
-Pages: `/plots-for-sale`, `/locations`, `/locations/[slug]`, `/projects/[slug]`, `/instalment-calculator`.
+Pages: `/plots-for-sale`, `/locations`, `/locations/[slug]`, `/projects/[slug]`.
 
 There are no forms that submit anywhere. Enquiries and site-visit requests open WhatsApp with the message filled in.
 

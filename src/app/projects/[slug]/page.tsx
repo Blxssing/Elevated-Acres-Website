@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/Button";
 import { Gallery } from "@/components/Gallery";
 import { Icon } from "@/components/Icon";
-import { InstalmentCalculator } from "@/components/InstalmentCalculator";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -21,7 +20,6 @@ import {
   plotSizeLabel,
   titleStatusLabel,
 } from "@/content/listings";
-import { calcOptions } from "@/content/listings/calc";
 import { whatsappLink } from "@/content/site";
 
 export const dynamicParams = false;
@@ -156,7 +154,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </dl>
             <p className="mt-4 max-w-[65ch] text-muted">
               Paying in full costs the cash price. Paying in instalments costs the instalment price, spread over the
-              plan. Estimate your monthly payment with the calculator below.
+              plan.
             </p>
           </Block>
 
@@ -214,7 +212,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   ["#title", "Title status"],
                   ["#gallery", "Gallery"],
                   ["#map", "Location"],
-                  ["#calculator", "Instalment calculator"],
                   ["#site-visit", "Site visit"],
                 ].map(([href, label]) => (
                   <li key={href}>
@@ -231,18 +228,6 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </aside>
       </div>
-
-      <section id="calculator" aria-labelledby="calculator-title" className="scroll-mt-20 bg-mist">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-16">
-          <h2 id="calculator-title" className="type-h2 text-brand-green">
-            Instalment calculator
-          </h2>
-          <p className="mt-3 max-w-[60ch] text-muted">Pick a plot size, set your deposit and see the monthly payment.</p>
-          <div className="mt-6">
-            <InstalmentCalculator options={calcOptions([p], false)} allowCustom={false} />
-          </div>
-        </div>
-      </section>
 
       <section id="site-visit" aria-labelledby="visit-title" className="scroll-mt-20 bg-white">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:py-16">

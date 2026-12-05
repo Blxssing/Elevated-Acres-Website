@@ -53,7 +53,6 @@ Sentence case everywhere. No all-caps labels, no single highlighted word in a he
 - `SampleBadge` and `SampleBanner`: maroon SAMPLE label on fictional listings. Each carries `data-sample`.
 - `ProjectCard`: one link per card; picture, location, from-price, sizes, title status.
 - `PlotFinder`: GET form with location, size and budget filters; filters live, keeps the URL in step.
-- `InstalmentCalculator`: (instalment price − deposit) ÷ months, no interest added.
 - `SiteVisitRequest`: builds a WhatsApp message; nothing is submitted.
 - `Gallery` and `ProjectMap`: the map is an illustration unless a project has real coordinates.
 - `SiteFooter` and `WhatsAppFab` (the floating WhatsApp button on phones).

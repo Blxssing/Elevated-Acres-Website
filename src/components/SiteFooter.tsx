@@ -11,7 +11,7 @@ export function SiteFooter() {
         <p className="font-display text-[1.75rem] font-semibold leading-tight text-gold-light">{site.tagline}</p>
         <nav aria-label="Footer">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {[...nav, { href: "/locations", label: "Locations" }].map((item) => (
+            {nav.map((item) => (
               <li key={item.href}>
                 <a href={item.href} className="inline-flex min-h-12 items-center text-white/90 underline-offset-4 hover:underline">
                   {item.label}

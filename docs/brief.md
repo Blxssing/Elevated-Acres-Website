@@ -50,7 +50,7 @@ optiven.co.ke, for **features only**. Never copy its text, images, code or brand
 |---|---|---|
 | 0 | Toolkit readiness: skills, plugins and MCP servers tested and backed up | Done, 5 December 2026 |
 | 1 | Design system and homepage only, mobile first, with marked placeholders. Mobile and desktop screenshots and Lighthouse results for review. | Built on branch `phase-1/design-system-homepage`, awaiting review |
-| 2 | Listings: plots for sale with filters, locations, project pages, instalment calculator. Fictional SAMPLE data. | Built on branch `phase-2/listings`, awaiting review |
+| 2 | Listings: plots for sale with filters, locations and project pages. Fictional SAMPLE data. Instalment calculator postponed. | Built on branch `phase-2/listings`, awaiting review |
 | 3 | About, How to Buy, Due Diligence, Diaspora, FAQ, Blog, Contact, Privacy Policy and SEO. WhatsApp links, no forms, until a backend is chosen. | After Phase 2 review |
 
 ## Open questions
