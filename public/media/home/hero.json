@@ -1,0 +1,17 @@
+{
+  "src": "/media/home/hero-2400.webp",
+  "alt": "Photo to come: wide view of a development",
+  "width": 2400,
+  "height": 1000,
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcSet": "/media/home/hero-2400.avif 2400w, /media/home/hero-1600.avif 1600w, /media/home/hero-800.avif 800w"
+    },
+    {
+      "type": "image/webp",
+      "srcSet": "/media/home/hero-2400.webp 2400w, /media/home/hero-1600.webp 1600w, /media/home/hero-800.webp 800w"
+    }
+  ],
+  "source": "sample"
+}

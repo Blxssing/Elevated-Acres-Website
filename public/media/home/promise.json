@@ -1,0 +1,17 @@
+{
+  "src": "/media/home/promise-1200.webp",
+  "alt": "Photo to come: the land, tall frame",
+  "width": 1200,
+  "height": 1500,
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcSet": "/media/home/promise-1200.avif 1200w, /media/home/promise-600.avif 600w"
+    },
+    {
+      "type": "image/webp",
+      "srcSet": "/media/home/promise-1200.webp 1200w, /media/home/promise-600.webp 600w"
+    }
+  ],
+  "source": "sample"
+}

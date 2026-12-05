@@ -51,7 +51,7 @@ export function ButtonLink({ href, children, variant = "primary", icon, external
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={`inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[var(--radius-control)] px-6 py-3 text-[0.9375rem] font-semibold leading-none tracking-[0.02em] transition-colors duration-200 ease-[var(--ease-out-quiet)] ${styles[alias[variant]]} ${className}`}
+      className={`btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[var(--radius-control)] px-6 py-3 text-[0.9375rem] font-semibold leading-none tracking-[0.02em] transition-colors duration-200 ease-[var(--ease-out-quiet)] ${styles[alias[variant]]} ${className}`}
     >
       {icon && <Icon name={icon} className="size-[1.125rem] shrink-0" />}
       {children}

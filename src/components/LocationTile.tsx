@@ -1,3 +1,4 @@
+import { ContourLines } from "@/components/content";
 import { Icon } from "@/components/Icon";
 import { IllustrationBadge } from "@/components/media/MediaFrame";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
@@ -29,6 +30,7 @@ export function LocationTile({
       href={href}
       className="group relative block aspect-[4/5] overflow-hidden rounded-[var(--radius-card)] bg-forest-800 text-ivory-50"
     >
+      {!image && <ContourLines className="z-0" />}
       {image && (
         <ResponsiveImage
           image={image}
@@ -37,7 +39,7 @@ export function LocationTile({
           className="absolute inset-0 size-full object-cover transition-transform duration-700 ease-[var(--ease-out-quiet)] group-hover:scale-[1.04]"
         />
       )}
-      <span className="absolute inset-0 bg-gradient-to-t from-forest-950/85 via-forest-950/25 to-transparent" />
+      <span className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/55 to-transparent" />
       <span className="absolute right-3 top-3 flex gap-2">
         {sample && <SampleBadge />}
         {image?.source === "illustration" && <IllustrationBadge />}

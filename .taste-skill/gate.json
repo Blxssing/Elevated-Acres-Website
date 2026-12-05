@@ -1,0 +1,889 @@
+{
+ "start": "2026-12-05T17:14:28.516Z",
+ "round": 3,
+ "idle": 0,
+ "errors": 0,
+ "status": "open",
+ "history": [
+  {
+   "at": "2026-12-05T17:31:47.305Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 52,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T17:35:46.098Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 32,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-05T17:39:43.563Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 10,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": "out/index.html",
+  "url": null,
+  "root": "out",
+  "kind": "product",
+  "category": "plots of land for sale in Kenya",
+  "primary": "Book a site visit",
+  "rounds": 3,
+  "start": "2026-12-05T17:14:28.516Z",
+  "by": "gate.mjs --start"
+ },
+ "manual": true,
+ "roundKey": "a2acd7208fe1ad99:fb57a95f",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "a2acd7208fe1ad99",
+ "page": "out/index.html",
+ "found": {
+  "fails": [
+   {
+    "check": "placeholder",
+    "where": "div.mo-pc__text > div > div.mt-5 > p.border.border-dashed \"Placeholder. These steps are a draft. Th\"",
+    "msg": "\"Placeholder\" is a placeholder left on the page",
+    "fix": "write the real words: take the name or figure from the brief, or remove the claim; no bracketed placeholder ships",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "placeholder"
+    ],
+    "wheres": [
+     "div.mo-pc__text > div > div.mt-5 > p.border.border-dashed \"Placeholder. These steps are a draft. Th\""
+    ]
+   },
+   {
+    "check": "sample-label",
+    "where": "div.grid.gap-5 > div:nth-of-type(2) > p.flex.items-start > span.inline-flex.items-center \"SAMPLE\"",
+    "msg": "21 lines tag the page's figures as samples: \"SAMPLE\", \"SAMPLE\", \"Sample Ridge Gardens\", \"Sample Ridge\", ...; one quiet note at most",
+    "fix": "drop the \"sample\" tags and any note that names and figures are examples: take each from the brief, or remove the claim",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "sample-label"
+    ],
+    "wheres": [
+     "div.grid.gap-5 > div:nth-of-type(2) > p.flex.items-start > span.inline-flex.items-center \"SAMPLE\""
+    ]
+   },
+   {
+    "check": "text-only",
+    "where": "section#visit \"Questions before a visit\"",
+    "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "text-only"
+    ],
+    "wheres": [
+     "section#visit \"Questions before a visit\""
+    ]
+   },
+   {
+    "check": "cta",
+    "where": "section#visit \"Questions before a visit\"",
+    "msg": "the last section before the footer ends with no button",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "cta"
+    ],
+    "wheres": [
+     "section#visit \"Questions before a visit\""
+    ]
+   },
+   {
+    "check": "copy-headings",
+    "where": "li.card.shrink-0:nth-of-type(1) > article.group.relative > div.flex.flex-1 > h3.type-h3 \"Sample Ridge Gardens\"",
+    "msg": "\"Sample Ridge Gardens\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Sample Ridge Heights\", \"Sample Valley Court\", \"See the beacons\", \"Agree and sign\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "li.card.shrink-0:nth-of-type(1) > article.group.relative > div.flex.flex-1 > h3.type-h3 \"Sample Ridge Gardens\""
+    ]
+   },
+   {
+    "check": "product-shown",
+    "where": "section#top \"Plots for sale in Kenya. See them first.\"",
+    "msg": "the hero of this product page shows no photograph and no render of the product: the page's pictures (\"Photo to come: wide view of a \", \"Photo to come: the office or t\", \"Photo to come: a site visit on\") sit below it",
+    "fix": "lead with the product itself: the client's photograph of it, else stand-in photographs of its kind (photos.mjs search), a render (assets/objects/product-render, [data-product], data-product-place=hero) only when the brief asks for 3D; never a drawing, never mood stock, never another maker's product",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "product-shown"
+    ],
+    "wheres": [
+     "section#top \"Plots for sale in Kenya. See them first.\""
+    ]
+   },
+   {
+    "check": "street-number",
+    "where": "script[type=\"application/ld+json\"] \"Lydia Arcade, 3rd floor, Room 306\"",
+    "msg": "a streetAddress with a house number in the JSON-LD: \"Lydia Arcade, 3rd floor, Room 306\"; a real door, which the brief does not give",
+    "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "street-number"
+    ],
+    "wheres": [
+     "script[type=\"application/ld+json\"] \"Lydia Arcade, 3rd floor, Room 306\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "div.hero-text > div.hero__head > p.hero__fact.type-small > span.inline-flex.items-center:nth-of-type(1) \"0705 563 546\"",
+    "msg": "a phone number with its area code: \"0705 563 546\"; a visitor can dial it and reach a stranger (and 6 more like it: div:nth-of-type(1) > dl.mt-8.grid > div:nth-of-type(1) > dd.mt-2.font-display, div.grid.gap-8 > div:nth-of-type(2) > ul.mt-4.space-y-4 > li:nth-of-type(1), div:nth-of-type(2) > div.border-b.border-ivory-200 > details.group.border-t:nth-of-type(1) > p.pb-6.pr-12, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "div.hero-text > div.hero__head > p.hero__fact.type-small > span.inline-flex.items-center:nth-of-type(1) \"0705 563 546\""
+    ]
+   },
+   {
+    "check": "phone-number",
+    "where": "header.sticky.top-0 > div.container-page.flex > div.flex.items-center > a.inline-flex.min-h-12 \"https://wa.me/254705563546?text=Hello%20\"",
+    "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/254705563546?text=Hello%20\"; a visitor can dial it and reach a stranger (and 7 more like it: div.hero-text > div.hero__head > div.hero__actions.flex > a.btn.inline-flex:nth-of-type(1), div.wrap.container-page > div.flex.flex-col > div:nth-of-type(2) > a.btn.inline-flex, dl.mt-8.grid > div:nth-of-type(1) > dd.mt-2.font-display > a.link-quiet, ...)",
+    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "phone-number"
+    ],
+    "wheres": [
+     "header.sticky.top-0 > div.container-page.flex > div.flex.items-center > a.inline-flex.min-h-12 \"https://wa.me/254705563546?text=Hello%20\""
+    ]
+   },
+   {
+    "check": "focus-visible",
+    "where": "div.wrap.container-page > div.grid.gap-5 > div:nth-of-type(1) > a.mt-3.inline-flex \"See all plots for sale\"",
+    "msg": "Tab stop 10, a \"See all plots for sale\": the focus lands on something you cannot see",
+    "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "focus-visible"
+    ],
+    "wheres": [
+     "div.wrap.container-page > div.grid.gap-5 > div:nth-of-type(1) > a.mt-3.inline-flex \"See all plots for sale\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "header.sticky.top-0 \"Skip to contentPlots for saleLocationsHo\"",
+    "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+    "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "header.sticky.top-0 \"Skip to contentPlots for saleLocationsHo\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "li:nth-of-type(3) > ul.flex.gap-x-5 > li.flex.items-center:nth-of-type(1) > span \"Facebook: Elevated Acres\"",
+    "msg": "left edge at 44px, 8px off a common edge of its section at 52px (3 elements, like span.inline-flex.flex-wrap); 2 more in this section off the grid too (span at 44px, span at 44px)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "li:nth-of-type(3) > ul.flex.gap-x-5 > li.flex.items-center:nth-of-type(1) > span \"Facebook: Elevated Acres\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#locations / section#how-it-works",
+    "msg": "324px between these sections, +77% against the median 183px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#locations / section#how-it-works"
+    ]
+   },
+   {
+    "check": "photo-repeat",
+    "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img \"step-visit.webp\"",
+    "msg": "the photograph step-visit.webp is shown 3 times on the page: a picture the visitor has already seen",
+    "fix": "show each view of the product once: the hero side, the product section three-quarter, the use scene, the parts as close-ups or the exploded view, the order rear-quarter",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-repeat"
+    ],
+    "wheres": [
+     "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img \"step-visit.webp\""
+    ]
+   },
+   {
+    "check": "neighbour-ground",
+    "where": "#how-it-works section.bg-ivory-50 \"How buying a plot worksPlacehold\"",
+    "msg": "framed, 51px of #promise section.on-dark.bg-forest-900 \"What we sellEvery plot on this s\"'s ground shows",
+    "fix": "end the ground with the section",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "neighbour-ground"
+    ],
+    "wheres": [
+     "#how-it-works section.bg-ivory-50 \"How buying a plot worksPlacehold\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "div.wrap.container-page > div.flex.flex-col > div:nth-of-type(1) > p.mo-wh__text.mt-6 \"Every plot on this site is in a developm\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#how-it-works \"How buying a plot works Placeholder. The\"",
+    "msg": "starts \"border-left-color\" (0.3 s) the moment it is scrolled into view (an IntersectionObserver) on li.mo-pc__step:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#how-it-works > div.wrap.container-page \"How buying a plot works Placeholder. The\"",
+    "msg": "held on screen for 1 screen of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#how-it-works \"How buying a plot works\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-actions",
+    "where": "(the page)",
+    "msg": "the main action \"Book a site visit\" does not read word for word the same in the nav or hero and the closing section",
+    "fix": "few actions, one wording: at most 2 in the hero, the main action word for word in nav, hero and close",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "off-grid",
+    "where": "li:nth-of-type(3) > ul.flex.gap-x-5 > li.flex.items-center:nth-of-type(1) > span \"Facebook: Elevated Acres\"",
+    "msg": "two common left edges of one section 8px apart: 860px (3 elements, like this one) and 868px (3)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#top / section#developments",
+    "msg": "173px between these sections, -44% against the median 307px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#visit / footer.closing.on-dark",
+    "msg": "506px between these sections, +48% against the median 343px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#locations / section#how-it-works",
+    "msg": "uneven space at the edge of a band: 271px outside its edge, 72px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "nav.hidden > ul.flex.items-center > li:nth-of-type(1) > a.relative.inline-flex \"Plots for sale\"",
+    "msg": "\"Plots for sale\" goes to /plots-for-sale, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "nav.hidden > ul.flex.items-center > li:nth-of-type(2) > a.relative.inline-flex \"Locations\"",
+    "msg": "\"Locations\" goes to /locations, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "article.group.relative > div.flex.flex-1 > h3.type-h3 > a \"Sample Ridge Gardens\"",
+    "msg": "\"Sample Ridge Gardens\" goes to /projects/sample-ridge-gardens, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "article.group.relative > div.flex.flex-1 > h3.type-h3 > a \"Sample Ridge Heights\"",
+    "msg": "\"Sample Ridge Heights\" goes to /projects/sample-ridge-heights, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "article.group.relative > div.flex.flex-1 > h3.type-h3 > a \"Sample Valley Court\"",
+    "msg": "\"Sample Valley Court\" goes to /projects/sample-valley-court, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.container-page > ul.mt-8.flex > li.shrink-0:nth-of-type(1) > a.group.relative \"SAMPLE Sample County Sample Ridge 2 deve\"",
+    "msg": "\"SAMPLE Sample County Sample Ridge 2 deve\" goes to /locations/sample-ridge, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.container-page > ul.mt-8.flex > li.shrink-0:nth-of-type(2) > a.group.relative \"SAMPLE Sample County Sample Valley 2 dev\"",
+    "msg": "\"SAMPLE Sample County Sample Valley 2 dev\" goes to /locations/sample-valley, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.wrap.container-page > ul.mt-8.flex > li.shrink-0:nth-of-type(3) > a.group.relative \"SAMPLE Sample County Sample Plains 1 dev\"",
+    "msg": "\"SAMPLE Sample County Sample Plains 1 dev\" goes to /locations/sample-plains, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "article.group.relative > div.relative.overflow-hidden > picture.contents > img.absolute.inset-0 \"sample-scene-3-800.avif\"",
+    "msg": "7 photographs in more than one look: lightness from 0.14 to 0.62; the odd one out is sample-scene-3-800.avif",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (placehold): the page credits placehold; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.sticky.top-0 > a.sr-only.z-50 \"Skip to content\"",
+    "msg": "\"Skip to content\" opens a section headed \"Plots for sale in Kenya. See them first.\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "link-styles",
+    "where": "dl.mt-8.grid > div:nth-of-type(1) > dd.mt-2.font-display > a.link-quiet \"0705 563 546 (opens WhatsApp in a new ta\"",
+    "msg": "text links in 4 looks: no line, bold (4, like \"Book a site visit (o\"); underline, bold (2, like \"See all plots for sa\"); no line, regular (7, like \"Sample Ridge Gardens\"); underline, regular (1, like \"0705 563 546 (opens \")",
+    "fix": "give text links one look wherever they sit: one underline, one weight",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "section#locations \"Where our land is All locations SAMPLE T\"",
+    "msg": "4 flat grounds across the page (#fbf8f2 section x4, #f5f0e6 section, #12301a section, #0b1f0e footer): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#visit \"Questions before a visitWhatsApp0705 563\"",
+    "msg": "the content fills 43.2% of the section's height (389 of 900px): 55% or more (40% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.wrap.container-page > div.mo-pc__text > ol.mo-pc__steps > li.mo-pc__step:nth-of-type(1) \"Message us on WhatsAppTell us the area y\"",
+    "msg": "4 text blocks start on a left line at x 138, 26px from the container's left: text starts on the container's left, or on one split line (x 629, 732, 835) (also \"Visit the landWe take you to the\", \"See the beaconsCheck the plot's \", \"Agree and signSettle the price a\") (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "container-edges",
+    "where": "div.mo-pc__text > div > div.mt-5 > p.border.border-dashed \"Placeholder. These steps are a draft. Th\"",
+    "msg": "1 text block starts on a left line at x 129, 17px from the container's left: text starts on the container's left, or on one split line (x 629, 732, 835) (it is in a scroll scene: told as a WARN) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "split-pair",
+    "where": "section#promise > div.wrap.container-page \"What we sellEvery plot on this site is i\"",
+    "msg": "the split's columns are off the page's one pair of lines: its right column starts at x 939, the first split's at 732; its right column starts at x 939, on none of the split lines 629 (k=5), 732 (k=6), 835 (k=7) (it is in a scroll scene: told as a WARN) (SR-8)",
+    "fix": "start every split's right column on one shared line (wrap.left + k x (width + 24) / 12, k 5, 6 or 7; 6 on a place page) and end the left one 24px before it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "article.group.relative > div.flex.flex-1 > h3.type-h3 > a \"Sample Ridge Gardens\"",
+    "msg": "a 235x28px tap target (and 2 more like it on this screen): under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "tap-size",
+    "where": "dl.mt-8.grid > div:nth-of-type(1) > dd.mt-2.font-display > a.link-quiet \"0705 563 546 (opens WhatsApp in a new ta\"",
+    "msg": "a 200x39px tap target: under the 44px a phone needs",
+    "fix": "make every link and control outside running text 44px tall on a phone: display: inline-flex; align-items: center; min-height: 44px (a footer list then needs no gap), a 44px small button, or a transparent ::before laid past the box",
+    "widths": [
+     390,
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#developments / section#locations",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 111px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "article.group.relative > div.relative.overflow-hidden > picture.contents > img.absolute.inset-0 \"sample-scene-1-800.avif\"",
+    "msg": "7 photographs in more than one look: lightness from 0.13 to 0.60; the odd one out is sample-scene-1-800.avif",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.flex.flex-1 > dl.type-small.mt-4 > div:nth-of-type(1) > dd.font-semibold.tabular-nums \"KES 450,000\"",
+    "msg": "its last line holds only \"450,000\" (and 2 more like it: \"KES 1,100,000\", \"KES 300,000\")",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-brand-word",
+    "msg": "the brand name holds a listed word (elevated): read as the name, not counted",
+    "fix": "keep it when the brief gives this name and say so in the report; a name you coined gets another (copy.md, names.json) (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x5: \"elevated\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 118,
+   "layout": 13
+  }
+ },
+ "open": [
+  {
+   "check": "text-only",
+   "where": "section#visit \"Questions before a visit\"",
+   "msg": "the closing section is only text: no picture, icon, mock or effect in it",
+   "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "text-only"
+   ],
+   "wheres": [
+    "section#visit \"Questions before a visit\""
+   ]
+  },
+  {
+   "check": "cta",
+   "where": "section#visit \"Questions before a visit\"",
+   "msg": "the last section before the footer ends with no button",
+   "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "cta"
+   ],
+   "wheres": [
+    "section#visit \"Questions before a visit\""
+   ]
+  },
+  {
+   "check": "copy-headings",
+   "where": "li.card.shrink-0:nth-of-type(1) > article.group.relative > div.flex.flex-1 > h3.type-h3 \"Sample Ridge Gardens\"",
+   "msg": "\"Sample Ridge Gardens\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Sample Ridge Heights\", \"Sample Valley Court\", \"See the beacons\", \"Agree and sign\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "li.card.shrink-0:nth-of-type(1) > article.group.relative > div.flex.flex-1 > h3.type-h3 \"Sample Ridge Gardens\""
+   ]
+  },
+  {
+   "check": "product-shown",
+   "where": "section#top \"Plots for sale in Kenya. See them first.\"",
+   "msg": "the hero of this product page shows no photograph and no render of the product: the page's pictures (\"Photo to come: wide view of a \", \"Photo to come: the office or t\", \"Photo to come: a site visit on\") sit below it",
+   "fix": "lead with the product itself: the client's photograph of it, else stand-in photographs of its kind (photos.mjs search), a render (assets/objects/product-render, [data-product], data-product-place=hero) only when the brief asks for 3D; never a drawing, never mood stock, never another maker's product",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "product-shown"
+   ],
+   "wheres": [
+    "section#top \"Plots for sale in Kenya. See them first.\""
+   ]
+  },
+  {
+   "check": "focus-visible",
+   "where": "div.wrap.container-page > div.grid.gap-5 > div:nth-of-type(1) > a.mt-3.inline-flex \"See all plots for sale\"",
+   "msg": "Tab stop 10, a \"See all plots for sale\": the focus lands on something you cannot see",
+   "fix": "keep the kit's ring (system.css :focus-visible, 2px in --action, there at once); a control that hides itself shows on focus",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "focus-visible"
+   ],
+   "wheres": [
+    "div.wrap.container-page > div.grid.gap-5 > div:nth-of-type(1) > a.mt-3.inline-flex \"See all plots for sale\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "header.sticky.top-0 \"Skip to contentPlots for saleLocationsHo\"",
+   "msg": "a <header> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)",
+   "fix": "build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "header.sticky.top-0 \"Skip to contentPlots for saleLocationsHo\""
+   ]
+  },
+  {
+   "check": "off-grid",
+   "where": "li:nth-of-type(3) > ul.flex.gap-x-5 > li.flex.items-center:nth-of-type(1) > span \"Facebook: Elevated Acres\"",
+   "msg": "left edge at 44px, 8px off a common edge of its section at 52px (3 elements, like span.inline-flex.flex-wrap); 2 more in this section off the grid too (span at 44px, span at 44px)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "li:nth-of-type(3) > ul.flex.gap-x-5 > li.flex.items-center:nth-of-type(1) > span \"Facebook: Elevated Acres\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#locations / section#how-it-works",
+   "msg": "324px between these sections, +77% against the median 183px of gaps at a change of ground",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#locations / section#how-it-works"
+   ]
+  },
+  {
+   "check": "photo-repeat",
+   "where": "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img \"step-visit.webp\"",
+   "msg": "the photograph step-visit.webp is shown 3 times on the page: a picture the visitor has already seen",
+   "fix": "show each view of the product once: the hero side, the product section three-quarter, the use scene, the parts as close-ups or the exploded view, the order rear-quarter",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-repeat"
+   ],
+   "wheres": [
+    "ol.mo-pc__steps > li.mo-pc__step:nth-of-type(3) > figure.mo-pc__visual > img \"step-visit.webp\""
+   ]
+  },
+  {
+   "check": "neighbour-ground",
+   "where": "#how-it-works section.bg-ivory-50 \"How buying a plot worksPlacehold\"",
+   "msg": "framed, 51px of #promise section.on-dark.bg-forest-900 \"What we sellEvery plot on this s\"'s ground shows",
+   "fix": "end the ground with the section",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "neighbour-ground"
+   ],
+   "wheres": [
+    "#how-it-works section.bg-ivory-50 \"How buying a plot worksPlacehold\""
+   ]
+  }
+ ],
+ "waived": [
+  {
+   "check": "placeholder",
+   "where": "div.mo-pc__text > div > div.mt-5 > p.border.border-dashed \"Placeholder. These steps are a draft. Th\"",
+   "msg": "\"Placeholder\" is a placeholder left on the page",
+   "fix": "write the real words: take the name or figure from the brief, or remove the claim; no bracketed placeholder ships",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "placeholder"
+   ],
+   "wheres": [
+    "div.mo-pc__text > div > div.mt-5 > p.border.border-dashed \"Placeholder. These steps are a draft. Th\""
+   ],
+   "reason": "Site rule 1: unconfirmed buying steps must carry a visible placeholder until the society confirms them; nothing is invented."
+  },
+  {
+   "check": "sample-label",
+   "where": "div.grid.gap-5 > div:nth-of-type(2) > p.flex.items-start > span.inline-flex.items-center \"SAMPLE\"",
+   "msg": "21 lines tag the page's figures as samples: \"SAMPLE\", \"SAMPLE\", \"Sample Ridge Gardens\", \"Sample Ridge\", ...; one quiet note at most",
+   "fix": "drop the \"sample\" tags and any note that names and figures are examples: take each from the brief, or remove the claim",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "sample-label"
+   ],
+   "wheres": [
+    "div.grid.gap-5 > div:nth-of-type(2) > p.flex.items-start > span.inline-flex.items-center \"SAMPLE\""
+   ],
+   "reason": "Site rule 1: fictional listings must carry a SAMPLE label until the society's real developments replace them."
+  },
+  {
+   "check": "street-number",
+   "where": "script[type=\"application/ld+json\"] \"Lydia Arcade, 3rd floor, Room 306\"",
+   "msg": "a streetAddress with a house number in the JSON-LD: \"Lydia Arcade, 3rd floor, Room 306\"; a real door, which the brief does not give",
+   "fix": "print the street and the district only (\"Weserstraße, Berlin-Neukölln\"): no house number, unless the brief gives the address",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "street-number"
+   ],
+   "wheres": [
+    "script[type=\"application/ld+json\"] \"Lydia Arcade, 3rd floor, Room 306\""
+   ],
+   "reason": "Room 306, Lydia Arcade is the society's real office from the client notes; the owner chose to keep real contact facts."
+  },
+  {
+   "check": "phone-number",
+   "where": "div.hero-text > div.hero__head > p.hero__fact.type-small > span.inline-flex.items-center:nth-of-type(1) \"0705 563 546\"",
+   "msg": "a phone number with its area code: \"0705 563 546\"; a visitor can dial it and reach a stranger (and 6 more like it: div:nth-of-type(1) > dl.mt-8.grid > div:nth-of-type(1) > dd.mt-2.font-display, div.grid.gap-8 > div:nth-of-type(2) > ul.mt-4.space-y-4 > li:nth-of-type(1), div:nth-of-type(2) > div.border-b.border-ivory-200 > details.group.border-t:nth-of-type(1) > p.pb-6.pr-12, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "div.hero-text > div.hero__head > p.hero__fact.type-small > span.inline-flex.items-center:nth-of-type(1) \"0705 563 546\""
+   ],
+   "reason": "The owner chose 'Keep site rules': the society's real WhatsApp number 0705 563 546 is the site's main contact and must be shown."
+  },
+  {
+   "check": "phone-number",
+   "where": "header.sticky.top-0 > div.container-page.flex > div.flex.items-center > a.inline-flex.min-h-12 \"https://wa.me/254705563546?text=Hello%20\"",
+   "msg": "a WhatsApp link calls a number in a real dialable format: \"https://wa.me/254705563546?text=Hello%20\"; a visitor can dial it and reach a stranger (and 7 more like it: div.hero-text > div.hero__head > div.hero__actions.flex > a.btn.inline-flex:nth-of-type(1), div.wrap.container-page > div.flex.flex-col > div:nth-of-type(2) > a.btn.inline-flex, dl.mt-8.grid > div:nth-of-type(1) > dd.mt-2.font-display > a.link-quiet, ...)",
+   "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "phone-number"
+   ],
+   "wheres": [
+    "header.sticky.top-0 > div.container-page.flex > div.flex.items-center > a.inline-flex.min-h-12 \"https://wa.me/254705563546?text=Hello%20\""
+   ],
+   "reason": "The header's WhatsApp button opens the society's real number (owner's rule: WhatsApp links only, real number kept)."
+  }
+ ],
+ "warnCount": 32,
+ "at": "2026-12-05T17:39:43.564Z",
+ "openTold": true
+}

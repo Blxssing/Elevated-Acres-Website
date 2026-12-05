@@ -1,0 +1,145 @@
+/*
+  Homepage screen system (redesign Phase 2, design-taste-frontend layout rules) and the token shim
+  for the kit's motion layer and moments (public/assets). The kit's own system.css is not loaded:
+  these variables map its names onto the approved Elevated Acres palette and type.
+
+  One section per screen: every `main.screens > section` and `footer.closing` is --h screens tall
+  (1 or 2), its .wrap the one child, its h2 first, padded --padt under the top (the sticky header
+  covers --nav of it) and --padb above the bottom.
+*/
+
+:root {
+  /* kit token names -> Elevated Acres tokens */
+  --ink: var(--color-charcoal-900);
+  --bg: var(--color-ivory-50);
+  --card: #ffffff;
+  --muted: var(--color-charcoal-500);
+  --accent: var(--color-gold-700);
+  --action: var(--color-brand-green);
+  --action-ink: #ffffff;
+  --line: var(--color-ivory-200);
+  --line-strong: #cfc6b4;
+  --ease: var(--ease-out-quiet, cubic-bezier(.2, .8, .2, 1));
+  --r-btn: var(--radius-control);
+  --r-md: var(--radius-card);
+  --font-text: var(--font-sans);
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --t-lead: 1.25rem;
+  --t-h2: clamp(30px, 1.72vw + 23.3px, 48px);
+  --gutter: 24px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+
+  /* screens */
+  --nav: 81px;          /* SiteHeader: h-20 (lg:h-24) plus its 1px bottom border */
+  --padt: calc(var(--nav) + 32px);
+  --padb: 48px;
+  /* a focused control scrolls clear of the sticky header; a section anchor still lands on its screen */
+  scroll-padding-top: var(--nav);
+}
+@media (min-width: 1024px) {
+  :root { --nav: 97px; --padt: calc(var(--nav) + 48px); --padb: 72px; }
+}
+
+/* dark bands flip the kit's tokens so a moment reads on forest */
+.on-dark {
+  --ink: var(--color-ivory-50);
+  --bg: var(--color-forest-900);
+  --muted: var(--color-ivory-300);
+  --accent: var(--color-gold-400);
+  --line: rgb(251 248 242 / 0.15);
+}
+
+/* ---------------------------------------------------------------- the screens */
+main.screens > section,
+footer.closing {
+  scroll-margin-top: calc(-1 * var(--nav));
+  position: relative;
+  box-sizing: border-box;
+  min-height: calc(var(--h, 1) * 100lvh);
+  padding: var(--padt) 0 var(--padb);
+}
+main.screens > section > .wrap,
+footer.closing > .wrap { position: relative; z-index: 1; }
+
+/* .wrap is the content box itself: the same lines as the header's container-page (1184px wide at
+   1440, x 128-1312), with no inner padding, so the checks see the content on the container lines */
+.wrap.container-page {
+  --gut: 1.25rem;
+  width: min(100% - 2 * var(--gut), 76rem);
+  max-width: none;
+  padding-inline: 0;
+}
+@media (min-width: 640px) { .wrap.container-page { --gut: 2rem; } }
+@media (min-width: 1024px) { .wrap.container-page { --gut: 3rem; } }
+
+/* from a laptop up, exactly --h screens (content is sized to fit at 1024x768 and up) */
+@media (min-width: 1024px) and (min-height: 700px) {
+  main.screens > section,
+  footer.closing { min-height: 0; height: calc(var(--h, 1) * 100svh); }
+  main.screens > section > .wrap,
+  footer.closing > .wrap { height: 100%; }
+}
+
+/* ---------------------------------------------------------------- hero (product) */
+main.screens > section.hero {
+  --h: 1;
+  margin-top: calc(-1 * var(--nav));
+  min-height: 100svh;
+  padding: calc(var(--nav) + 32px) 0 24px;
+}
+.hero > .wrap > .hero-text { display: flex; flex-direction: column; min-height: calc(100svh - var(--nav) - 56px); }
+@media (min-width: 1024px) { .hero > .wrap, .hero > .wrap > .hero-text { min-height: 0; height: 100%; } }
+.hero__head { display: grid; gap: 20px; }
+.hero__stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 180px;
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-forest-900);
+}
+.hero__stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  main.screens > section.hero { height: 100svh; padding: calc(var(--nav) + 48px) 0 32px; }
+  .hero__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 24px; }
+  .hero__head h1 { grid-column: 1 / span 6; grid-row: 1 / span 3; align-self: end; margin: 0; }
+  .hero__head .hero__lead { grid-column: 7 / -1; grid-row: 1; align-self: end; margin: 0; }
+  .hero__head .hero__actions { grid-column: 7 / -1; grid-row: 2; }
+  .hero__head .hero__fact { grid-column: 7 / -1; grid-row: 3; }
+  .hero__stage { margin-top: 48px; }
+}
+
+/* ---------------------------------------------------------------- pinned chapters */
+#how-it-works .mo-pc__step h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.375rem; }
+#how-it-works.is-live .mo-pc__visuals { border-radius: var(--radius-card); overflow: hidden; background: var(--color-forest-900); }
+
+/* ---------------------------------------------------------------- statement */
+#promise .mo-wh__text { font-size: clamp(30px, 2.4vw + 16px, 52px); line-height: 1.14; max-width: 20ch; }
+#promise .promise__photo { position: relative; overflow: hidden; border-radius: var(--radius-card); aspect-ratio: 4 / 5; background: var(--color-forest-800); }
+#promise .promise__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  #promise .promise__photo { aspect-ratio: auto; height: 100%; }
+}
+
+/* tablets upright: the FAQ and the developments stack, so they take two screens there */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #developments, #visit { --h: 2; }
+}
+
+/* a "Photo to come" image keeps its label in view when the frame crops it */
+[data-placeholder] > picture > img, [data-placeholder] > img { object-position: 0 0; }
+
+
+/* the closing screen: the close word scales with the screen so close and links share one screen */
+footer.closing .close-word { font-size: clamp(2.75rem, min(5vw, 8svh) + 0.5rem, 5.5rem); line-height: 1; }
+
+/* short screens: the pictures give way so each section stays one screen */
+@media (min-width: 1024px) and (min-height: 700px) {
+  #developments .card > article > div:first-child { max-height: calc(100svh - 540px); }
+  #locations > .wrap { display: flex; flex-direction: column; }
+  #locations > .wrap > ul { flex: 1 1 0; min-height: 0; }
+  #locations > .wrap > ul > li > a { height: 100%; aspect-ratio: auto; max-height: calc((100vw - 96px) / 3 * 1.25); }
+}

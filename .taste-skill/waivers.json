@@ -1,0 +1,7 @@
+[
+  {"check": "phone-number", "target": "p.hero__fact", "reason": "The owner chose 'Keep site rules': the society's real WhatsApp number 0705 563 546 is the site's main contact and must be shown."},
+  {"check": "phone-number", "target": "header.sticky", "reason": "The header's WhatsApp button opens the society's real number (owner's rule: WhatsApp links only, real number kept)."},
+  {"check": "street-number", "target": "application/ld+json", "reason": "Room 306, Lydia Arcade is the society's real office from the client notes; the owner chose to keep real contact facts."},
+  {"check": "placeholder", "target": "Placeholder. These steps", "reason": "Site rule 1: unconfirmed buying steps must carry a visible placeholder until the society confirms them; nothing is invented."},
+  {"check": "sample-label", "target": "span.inline-flex.items-center", "reason": "Site rule 1: fictional listings must carry a SAMPLE label until the society's real developments replace them."}
+]

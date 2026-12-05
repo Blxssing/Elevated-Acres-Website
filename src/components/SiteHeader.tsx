@@ -11,7 +11,7 @@ import { nav, whatsappLink } from "@/content/site";
  *   scrolls. The page must start with a dark hero for its text to stay readable.
  * The phone menu is a native <details>, so it works without JavaScript.
  */
-export function SiteHeader({ variant = "solid" }: { variant?: "solid" | "overlay" }) {
+export function SiteHeader({ variant = "solid", skipTo }: { variant?: "solid" | "overlay"; skipTo?: string }) {
   const overlay = variant === "overlay";
   const frame = overlay
     ? "on-dark fixed inset-x-0 top-0 z-40 text-ivory-50 transition-colors duration-300 data-[scrolled]:bg-forest-900/97 data-[scrolled]:shadow-[0_1px_0_rgba(201,165,106,0.18)]"
@@ -19,6 +19,14 @@ export function SiteHeader({ variant = "solid" }: { variant?: "solid" | "overlay
 
   return (
     <HeaderFrame className={frame}>
+      {skipTo && (
+        <a
+          href={skipTo}
+          className="sr-only z-50 rounded-sm bg-white px-4 py-3 font-semibold text-charcoal-900 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+        >
+          Skip to content
+        </a>
+      )}
       <div className="container-page flex h-20 items-center justify-between gap-6 lg:h-24">
         <Link
           href="/"
@@ -49,7 +57,9 @@ export function SiteHeader({ variant = "solid" }: { variant?: "solid" | "overlay
             target="_blank"
             rel="noopener noreferrer"
             className={`inline-flex min-h-12 items-center gap-2 rounded-[var(--radius-control)] px-4 text-[0.9375rem] font-semibold transition-colors sm:px-5 ${
-              overlay ? "bg-gold-400 text-forest-950 hover:bg-[#d4b37c]" : "bg-brand-green text-white hover:bg-forest-800"
+              overlay
+                ? "bg-gold-400 text-forest-950 hover:bg-[#d4b37c]"
+                : "bg-brand-green text-white hover:bg-forest-800"
             }`}
           >
             <Icon name="whatsapp" className="size-[1.125rem]" />
@@ -76,7 +86,10 @@ export function SiteHeader({ variant = "solid" }: { variant?: "solid" | "overlay
               <ul className="container-page py-4">
                 {nav.map((item) => (
                   <li key={item.href} className="border-b border-ivory-50/10 last:border-0">
-                    <a href={item.href} className="flex min-h-14 items-center justify-between font-display text-[1.375rem]">
+                    <a
+                      href={item.href}
+                      className="flex min-h-14 items-center justify-between font-display text-[1.375rem]"
+                    >
                       {item.label}
                       <Icon name="arrowRight" className="size-4 text-gold-400" />
                     </a>

@@ -6,7 +6,11 @@ import { SampleBadge } from "@/components/Sample";
 import { developmentKindLabel, formatKES, fromPrice, plotSizeLabel, titleStatusLabel } from "@/content/listings/format";
 import type { Project } from "@/content/listings/types";
 
-type Props = { project: Project; locationName: string; headingLevel?: "h2" | "h3" };
+type Props = {
+  project: Project;
+  locationName: string;
+  headingLevel?: "h2" | "h3";
+};
 
 /** A development in a list. The whole card is one link to the development page. */
 export function ProjectCard({ project: p, locationName, headingLevel: H = "h3" }: Props) {
@@ -30,7 +34,14 @@ export function ProjectCard({ project: p, locationName, headingLevel: H = "h3" }
         </span>
       </div>
       <div className="flex flex-1 flex-col pt-5">
-        <p className="type-small flex items-center gap-1.5 text-charcoal-500">
+        <H className="type-h3">
+          <a href={`/projects/${p.slug}`} className="after:absolute after:inset-0">
+            <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 ease-[var(--ease-out-quiet)] group-hover:bg-[length:100%_1px]">
+              {p.name}
+            </span>
+          </a>
+        </H>
+        <p className="type-small mt-2 flex items-center gap-1.5 text-charcoal-500">
           <Icon name="pin" className="size-3.5 shrink-0 text-gold-500" />
           {locationName}
           {p.kind && (
@@ -42,13 +53,6 @@ export function ProjectCard({ project: p, locationName, headingLevel: H = "h3" }
             </>
           )}
         </p>
-        <H className="type-h3 mt-2">
-          <a href={`/projects/${p.slug}`} className="after:absolute after:inset-0">
-            <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat transition-[background-size] duration-300 ease-[var(--ease-out-quiet)] group-hover:bg-[length:100%_1px]">
-              {p.name}
-            </span>
-          </a>
-        </H>
         <dl className="type-small mt-4 grid grid-cols-3 gap-4 border-t border-ivory-200 pt-4">
           <div>
             <dt className="text-charcoal-500">From</dt>

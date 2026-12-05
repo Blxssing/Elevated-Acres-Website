@@ -59,7 +59,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-KE" className={`${fraunces.variable} ${instrument.variable}`}>
+    <html lang="en-KE" suppressHydrationWarning className={`${fraunces.variable} ${instrument.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );

@@ -1,0 +1,17 @@
+{
+  "src": "/media/home/step-visit-1600.webp",
+  "alt": "Photo to come: a site visit on the land",
+  "width": 1600,
+  "height": 1200,
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcSet": "/media/home/step-visit-1600.avif 1600w, /media/home/step-visit-800.avif 800w"
+    },
+    {
+      "type": "image/webp",
+      "srcSet": "/media/home/step-visit-1600.webp 1600w, /media/home/step-visit-800.webp 800w"
+    }
+  ],
+  "source": "sample"
+}

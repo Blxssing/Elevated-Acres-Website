@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design-taste-frontend run artefacts (checker output and browser profiles)
+.taste-skill/gate/
+.taste-skill/chrome-*/
