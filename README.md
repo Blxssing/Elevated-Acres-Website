@@ -27,7 +27,11 @@ Then open http://localhost:3000.
 npm run build
 ```
 
-The site is written to `out/`. Set `NEXT_PUBLIC_SITE_URL` to the real domain once it is chosen, so share links and search metadata use it.
+The site is written to `out/`. On Vercel the site's address is picked up automatically (`VERCEL_PROJECT_PRODUCTION_URL`). Elsewhere, set `NEXT_PUBLIC_SITE_URL` to the real domain, so share links and search metadata use it.
+
+## Live site
+
+Vercel project `elevated-acres` (team "ace's projects"), public at https://elevated-acres.vercel.app. It is deployed from the `phase-2/listings` branch, not `main`.
 
 ## Listings
 

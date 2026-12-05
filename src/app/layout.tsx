@@ -18,8 +18,14 @@ const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
 });
 
-// The production domain is not decided yet. Set NEXT_PUBLIC_SITE_URL when it is.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// The site's own address, for canonical links and share images. NEXT_PUBLIC_SITE_URL wins
+// if set; on Vercel, VERCEL_PROJECT_PRODUCTION_URL (the custom domain, or the vercel.app
+// one) is set automatically at build time; locally it falls back to localhost.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 const description =
   "Elevated Acres Housing Co-op Society, your reputable land partners in Kenya. Ask about current projects and site visits on WhatsApp: 0705 563 546.";
