@@ -76,6 +76,16 @@ Sentence case everywhere. Body text no wider than 68 characters.
 
 Navigation (transparent over hero, forest-900 on scroll, accessible disclosure menu on phones); buttons (primary brand-green, secondary outline on ivory, light outline on dark, text link with gold underline); eyebrow and section header; development card (image, location, name, from-price, sizes, title status, SAMPLE badge when sample); location tile; fact list (key-value grid); price table; feature list; media frame (image or video with poster, controls and "Illustration" label slot); video rail (horizontally scrollable, keyboard operable, one video plays at a time); gallery with lightbox (keyboard, swipe, Escape to close); FAQ accordion (native details and summary); CTA band; footer; floating WhatsApp button; Placeholder and SAMPLE components restyled.
 
+## Card style (owner request, 6 December 2026)
+
+The owner asked for the card style of their reference pictures on the development cards and location tiles. These two components depart from the rules above on purpose, and only they do:
+
+- **Development card:** white card with 20px corners, the photograph inset with 14px corners, a three-fact row, the "From" price and a round arrow button (the arrow is decoration; the whole card is the link). Hover lifts 4px with a shadow layer that fades in. Focus ring: brand-maroon.
+- **Location tile:** 20px corners, a frosted ivory panel (94%) at the foot with the name, county, count and a round arrow.
+- **How buying works:** a drawn land scene (SVG, sky gradient) scrubbed by the scroll; see `docs/redesign/animation-opportunities.md`.
+
+Buttons, forms and every other component keep the 4px radius and the rules above.
+
 ## Motion
 
 Quiet and purposeful: 200–400ms, ease-out, fades and short rises (8–16px) on section entry, image reveals by clip-path. No parallax that moves text, no scroll-jacking, no autoplaying video with sound. Everything respects `prefers-reduced-motion` (video shows its poster, entrances appear instantly). Lenis smooth scroll is available in the toolkit but **not** proposed: native scrolling is faster and more accessible.

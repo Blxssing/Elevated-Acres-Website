@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { PlaceholderNote } from "@/components/Placeholder";
 import { LandSceneMotion } from "./LandSceneMotion";
 
@@ -135,7 +136,16 @@ function Pin({ at, chosen = false, id }: { at: [number, number]; chosen?: boolea
   );
 }
 
-export function LandScene({ steps, headingId = "how-h" }: { steps: Step[]; headingId?: string }) {
+export function LandScene({
+  steps,
+  action,
+  headingId = "how-h",
+}: {
+  steps: Step[];
+  /** The one action, outside the steps list (phone steps sit at opacity 0 while not current). */
+  action?: ReactNode;
+  headingId?: string;
+}) {
   const [rx0, ry0] = routePts[0];
   const corners = plotPoly;
   const [pinX, pinY] = proj(plotCentre[0], plotCentre[1]);
@@ -175,6 +185,8 @@ export function LandScene({ steps, headingId = "how-h" }: { steps: Step[]; headi
               </li>
             ))}
           </ol>
+
+          {action && <div className="ls__cta">{action}</div>}
 
           <div className="ls__scene">
             <svg

@@ -119,8 +119,9 @@ main.screens > section.hero {
 .ls__stage {
   display: grid;
   gap: 20px;
-  grid-template-areas: "head" "scene" "bars" "steps";
+  grid-template-areas: "head" "scene" "bars" "steps" "cta";
 }
+.ls__cta { grid-area: cta; }
 .ls__head { grid-area: head; }
 .ls__scene {
   grid-area: scene;
@@ -141,6 +142,12 @@ main.screens > section.hero {
 .ls__step h3 { font-family: var(--font-display); font-weight: 500; font-size: 1.25rem; line-height: 1.25; }
 .ls__step p { margin-top: 4px; font-size: 0.9375rem; line-height: 1.5; color: var(--color-charcoal-700); max-width: 46ch; }
 
+/* phones: the frame is tall and narrow, so the drawing is brought closer to the plot (a static
+   transform on the whole SVG, not animated) */
+@media (max-width: 1023px) {
+  .ls__svg { transform: scale(1.35); transform-origin: 60% 80%; }
+}
+
 /* the drawing's resting state is the finished scene */
 .ls-draw, .ls-plot-line, .ls-route { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .ls-walker { opacity: 0; }
@@ -159,6 +166,8 @@ main.screens > section.hero {
       "steps steps steps steps steps steps scene scene scene scene scene scene";
   }
   .ls__head, .ls__bars, .ls__steps { margin-right: 24px; }
+  /* the action sits inside the drawing's frame, bottom left, clear of the road and the plot */
+  .ls__cta { grid-area: scene; align-self: end; justify-self: start; position: relative; z-index: 1; margin: 0 0 24px 24px; }
   .ls__scene { aspect-ratio: auto; min-height: 420px; }
   .ls__steps { gap: 20px; }
 }
@@ -187,9 +196,10 @@ main.screens > section#how-it-works.is-live { height: 300svh; min-height: 0; pad
     gap: 16px;
     padding-top: calc(var(--nav) + 20px);
     padding-bottom: 28px;
-    grid-template-rows: auto minmax(140px, 1fr) auto auto;
+    grid-template-rows: auto minmax(140px, 1fr) auto auto auto;
   }
   #how-it-works.is-live .ls__scene { aspect-ratio: auto; }
+  #how-it-works.is-live .ls__cta .btn { min-height: 44px; }
   /* one step at a time, all in one cell */
   #how-it-works.is-live .ls__step { grid-area: 1 / 1; }
 }
@@ -222,7 +232,9 @@ footer.closing .close-word { font-size: clamp(2.75rem, min(5vw, 8svh) + 0.5rem, 
   #developments > .wrap > ul > li { height: 100%; }
   #developments .pcard { height: auto; max-height: 100%; }
   #developments .pcard > div:last-child { flex: none; }
-  #developments .pcard__photo { aspect-ratio: auto; flex: 0 1 auto; min-height: 96px; height: calc((min(100vw - 96px, 76rem) - 48px) / 3 * 0.667 - 20px); }
+  #developments .pcard dd { min-height: 2lh; }
+  #developments .pcard__photo { aspect-ratio: auto; flex: 0 1 auto; min-height: 96px; height: calc(((min(100vw - 96px, 76rem) - 48px) / 3 - 20px) * 0.571); }
+  #developments .pcard__summary { min-height: 2lh; }
   #locations > .wrap { display: flex; flex-direction: column; }
   #locations > .wrap > ul { flex: 1 1 0; min-height: 0; }
   #locations > .wrap > ul > li > a { height: 100%; aspect-ratio: auto; max-height: calc((100vw - 96px) / 3 * 1.25); }

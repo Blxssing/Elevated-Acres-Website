@@ -226,7 +226,14 @@ export default async function Home() {
         </section>
 
         {/* 4. How buying works: a drawn land scene scrubbed by the scroll (three screens live; one at rest) */}
-        <LandScene steps={steps} />
+        <LandScene
+          steps={steps}
+          action={
+            <ButtonLink href={whatsappLink(visitMessage)} icon="whatsapp" external>
+              Start on WhatsApp
+            </ButtonLink>
+          }
+        />
 
         {/* 5. The promise: dark band, word-highlight beside one tall photograph */}
         <section

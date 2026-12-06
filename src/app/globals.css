@@ -255,7 +255,7 @@
 .ltile__img { transition: transform 600ms var(--ease-out-quiet); }
 .pcard__go,
 .ltile__go { transition: transform 240ms var(--ease-out-quiet), background-color 240ms var(--ease-out-quiet); }
-.pcard:has(a:focus-visible) { outline: 2px solid var(--color-gold-500); outline-offset: 3px; }
+.pcard:has(a:focus-visible) { outline: 2px solid var(--color-brand-maroon); outline-offset: 3px; }
 .pcard:active { transform: scale(0.985); transition-duration: 120ms; }
 
 @media (hover: hover) and (pointer: fine) {

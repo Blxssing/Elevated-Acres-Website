@@ -26,13 +26,13 @@ export function ProjectCard({ project: p, locationName, headingLevel: H = "h3" }
   const sizes = p.plots.map((x) => plotSizeLabel[x.size]).join(", ");
   return (
     <article className="pcard group relative flex h-full flex-col rounded-[20px] bg-white p-2.5 ring-1 ring-ivory-200">
-      <div className="pcard__photo relative aspect-[3/2] overflow-hidden rounded-[14px] bg-ivory-200">
+      <div className="pcard__photo relative aspect-[7/4] overflow-hidden rounded-[14px] bg-ivory-200">
         {cover ? (
           <ResponsiveImage
             image={cover}
             sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 80vw"
             decorative
-            className="absolute inset-0 size-full object-cover"
+            className={`absolute inset-0 size-full object-cover ${cover.source === "sample" ? "object-bottom" : ""}`}
           />
         ) : (
           <ParcelShape />
@@ -66,12 +66,12 @@ export function ProjectCard({ project: p, locationName, headingLevel: H = "h3" }
         </p>
         <p className="pcard__summary type-small mt-3 line-clamp-2 text-charcoal-700">{p.summary}</p>
 
-        <dl className="mt-4 grid grid-cols-3 divide-x divide-ivory-200 rounded-[12px] bg-ivory-50 py-2.5 text-center">
-          <div className="px-2">
+        <dl className="mt-4 grid grid-cols-2 rounded-[12px] sm:grid-cols-3 sm:divide-x sm:divide-ivory-200 bg-ivory-50 py-2.5 text-center">
+          <div className="col-span-2 mb-2 border-b border-ivory-200 px-2 pb-2 sm:col-span-1 sm:mb-0 sm:border-b-0 sm:pb-0">
             <dt className="text-[0.75rem] leading-tight text-charcoal-500">Sizes</dt>
             <dd className="mt-1 text-[0.875rem] leading-tight font-semibold text-forest-900">{sizes}</dd>
           </div>
-          <div className="px-2">
+          <div className="border-r border-ivory-200 px-2 sm:border-r-0">
             <dt className="text-[0.75rem] leading-tight text-charcoal-500">Title</dt>
             <dd className="mt-1 text-[0.875rem] leading-tight font-semibold text-forest-900">
               {titleStatusLabel[p.titleStatus]}

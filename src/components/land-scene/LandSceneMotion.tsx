@@ -215,10 +215,10 @@ export function LandSceneMotion() {
           }
         } else {
           const stops: Stop[] = [
-            [a - 0.03, 0.5],
+            [a - 0.03, 0.75],
             [a, 1],
           ];
-          if (!lastStep) stops.push([b - 0.03, 1], [b, 0.7]);
+          if (!lastStep) stops.push([b - 0.03, 1], [b, 0.85]);
           add(el, "opacity", stops, "linear");
         }
       });
