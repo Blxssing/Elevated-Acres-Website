@@ -51,7 +51,7 @@ export function PriceTable({ plots, caption }: { plots: PlotOption[]; caption: s
               <th scope="row" className="px-5 py-4 font-display text-[1.25rem] font-normal">{plotSizeLabel[p.size]}</th>
               <td className="px-5 py-4 text-charcoal-700">{p.dimensions}</td>
               <td className="px-5 py-4 text-right font-semibold">{formatKES(p.cashPrice)}</td>
-              <td className="px-5 py-4 text-right text-charcoal-700">{formatKES(p.instalmentPrice)}</td>
+              <td className="px-5 py-4 text-right text-charcoal-700">{p.instalmentPrice ? formatKES(p.instalmentPrice) : "To be confirmed"}</td>
               {showAvailable && <td className="px-5 py-4 text-right">{p.available ?? "Ask"}</td>}
             </tr>
           ))}

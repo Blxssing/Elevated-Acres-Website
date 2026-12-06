@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { showDemo } from "@/content/listings";
 import { Fraunces, Instrument_Sans } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
@@ -49,6 +50,8 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image" },
   formatDetection: { telephone: false },
+  // Preview and local builds carry demo listings: keep them out of search engines.
+  ...(showDemo ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = {

@@ -3,7 +3,7 @@ import { IllustrationBadge } from "@/components/media/MediaFrame";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
 import { ParcelShape } from "@/components/ParcelShape";
 import { SampleBadge } from "@/components/Sample";
-import { developmentKindLabel, formatKES, fromPrice, plotSizeLabel, titleStatusLabel } from "@/content/listings/format";
+import { developmentKindLabel, formatKES, fromPrice, plotSizeLabel, TBC, titleLabel } from "@/content/listings/format";
 import type { Project } from "@/content/listings/types";
 
 type Props = {
@@ -74,20 +74,20 @@ export function ProjectCard({ project: p, locationName, headingLevel: H = "h3" }
           <div className="border-r border-ivory-200 px-2 sm:border-r-0">
             <dt className="text-[0.75rem] leading-tight text-charcoal-500">Title</dt>
             <dd className="mt-1 text-[0.875rem] leading-tight font-semibold text-forest-900">
-              {titleStatusLabel[p.titleStatus]}
+              {titleLabel(p)}
             </dd>
           </div>
           <div className="px-2">
             <dt className="text-[0.75rem] leading-tight text-charcoal-500">Pay over</dt>
             <dd className="mt-1 text-[0.875rem] leading-tight font-semibold text-forest-900">
-              {p.paymentPlan.maxMonths} months
+              {p.paymentPlan ? `${p.paymentPlan.maxMonths} months` : TBC}
             </dd>
           </div>
         </dl>
 
         <div className="mt-auto flex items-end justify-between gap-4 pt-3.5">
           <p className="leading-tight">
-            <span className="block text-[0.75rem] text-charcoal-500">From</span>
+            <span className="block text-[0.75rem] text-charcoal-500">{p.priceNote ? "Demo reference price" : "From"}</span>
             <span className="mt-0.5 block text-[1.375rem] font-semibold tabular-nums text-charcoal-900">
               {formatKES(fromPrice(p))}
             </span>

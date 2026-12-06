@@ -1,31 +1,33 @@
 import Link from "next/link";
-import { ButtonLink } from "@/components/Button";
-import { FaqList } from "@/components/content";
-import { HomeMotion, motionHeadScript } from "@/components/HomeMotion";
 import { Icon } from "@/components/Icon";
+import { HomeFooter } from "@/components/home/HomeFooter";
+import { HomeHeader } from "@/components/home/HomeHeader";
 import { LandScene, type Step } from "@/components/land-scene/LandScene";
-import { LocationTile } from "@/components/LocationTile";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
-import { Placeholder } from "@/components/Placeholder";
-import { ProjectCard } from "@/components/ProjectCard";
 import { SampleBadge } from "@/components/Sample";
-import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-import { getLocations, getProjects } from "@/content/listings";
-import type { Faq, ImageAsset } from "@/content/listings/types";
+import { WhatsAppFab } from "@/components/WhatsAppFab";
+import type { IconName } from "@/content/icons";
+import { getLocations, getProjects, showDemo } from "@/content/listings";
+import { plotSizeLabel } from "@/content/listings/format";
+import type { ImageAsset, Project } from "@/content/listings/types";
 import { homeMedia, isPending } from "@/content/media/home";
 import { site, whatsappLink } from "@/content/site";
+import { lxDisplay, lxSans } from "./home-fonts";
 import "./home.css";
 
 /*
-  Homepage, redesign Phase 2 (plan: docs/redesign/phase-2-homepage-plan.md).
-  design-taste-frontend deal: kind product; hero product; moments: a scroll-scrubbed land scene (#how-it-works, replaces pinned-chapters)
-  and word-highlight (#promise); footer footer-columns; close close-word; rhythm dark-band;
-  buttons solid. Palette and type are the approved Phase 1 system, not dealt (see
-  .taste-skill/waivers.json). Facts come only from src/content/site.ts; listings are SAMPLE data.
+  Homepage after the owner's reference mockup ("Lumora", .impeccable/mocks/lumora-reference.jpg),
+  followed in its own look: photo hero with the navigation laid over it and a frosted card, a
+  statement row, a wide banner, four service cards, three featured plots, then the scroll-scrubbed
+  land scene the owner asked to keep, and a slim footer. Elevated Acres words, logo and facts only.
+
+  Photographs: every frame holds a labelled "Photo to come" image until the society uploads its own.
+  Demo listings and the fictional quotes appear on preview deployments only (showDemo); production
+  shows "coming soon" frames with no prices or places.
 */
 
 const visitMessage = "Hello Elevated Acres, I would like to book a site visit.";
+const askMessage = "Hello Elevated Acres, I would like to ask which plots are available.";
 
 const steps: Step[] = [
   {
@@ -46,29 +48,53 @@ const steps: Step[] = [
   },
 ];
 
-const faqs: Faq[] = [
+/* The owner's own card copy (6 December 2026), word for word. */
+const services: { icon: IconName; title: string; body: string; note?: string }[] = [
   {
-    question: "How do I book a site visit?",
-    answer: `Send us a WhatsApp message on ${site.whatsapp.display} with the development you want to see and a day that suits you. We reply to confirm the time and where to meet.`,
+    icon: "map",
+    title: "Explore available plots",
+    body: "Browse plots the society owns, manages, or is authorised to market. Show each plot’s location, size, price, and availability only when those details are confirmed.",
   },
   {
-    question: "Where is your office?",
-    answer: `${site.office.building}, ${site.office.unit}. You are welcome to visit before or after seeing the land.`,
+    icon: "footprints",
+    title: "Visit the site",
+    body: "Walk the land with our team before you decide.",
+    note: "Booking and availability: To be confirmed.",
   },
   {
-    question: "Which land do you sell?",
-    answer:
-      "Only plots in developments the society owns, manages or is officially authorised to market. We do not list land for other sellers.",
+    icon: "wallet",
+    title: "Understand payment options",
+    body: "Ask about deposit and monthly payment options.",
+    note: "Availability and terms: To be confirmed.",
   },
   {
-    question: "Are the developments on this site real?",
-    answer:
-      "Not yet. The developments shown are samples that show how listings will look. The society's own developments, prices and title details will replace them.",
+    icon: "fileCheck",
+    title: "Get title and transfer guidance",
+    body: "Get guidance through the title and transfer process.",
+    note: "Scope of assistance: To be confirmed. Buyers should conduct their own official checks.",
+  },
+];
+
+/* FICTIONAL PLACEHOLDERS — DO NOT PUBLISH AS REAL REVIEWS. Made-up people, drawn avatars, preview
+   deployments only. Replace only with real customer wording and permission to publish. */
+const demoQuotes = [
+  {
+    name: "Wanjiru",
+    town: "Nairobi",
+    tone: "#d9cfc2",
+    quote: "I appreciated being able to visit the site and ask questions before making a decision.",
   },
   {
-    question: "Can I pay in instalments?",
-    answer:
-      "The society is confirming its payment terms, and they will be listed here. Until then, ask on WhatsApp about the terms for a particular development.",
+    name: "Otieno",
+    town: "Kisumu",
+    tone: "#cdd3c8",
+    quote: "The listing gave me a clear starting point for comparing plot size and price.",
+  },
+  {
+    name: "Chebet",
+    town: "Eldoret",
+    tone: "#d6cfd6",
+    quote: "It was helpful to contact the team and arrange a site visit.",
   },
 ];
 
@@ -88,251 +114,286 @@ const orgJsonLd = {
 /** "Photo to come" frames carry data-placeholder until a real photograph is encoded. */
 const pending = (img: ImageAsset) => (isPending(img) ? { "data-placeholder": "" } : {});
 
-function SampleNote({ children }: { children: React.ReactNode }) {
+const sizeLine = (p: Project) =>
+  p.plots.map((x) => (x.dimensions ? `${x.dimensions} (${plotSizeLabel[x.size]})` : plotSizeLabel[x.size])).join(", ");
+
+/** A drawn avatar for a fictional quote: initials in a toned circle, never a photograph. */
+function DrawnAvatar({ name, tone }: { name: string; tone: string }) {
   return (
-    <p
-      data-sample=""
-      className="flex items-start gap-3 rounded-sm border border-brand-maroon/40 bg-[#fbeceb] px-4 py-3 text-[0.9375rem] leading-snug text-brand-maroon"
-    >
-      <SampleBadge className="mt-px shrink-0" />
-      <span>{children}</span>
-    </p>
+    <svg viewBox="0 0 48 48" className="lx-avatar" aria-hidden="true">
+      <circle cx="24" cy="24" r="23.25" fill={tone} stroke="#1d1d1b" strokeOpacity="0.18" strokeWidth="1.5" />
+      <path d="M11 41c2.5-6.5 7.2-9.5 13-9.5s10.5 3 13 9.5" fill="none" stroke="#1d1d1b" strokeOpacity="0.28" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="24" cy="20" r="7" fill="none" stroke="#1d1d1b" strokeOpacity="0.28" strokeWidth="1.5" />
+      <text x="24" y="23.4" textAnchor="middle" fontSize="9.5" fontWeight="600" fill="#1d1d1b" fontFamily="var(--font-lx-sans), sans-serif">
+        {name.charAt(0)}
+      </text>
+    </svg>
   );
 }
 
 export default async function Home() {
   const [projects, locations] = await Promise.all([getProjects(), getLocations()]);
   const featured = projects.slice(0, 3);
-  const locName = (slug: string) => locations.find((l) => l.slug === slug)?.name ?? slug;
+  const lead = featured[0];
+  const county = (slug: string) => locations.find((l) => l.slug === slug)?.county;
 
   return (
-    <>
-      <script dangerouslySetInnerHTML={{ __html: motionHeadScript }} />
-      <link rel="stylesheet" href="/assets/motion/motion.css" precedence="default" />
-      <SiteHeader skipTo="#main" />
+    <div className={`lx ${lxDisplay.variable} ${lxSans.variable}`}>
+      <HomeHeader />
 
-      <main id="main" className="screens">
-        {/* 1. Hero (product): the head row, then the land to the fold */}
-        <section id="top" className="hero bg-ivory-50" data-enter aria-labelledby="hero-h">
-          <div className="wrap container-page">
-            <div className="hero-text">
-              <div className="hero__head">
-                <h1 id="hero-h" className="type-h1 max-w-[14ch] lg:max-w-none">
-                  Plots for sale in Kenya. See them first.
-                </h1>
-                <p className="hero__lead type-lead max-w-[44ch] text-charcoal-700">
-                  We sell plots in developments we own, manage or are authorised to market. Book a site visit and walk
-                  the land with us before you decide.
-                </p>
-                <div className="hero__actions flex flex-col gap-3 sm:flex-row">
-                  <ButtonLink href={whatsappLink(visitMessage)} icon="whatsapp" external>
-                    Book a site visit
-                  </ButtonLink>
-                  <ButtonLink href="/plots-for-sale" variant="secondary">
-                    See plots for sale
-                  </ButtonLink>
+      <main id="main">
+        {/* Hero: the photograph to the edges, the headline across it, the frosted card on the right */}
+        <section className="lx-hero" aria-labelledby="hero-h">
+          <div className="lx-hero__photo" {...pending(homeMedia.hero)}>
+            <ResponsiveImage image={homeMedia.hero} sizes="100vw" priority />
+          </div>
+          <div className="lx-shell lx-hero__inner">
+            <h1 id="hero-h" className="lx-hero__title">
+              See the Land First
+            </h1>
+
+            <div className="lx-hero__cta">
+              <Link href="/plots-for-sale" className="lx-btn lx-btn--dark">
+                View available plots
+              </Link>
+            </div>
+
+            {isPending(homeMedia.hero) && (
+              <p className="lx-hero__pending" aria-hidden="true">
+                <span>Photo to come</span> A development at golden hour
+              </p>
+            )}
+
+            <p className="lx-hero__lead">
+              Plots for sale in Kenya, in developments we own, manage or are authorised to market. Walk the land
+              with us before you decide.
+            </p>
+
+            <a href={whatsappLink(visitMessage)} target="_blank" rel="noopener noreferrer" className="lx-hero__wa">
+              <span className="lx-round lx-round--light" aria-hidden="true">
+                <Icon name="whatsapp" className="size-[18px]" />
+              </span>
+              <span>
+                <span className="lx-hero__wa-num">{site.whatsapp.display}</span>
+                <span className="lx-hero__wa-sub">Book a site visit on WhatsApp</span>
+              </span>
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+
+            <aside className="lx-hero__card" aria-label={lead ? "Demo listing" : "Developments"}>
+              <div className="lx-hero__thumbs">
+                <div className="lx-frame" {...pending(homeMedia.heroThumb1)}>
+                  <ResponsiveImage image={homeMedia.heroThumb1} sizes="(min-width: 1024px) 280px, 45vw" decorative />
                 </div>
-                <p className="hero__fact type-small flex flex-wrap gap-x-4 gap-y-1 text-charcoal-700">
-                  <span className="inline-flex items-center gap-1.5">
-                    <Icon name="whatsapp" className="size-4 text-brand-green" />
-                    {site.whatsapp.display}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Icon name="pin" className="size-4 text-gold-500" />
-                    {site.office.building}, {site.office.unit}
-                  </span>
-                </p>
+                <div className="lx-frame" {...pending(homeMedia.heroThumb2)}>
+                  <ResponsiveImage image={homeMedia.heroThumb2} sizes="(min-width: 1024px) 280px, 45vw" decorative />
+                </div>
               </div>
-              <div className="hero__stage" {...pending(homeMedia.hero)}>
-                <ResponsiveImage
-                  image={homeMedia.hero}
-                  sizes="(min-width: 1280px) 1216px, (min-width: 1024px) 100vw, 170vw"
-                  priority
-                />
+              <div className="lx-hero__card-body">
+                {lead ? (
+                  <>
+                    <SampleBadge className="lx-badge" />
+                    <p className="lx-hero__card-name">
+                      <Icon name="pin" className="size-3.5 shrink-0" />
+                      {lead.name}
+                    </p>
+                    <p className="lx-hero__card-sub">{sizeLine(lead)}</p>
+                    <Link href={`/projects/${lead.slug}`} className="lx-btn lx-btn--dark lx-btn--block">
+                      View plot
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <p className="lx-hero__card-name">
+                      <Icon name="pin" className="size-3.5 shrink-0" />
+                      Developments coming soon
+                    </p>
+                    <p className="lx-hero__card-sub">Photographs and plots to come</p>
+                    <a
+                      href={whatsappLink(askMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="lx-btn lx-btn--dark lx-btn--block"
+                    >
+                      Ask on WhatsApp
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  </>
+                )}
               </div>
+            </aside>
+          </div>
+        </section>
+
+        {/* Statement row and the wide banner */}
+        <section className="lx-section lx-intro" aria-labelledby="intro-h">
+          <div className="lx-shell">
+            <div className="lx-intro__row">
+              <h2 id="intro-h" className="lx-h2">
+                Plots for Sale in Kenya,
+                <br /> Seen Before You Buy
+              </h2>
+              <p className="lx-intro__line">
+                Land in developments we own, manage or are officially authorised to market.
+              </p>
+            </div>
+            <div className="lx-banner" {...pending(homeMedia.banner)}>
+              <ResponsiveImage image={homeMedia.banner} sizes="(min-width: 1312px) 1216px, 94vw" decorative />
+              {/* No video yet: a label, not a play control. A <video> replaces it when the society sends one. */}
+              <span className="lx-banner__note">Site video to come</span>
             </div>
           </div>
         </section>
 
-        {/* 2. Current developments (sample data) */}
-        <section id="developments" className="bg-ivory-50" aria-labelledby="developments-h">
-          <div className="wrap container-page">
-            <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-6">
-              <div className="lg:col-span-7">
-                <h2 id="developments-h" className="type-h2">
-                  Plots in current developments
-                </h2>
-                <Link
-                  href="/plots-for-sale"
-                  className="mt-3 inline-flex min-h-12 items-center gap-1.5 font-semibold text-charcoal-900 link-quiet"
-                >
-                  See all plots for sale <Icon name="arrowRight" className="size-5" />
-                </Link>
-              </div>
-              {featured.some((p) => p.sample) && (
-                <div className="lg:col-span-5">
-                  <SampleNote>
-                    These developments are fictional samples that show how listings will look. The society&rsquo;s own
-                    will replace them.
-                  </SampleNote>
-                </div>
-              )}
+        {/* What we do: the owner's four cards, with the plots button above them */}
+        <section className="lx-section" aria-labelledby="help-h">
+          <div className="lx-shell">
+            <div className="lx-head">
+              <h2 id="help-h" className="lx-h2">
+                How We Help
+              </h2>
+              <Link href="/plots-for-sale" className="lx-btn lx-btn--dark">
+                View available plots
+              </Link>
             </div>
-            <ul className="-mx-5 mt-8 flex gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-10 lg:grid-cols-3">
-              {featured.map((p) => (
-                <li key={p.slug} className="w-[84%] shrink-0 sm:w-auto">
-                  <ProjectCard project={p} locationName={locName(p.location)} />
+            <ul className="lx-services">
+              {services.map((s) => (
+                <li key={s.title} className="lx-service">
+                  <Icon name={s.icon} className="lx-service__icon" />
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                  {s.note && <p className="lx-service__note">{s.note}</p>}
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* 3. Locations (sample data) */}
-        <section id="locations" className="bg-ivory-100" aria-labelledby="locations-h">
-          <div className="wrap container-page">
-            <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-6">
-              <div className="lg:col-span-6">
-                <h2 id="locations-h" className="type-h2">
-                  Where our land is
-                </h2>
-                <Link
-                  href="/locations"
-                  className="mt-3 inline-flex min-h-12 items-center gap-1.5 font-semibold text-charcoal-900 link-quiet"
-                >
-                  All locations <Icon name="arrowRight" className="size-5" />
+        {/* Featured plots: demo listings on previews, coming-soon frames in production */}
+        <section className="lx-section" aria-labelledby="featured-h">
+          <div className="lx-shell">
+            <div className="lx-head">
+              <h2 id="featured-h" className="lx-h2">
+                Featured Plots
+              </h2>
+              {featured.length > 0 && (
+                <Link href="/plots-for-sale" className="lx-link">
+                  All plots
+                  <Icon name="arrowRight" className="size-4" />
                 </Link>
-              </div>
-              {locations.some((l) => l.sample) && (
-                <div className="lg:col-span-6">
-                  <SampleNote>These locations are samples. The society&rsquo;s own will replace them.</SampleNote>
-                </div>
               )}
             </div>
-            <ul className="-mx-5 mt-8 flex gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-10">
-              {locations.slice(0, 3).map((l) => (
-                <li key={l.slug} className="w-[70%] shrink-0 sm:w-auto">
-                  <LocationTile
-                    href={`/locations/${l.slug}`}
-                    name={l.name}
-                    county={l.county}
-                    count={projects.filter((x) => x.location === l.slug).length}
-                    sample={l.sample}
-                  />
-                </li>
-              ))}
+            <ul className="lx-featured">
+              {featured.length > 0
+                ? featured.map((p) => (
+                    <li key={p.slug}>
+                      <article className="lx-plot">
+                        <div className="lx-plot__photo" {...pending(p.gallery[0] ?? homeMedia.plotFrame)}>
+                          <ResponsiveImage
+                            image={p.gallery[0] ?? homeMedia.plotFrame}
+                            sizes="(min-width: 1024px) 390px, (min-width: 640px) 45vw, 92vw"
+                            decorative
+                          />
+                          {p.sample && <SampleBadge className="lx-plot__badge" />}
+                        </div>
+                        <div className="lx-plot__foot">
+                          <div>
+                            <h3>
+                              <Link href={`/projects/${p.slug}`}>{p.name}</Link>
+                            </h3>
+                            <p>
+                              {sizeLine(p)}
+                              {county(p.location) ? ` · ${county(p.location)}` : ""}
+                            </p>
+                          </div>
+                          <Icon name="arrowRight" className="lx-plot__go" />
+                        </div>
+                      </article>
+                    </li>
+                  ))
+                : [0, 1, 2].map((i) => (
+                    <li key={i}>
+                      <article className="lx-plot lx-plot--soon">
+                        <div className="lx-plot__photo" {...pending(homeMedia.plotFrame)}>
+                          <ResponsiveImage
+                            image={homeMedia.plotFrame}
+                            sizes="(min-width: 1024px) 390px, (min-width: 640px) 45vw, 92vw"
+                            decorative
+                          />
+                        </div>
+                        <div className="lx-plot__foot">
+                          <div>
+                            <h3>Development coming soon</h3>
+                            <p>Details to be confirmed</p>
+                          </div>
+                        </div>
+                      </article>
+                    </li>
+                  ))}
             </ul>
+            {featured.length === 0 && (
+              <p className="lx-soon-note">
+                Ask on WhatsApp which plots are open now:{" "}
+                <a href={whatsappLink(askMessage)} target="_blank" rel="noopener noreferrer">
+                  {site.whatsapp.display}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </p>
+            )}
           </div>
         </section>
 
-        {/* 4. How buying works: a drawn land scene scrubbed by the scroll (three screens live; one at rest) */}
+        {/* The scroll-scrubbed land scene, kept from the previous homepage */}
         <LandScene
           steps={steps}
           action={
-            <ButtonLink href={whatsappLink(visitMessage)} icon="whatsapp" external>
-              Start on WhatsApp
-            </ButtonLink>
+            <a href={whatsappLink(visitMessage)} target="_blank" rel="noopener noreferrer" className="lx-btn lx-btn--dark">
+              <Icon name="whatsapp" className="size-4" />
+              Book a site visit
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
           }
         />
 
-        {/* 5. The promise: dark band, word-highlight beside one tall photograph */}
-        <section
-          id="promise"
-          className="on-dark bg-forest-900 text-ivory-50"
-          data-moment="word-highlight"
-          aria-labelledby="promise-h"
-        >
-          <div className="wrap container-page grid content-start gap-10 lg:grid-cols-12 lg:gap-6">
-            <div className="flex flex-col justify-between gap-10 lg:col-span-7">
-              <div>
-                <h2 id="promise-h" className="type-eyebrow text-gold-400">
-                  What we sell
+        {/* Fictional placeholder quotes: preview deployments only */}
+        {showDemo && (
+          <section className="lx-section" aria-labelledby="quotes-h" data-sample="">
+            <div className="lx-shell">
+              <div className="lx-head lx-head--stack">
+                <h2 id="quotes-h" className="lx-h2">
+                  What Buyers Say
                 </h2>
-                <p className="mo-wh__text mt-6">
-                  Every plot on this site is in a development we own, manage or are authorised to market, and you can{" "}
-                  <strong>walk the land</strong> before you agree to anything.
+                <p className="lx-quotes__intro">
+                  Layout preview only. These quotes and people are made up; real customer words, shared with
+                  permission, will replace them.
                 </p>
               </div>
-              <div>
-                <ButtonLink href={whatsappLink(visitMessage)} variant="gold" icon="whatsapp" external>
-                  Book a site visit
-                </ButtonLink>
-              </div>
+              <ul className="lx-quotes">
+                {demoQuotes.map((q) => (
+                  <li key={q.name}>
+                    <figure className="lx-quote">
+                      <span className="lx-quote__label">FICTIONAL PLACEHOLDER — NOT A CUSTOMER REVIEW</span>
+                      <blockquote>
+                        <p>“{q.quote}”</p>
+                      </blockquote>
+                      <figcaption>
+                        <DrawnAvatar name={q.name} tone={q.tone} />
+                        <span>
+                          {q.name}, {q.town}
+                          <span className="lx-quote__who">Fictional character, drawn avatar</span>
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <div className="promise__photo lg:col-span-4 lg:col-start-9" {...pending(homeMedia.promise)}>
-              <ResponsiveImage image={homeMedia.promise} sizes="(min-width: 1024px) 400px, 100vw" />
-            </div>
-          </div>
-        </section>
-
-        {/* 6. Questions before a visit */}
-        <section id="visit" className="bg-ivory-50" aria-labelledby="visit-h">
-          <div className="wrap container-page grid content-start gap-10 lg:grid-cols-12 lg:gap-6">
-            <div className="lg:col-span-6">
-              <h2 id="visit-h" className="type-h2 max-w-[14ch]">
-                Questions before a visit
-              </h2>
-              <dl className="mt-8 grid gap-6">
-                <div>
-                  <dt className="type-eyebrow flex items-center gap-2 text-gold-700">
-                    <Icon name="whatsapp" className="size-4 text-brand-green" />
-                    WhatsApp
-                  </dt>
-                  <dd className="mt-2 font-display text-[2rem] leading-none tabular-nums">
-                    <a
-                      href={whatsappLink(visitMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-quiet"
-                    >
-                      {site.whatsapp.display}
-                      <span className="sr-only"> (opens WhatsApp in a new tab)</span>
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="type-eyebrow flex items-center gap-2 text-gold-700">
-                    <Icon name="pin" className="size-4 text-gold-500" />
-                    Office
-                  </dt>
-                  <dd className="mt-2 text-[1.125rem] leading-snug">
-                    {site.office.building}, {site.office.unit}
-                    <span className="mt-2 block">
-                      <Placeholder>town, map pin and opening hours</Placeholder>
-                    </span>
-                  </dd>
-                </div>
-              </dl>
-              <div className="mt-8">
-                <ButtonLink href={whatsappLink(visitMessage)} icon="whatsapp" external>
-                  Book a site visit
-                </ButtonLink>
-              </div>
-            </div>
-            <div className="lg:col-span-6 lg:col-start-7">
-              <FaqList faqs={faqs} />
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
       </main>
 
-      {/* 7. footer.closing: close-word, then the footer columns */}
-      <SiteFooter
-        close={
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-6">
-            <h2 className="close-word font-display lg:col-span-6">Book a site visit</h2>
-            <div className="lg:col-span-6">
-              <p className="type-lead max-w-[36ch] text-ivory-300">
-                Tell us which development you want to see and a day that suits you.
-              </p>
-              <ButtonLink href={whatsappLink(visitMessage)} variant="gold" icon="whatsapp" external className="mt-6">
-                Message us on WhatsApp
-              </ButtonLink>
-            </div>
-          </div>
-        }
-      />
-      <HomeMotion />
+      <HomeFooter />
+      <WhatsAppFab message={visitMessage} />
 
       <script
         type="application/ld+json"
@@ -340,6 +401,6 @@ export default async function Home() {
           __html: JSON.stringify(orgJsonLd).replace(/</g, "\\u003c"),
         }}
       />
-    </>
+    </div>
   );
 }

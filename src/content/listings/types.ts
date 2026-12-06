@@ -26,8 +26,8 @@ export type PlotOption = {
   /** Dimensions as advertised, e.g. "50 × 100 ft". */
   dimensions: string;
   cashPrice: KES;
-  /** Total price when paid in instalments, if different from cash. */
-  instalmentPrice: KES;
+  /** Total price when paid in instalments, if different from cash. Unset: to be confirmed. */
+  instalmentPrice?: KES;
   /** Plots left, if the society publishes it. */
   available?: number;
 };
@@ -113,8 +113,12 @@ export type Project = {
   summary: string;
   body: string[];
   plots: PlotOption[];
-  paymentPlan: PaymentPlan;
-  titleStatus: TitleStatus;
+  /** Unset: "To be confirmed" on the page. */
+  paymentPlan?: PaymentPlan;
+  /** Unset: "To be confirmed" on the page. */
+  titleStatus?: TitleStatus;
+  /** Shown beside every price, e.g. that a demo price is a public-market example only. */
+  priceNote?: string;
   /** Things on or near the site, e.g. "Water on site". */
   features: string[];
   /** Real coordinates only. Leave out for sample data, so no real place is implied. */

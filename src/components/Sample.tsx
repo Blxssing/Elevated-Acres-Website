@@ -12,7 +12,7 @@ export function SampleBadge({ className = "" }: { className?: string }) {
       data-sample=""
       className={`inline-flex items-center rounded-[var(--radius-control)] bg-brand-maroon px-2 py-1 text-[0.75rem] font-semibold leading-none tracking-[0.1em] text-white ${className}`}
     >
-      SAMPLE
+      DEMO — NOT A REAL LISTING
     </span>
   );
 }

@@ -75,7 +75,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
             {locations.map((l) => (
               <option key={l.slug} value={l.slug}>
                 {l.name}
-                {l.sample ? " (sample)" : ""}
+                {l.sample ? " (demo)" : ""}
               </option>
             ))}
           </select>

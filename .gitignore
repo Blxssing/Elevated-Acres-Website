@@ -43,3 +43,9 @@ next-env.d.ts
 # design-taste-frontend run artefacts (checker output and browser profiles)
 .taste-skill/gate/
 .taste-skill/chrome-*/
+
+# impeccable working files: the owner's reference mockup and review captures stay local
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/build/approved-comp.png
+.impeccable/build/font-match/

@@ -1,0 +1,17 @@
+{
+  "src": "/media/home/hero-thumb-2-800.webp",
+  "alt": "Photo to come: the view from the plots",
+  "width": 800,
+  "height": 500,
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcSet": "/media/home/hero-thumb-2-800.avif 800w, /media/home/hero-thumb-2-400.avif 400w"
+    },
+    {
+      "type": "image/webp",
+      "srcSet": "/media/home/hero-thumb-2-800.webp 800w, /media/home/hero-thumb-2-400.webp 400w"
+    }
+  ],
+  "source": "sample"
+}

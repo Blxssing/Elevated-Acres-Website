@@ -20,5 +20,9 @@ export const icons = {
   expand: { viewBox: '0 0 24 24', body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/>" },
   play: { viewBox: '0 0 24 24', body: "<path fill=\"currentColor\" d=\"M7 4.5v15a1 1 0 0 0 1.52.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5\"/>" },
   pause: { viewBox: '0 0 24 24', body: "<g fill=\"currentColor\"><rect width=\"4\" height=\"16\" x=\"6\" y=\"4\" rx=\"1\"/><rect width=\"4\" height=\"16\" x=\"14\" y=\"4\" rx=\"1\"/></g>" },
+  // lucide (ISC): footprints, wallet, arrow-up-right
+  footprints: { viewBox: '0 0 24 24', body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0m16 4v-2.38c0-2.12 1.03-3.12 1-5.62c-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0m-4-3h4M4 13h4\"/>" },
+  wallet: { viewBox: '0 0 24 24', body: "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/></g>" },
+  arrowUpRight: { viewBox: '0 0 24 24', body: "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M7 7h10v10M7 17L17 7\"/>" },
 } as const;
 export type IconName = keyof typeof icons;

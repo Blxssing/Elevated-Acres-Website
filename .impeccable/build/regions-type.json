@@ -1,0 +1,5 @@
+{ "allowUncovered": true, "regions": [
+  { "id": "headline", "kind": "text", "pixelBox": { "x": 34, "y": 60, "w": 670, "h": 82 }, "note": "hero headline, very large thin white sans" },
+  { "id": "h2", "kind": "text", "pixelBox": { "x": 36, "y": 420, "w": 240, "h": 58 }, "note": "section heading, two lines, dark grey regular sans" },
+  { "id": "card-title", "kind": "text", "pixelBox": { "x": 50, "y": 776, "w": 100, "h": 18 }, "note": "service card title, dark semibold sans" }
+] }

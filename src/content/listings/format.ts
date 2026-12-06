@@ -16,6 +16,12 @@ export const titleStatusLabel: Record<TitleStatus, string> = {
   "mother-title-subdivision": "Mother title, subdivision under way",
 };
 
+/** Shown wherever a fact the society has not confirmed would go. */
+export const TBC = "To be confirmed";
+
+/** Title status label, or "To be confirmed" when the society has not supplied it. */
+export const titleLabel = (p: Pick<Project, "titleStatus">) => (p.titleStatus ? titleStatusLabel[p.titleStatus] : TBC);
+
 const kes = new Intl.NumberFormat("en-KE", { maximumFractionDigits: 0 });
 export function formatKES(n: number) {
   return `KES ${kes.format(n)}`;

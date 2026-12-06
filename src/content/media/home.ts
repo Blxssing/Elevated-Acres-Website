@@ -4,26 +4,21 @@
 // those frames with data-placeholder. A real photograph replaces one file for file:
 //   node scripts/media/encode-image.mjs <photo.jpg> <slot> --out public/media/home --source real --alt "..." --widths 2400,1600,800
 import type { ImageAsset } from "@/content/listings/types";
+import banner from "../../../public/media/home/banner.json";
+import plotFrame from "../../../public/media/home/plot-frame.json";
 import hero from "../../../public/media/home/hero.json";
-import promise from "../../../public/media/home/promise.json";
-import stepBeacons from "../../../public/media/home/step-beacons.json";
-import stepMessage from "../../../public/media/home/step-message.json";
-import stepPaperwork from "../../../public/media/home/step-paperwork.json";
-import stepVisit from "../../../public/media/home/step-visit.json";
+import heroThumb1 from "../../../public/media/home/hero-thumb-1.json";
+import heroThumb2 from "../../../public/media/home/hero-thumb-2.json";
 
 const asset = (j: unknown) => j as ImageAsset;
 
 export const homeMedia = {
   hero: asset(hero),
-  promise: asset(promise),
-  stepMessage: asset(stepMessage),
-  stepVisit: asset(stepVisit),
-  stepBeacons: asset(stepBeacons),
-  stepPaperwork: asset(stepPaperwork),
+  heroThumb1: asset(heroThumb1),
+  heroThumb2: asset(heroThumb2),
+  banner: asset(banner),
+  plotFrame: asset(plotFrame),
 };
 
 /** True while a slot still holds its "Photo to come" image. */
 export const isPending = (img: ImageAsset) => img.source !== "real";
-
-/** The WebP srcset of an asset, for places that need a bare <img> (the scroll moments). */
-export const webpSrcSet = (img: ImageAsset) => img.sources?.find((s) => s.type === "image/webp")?.srcSet;

@@ -14,7 +14,7 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { SampleBadge, SampleBanner } from "@/components/Sample";
 import { Eyebrow, SectionHeader } from "@/components/Section";
 import { getLocations, getProjects } from "@/content/listings";
-import { developmentKindLabel, titleStatusLabel } from "@/content/listings/format";
+import { developmentKindLabel, titleLabel, TBC } from "@/content/listings/format";
 import { demoClips, demoIllustration, demoLoop, demoTall } from "@/content/media/demo";
 
 export const metadata: Metadata = {
@@ -107,6 +107,17 @@ export default async function DesignSystem() {
   const [projects, locations] = await Promise.all([getProjects(), getLocations()]);
   const p = projects[0];
   const locName = (slug: string) => locations.find((l) => l.slug === slug)?.name ?? slug;
+  // Production builds carry no demo listings, so this reference page is preview-only.
+  if (!p) {
+    return (
+      <PageShell>
+        <div className="container-page py-24">
+          <h1 className="type-h2">Design reference</h1>
+          <p className="mt-4 max-w-[60ch] text-charcoal-700">This page is shown on preview deployments only.</p>
+        </div>
+      </PageShell>
+    );
+  }
 
   return (
     <PageShell>
@@ -261,15 +272,15 @@ export default async function DesignSystem() {
           <div className="space-y-10">
             <div className="flex items-center gap-3">
               <SampleBadge />
-              <span className="type-small text-charcoal-500">All values below are from {p.name}, a fictional project.</span>
+              <span className="type-small text-charcoal-500">All values below are from {p.name}, a demo listing.</span>
             </div>
             <FactList
               columns={3}
               items={[
                 { label: "Location", value: locName(p.location) },
-                { label: "Title status", value: titleStatusLabel[p.titleStatus] },
-                { label: "Smallest deposit", value: `KES ${p.paymentPlan.minDeposit.toLocaleString("en-KE")}` },
-                { label: "Longest plan", value: `${p.paymentPlan.maxMonths} months` },
+                { label: "Title status", value: titleLabel(p) },
+                { label: "Smallest deposit", value: p.paymentPlan ? `KES ${p.paymentPlan.minDeposit.toLocaleString("en-KE")}` : TBC },
+                { label: "Longest plan", value: p.paymentPlan ? `${p.paymentPlan.maxMonths} months` : TBC },
                 { label: "Availability", value: <Placeholder>availability, with the date confirmed</Placeholder> },
                 { label: "Kind", value: <Placeholder>owned, managed or authorised</Placeholder> },
               ]}

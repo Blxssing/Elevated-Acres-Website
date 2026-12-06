@@ -1,0 +1,17 @@
+{
+  "src": "/media/home/banner-2400.webp",
+  "alt": "Photo to come: drone view of the land",
+  "width": 2400,
+  "height": 760,
+  "sources": [
+    {
+      "type": "image/avif",
+      "srcSet": "/media/home/banner-2400.avif 2400w, /media/home/banner-1600.avif 1600w, /media/home/banner-800.avif 800w"
+    },
+    {
+      "type": "image/webp",
+      "srcSet": "/media/home/banner-2400.webp 2400w, /media/home/banner-1600.webp 1600w, /media/home/banner-800.webp 800w"
+    }
+  ],
+  "source": "sample"
+}

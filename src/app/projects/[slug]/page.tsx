@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/Button";
+import { COMING_SOON_SLUG, ComingSoon } from "@/components/ComingSoon";
 import { Gallery } from "@/components/Gallery";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
@@ -18,23 +19,27 @@ import {
   getProjects,
   getProjectsIn,
   plotSizeLabel,
-  titleStatusLabel,
+  titleLabel,
+  TBC,
 } from "@/content/listings";
 import { whatsappLink } from "@/content/site";
 
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getProjects()).map((p) => ({ slug: p.slug }));
+  const all = (await getProjects()).map((p) => ({ slug: p.slug }));
+  return all.length ? all : [{ slug: COMING_SOON_SLUG }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
-  const p = await getProject((await params).slug);
+  const slug = (await params).slug;
+  if (slug === COMING_SOON_SLUG) return { title: "Plots coming soon", robots: { index: false, follow: false } };
+  const p = await getProject(slug);
   if (!p) return {};
   const l = await getLocation(p.location);
   return {
-    title: `${p.name}${p.sample ? " (sample)" : ""}, ${l?.name ?? ""}`,
-    description: `${p.summary} From ${formatKES(fromPrice(p))}. ${titleStatusLabel[p.titleStatus]}.`,
+    title: `${p.name}${p.sample ? " (demo listing)" : ""}, ${l?.name ?? ""}`,
+    description: `${p.summary} From ${formatKES(fromPrice(p))}. ${titleLabel(p)}.`,
     alternates: { canonical: `/projects/${p.slug}` },
   };
 }
@@ -52,19 +57,20 @@ function Block({ id, title, children }: { id: string; title: string; children: R
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   const { slug } = await params;
+  if (slug === COMING_SOON_SLUG) return <ComingSoonPage />;
   const p = await getProject(slug);
   if (!p) notFound();
   const l = await getLocation(p.location);
   const locName = l?.name ?? p.location;
   const others = (await getProjectsIn(p.location)).filter((x) => x.slug !== p.slug);
-  const ask = `Hello Elevated Acres, I would like to ask about ${p.name}${p.sample ? " (sample listing)" : ""}.`;
+  const ask = `Hello Elevated Acres, I would like to ask about ${p.name}${p.sample ? " (demo listing)" : ""}.`;
 
   return (
     <PageShell whatsappMessage={ask}>
       {p.sample && (
         <SampleBanner>
-          {p.name} is a fictional sample project. Its prices, plot sizes, payment plan and title status are invented to
-          show how project pages will look. It is not land for sale.
+          {p.name} is a demo listing, not Elevated Acres inventory. {p.priceNote} Title, payment terms, availability
+          and access are to be confirmed.
         </SampleBanner>
       )}
 
@@ -88,7 +94,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             <Icon name="pin" className="size-4 text-gold-light" /> {locName}
           </li>
           <li className="flex items-center gap-1.5 rounded-sm bg-white/12 px-2.5 py-1">
-            <Icon name="fileCheck" className="size-4 text-gold-light" /> {titleStatusLabel[p.titleStatus]}
+            <Icon name="fileCheck" className="size-4 text-gold-light" /> Title: {titleLabel(p)}
           </li>
           <li className="flex items-center gap-1.5 rounded-sm bg-white/12 px-2.5 py-1">
             <Icon name="ruler" className="size-4 text-gold-light" /> {p.plots.map((x) => plotSizeLabel[x.size]).join(", ")}
@@ -98,6 +104,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <span className="text-gold-light">From </span>
           {formatKES(fromPrice(p))}
         </p>
+        {p.priceNote && <p className="mt-2 max-w-[60ch] text-[0.9375rem] text-ivory-300">{p.priceNote}</p>}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={whatsappLink(ask)} variant="gold" icon="whatsapp" external>
             Ask about {p.name}
@@ -130,8 +137,8 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                         <span className="block text-[0.9375rem] font-normal text-muted">{x.dimensions}</span>
                       </th>
                       <td className="px-4 py-3">{formatKES(x.cashPrice)}</td>
-                      <td className="px-4 py-3">{formatKES(x.instalmentPrice)}</td>
-                      <td className="px-4 py-3">{x.available === undefined ? "Ask us" : `${x.available} plots`}</td>
+                      <td className="px-4 py-3">{x.instalmentPrice ? formatKES(x.instalmentPrice) : TBC}</td>
+                      <td className="px-4 py-3">{x.available === undefined ? TBC : `${x.available} plots`}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -142,9 +149,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Block id="payment-plan" title="Payment plan">
             <dl className="grid gap-px overflow-hidden rounded-[var(--radius-plot)] border border-line bg-line sm:grid-cols-3">
               {[
-                ["Smallest deposit", formatKES(p.paymentPlan.minDeposit)],
-                ["Longest period", `${p.paymentPlan.maxMonths} months`],
-                ["How it works", p.paymentPlan.summary],
+                ["Smallest deposit", p.paymentPlan ? formatKES(p.paymentPlan.minDeposit) : TBC],
+                ["Longest period", p.paymentPlan ? `${p.paymentPlan.maxMonths} months` : TBC],
+                ["How it works", p.paymentPlan?.summary ?? TBC],
               ].map(([k, v]) => (
                 <div key={k} className="bg-white p-4">
                   <dt className="text-[0.9375rem] text-muted">{k}</dt>
@@ -161,7 +168,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <Block id="title" title="Title status">
             <p className="flex items-center gap-3 font-display text-[1.5rem]">
               <Icon name="fileCheck" className="size-6 text-gold-700" />
-              {titleStatusLabel[p.titleStatus]}
+              {titleLabel(p)}
             </p>
             <p className="mt-3 max-w-[65ch] text-muted">
               Before you pay, ask to see the title documents and carry out an official search on the land. We will
@@ -175,6 +182,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 <p key={para} className="max-w-[65ch]">{para}</p>
               ))}
             </div>
+            {p.features.length === 0 && <p className="mt-6 text-muted">Amenities and access: {TBC.toLowerCase()}.</p>}
             <ul className="mt-6 grid gap-2 sm:grid-cols-2">
               {p.features.map((f) => (
                 <li key={f} className="flex items-center gap-2.5">
@@ -202,8 +210,11 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             </div>
             <p className="font-display text-[2.25rem] leading-none">{formatKES(fromPrice(p))}</p>
             <p className="mt-2 text-[0.9375rem] text-muted">
-              Deposit from {formatKES(p.paymentPlan.minDeposit)}, up to {p.paymentPlan.maxMonths} months
+              {p.paymentPlan
+                ? `Deposit from ${formatKES(p.paymentPlan.minDeposit)}, up to ${p.paymentPlan.maxMonths} months`
+                : `Payment terms: ${TBC.toLowerCase()}`}
             </p>
+            {p.priceNote && <p className="mt-2 text-[0.8125rem] text-muted">{p.priceNote}</p>}
             <nav aria-label="On this page" className="mt-5 border-t border-line pt-4">
               <ul className="space-y-1 text-[0.9375rem]">
                 {[
@@ -261,6 +272,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           </div>
         </section>
       )}
+    </PageShell>
+  );
+}
+
+function ComingSoonPage() {
+  return (
+    <PageShell>
+      <PageHero crumbs={[{ href: "/", label: "Home" }, { href: "/plots-for-sale", label: "Plots for sale" }, { label: "Coming soon" }]} title="Plots coming soon" />
+      <section aria-label="Coming soon" className="bg-mist">
+        <div className="container-page py-12 lg:py-16">
+          <ComingSoon what="Plots" />
+        </div>
+      </section>
     </PageShell>
   );
 }

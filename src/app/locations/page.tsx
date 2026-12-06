@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ComingSoon } from "@/components/ComingSoon";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -16,14 +17,21 @@ export default async function LocationsPage() {
   return (
     <PageShell>
       {locations.some((l) => l.sample) && (
-        <SampleBanner>These locations are fictional sample data. The society&rsquo;s real locations will replace them.</SampleBanner>
+        <SampleBanner>Demo locations, on preview deployments only. The society&rsquo;s real locations will replace them.</SampleBanner>
       )}
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { label: "Locations" }]}
         title="Locations"
         lead="Where we sell land. Choose an area to see its projects."
       />
-      <section aria-label="All locations" className="bg-mist">
+      {locations.length === 0 && (
+        <section aria-label="Coming soon" className="bg-mist">
+          <div className="container-page py-12 lg:py-16">
+            <ComingSoon what="Locations" />
+          </div>
+        </section>
+      )}
+      <section aria-label="All locations" className="bg-mist" hidden={locations.length === 0}>
         <ul className="container-page grid gap-5 py-12 sm:grid-cols-2 lg:grid-cols-3 lg:py-16">
           {locations.map((l) => {
             const inLoc = projects.filter((p) => p.location === l.slug);

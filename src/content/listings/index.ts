@@ -1,13 +1,20 @@
 // The only way pages read listings. Swap the bodies of these functions for CMS calls later:
 // the pages already await them, so they can become network requests without other changes.
 
-import { sampleLocations, sampleProjects } from "./sample-data";
+import { demoLocations, demoProjects } from "./demo-data";
 import type { Location, Project } from "./types";
 
 export type * from "./types";
 
-const locations: Location[] = sampleLocations;
-const projects: Project[] = sampleProjects;
+/**
+ * Demo listings are staging content: shown on preview and local builds, never on the
+ * production site (Vercel sets VERCEL_ENV=production for builds from main). The production
+ * site shows its empty states until the society's real records replace demo-data.ts.
+ */
+export const showDemo = process.env.VERCEL_ENV !== "production";
+
+const locations: Location[] = showDemo ? demoLocations : [];
+const projects: Project[] = showDemo ? demoProjects : [];
 
 // Launch guard: a production build with LAUNCH=1 refuses to ship sample listings.
 if (process.env.LAUNCH === "1" && [...locations, ...projects].some((r) => r.sample)) {

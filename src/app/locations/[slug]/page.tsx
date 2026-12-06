@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/Button";
+import { COMING_SOON_SLUG, ComingSoon } from "@/components/ComingSoon";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -11,14 +12,17 @@ import { whatsappLink } from "@/content/site";
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
-  return (await getLocations()).map((l) => ({ slug: l.slug }));
+  const all = (await getLocations()).map((l) => ({ slug: l.slug }));
+  return all.length ? all : [{ slug: COMING_SOON_SLUG }];
 }
 
 export async function generateMetadata({ params }: PageProps<"/locations/[slug]">): Promise<Metadata> {
-  const l = await getLocation((await params).slug);
+  const slug = (await params).slug;
+  if (slug === COMING_SOON_SLUG) return { title: "Locations coming soon", robots: { index: false, follow: false } };
+  const l = await getLocation(slug);
   if (!l) return {};
   return {
-    title: `Plots for sale in ${l.name}${l.sample ? " (sample)" : ""}`,
+    title: `Plots for sale in ${l.name}${l.sample ? " (demo)" : ""}`,
     description: l.summary,
     alternates: { canonical: `/locations/${l.slug}` },
   };
@@ -26,6 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/locations/[slug]"
 
 export default async function LocationPage({ params }: PageProps<"/locations/[slug]">) {
   const { slug } = await params;
+  if (slug === COMING_SOON_SLUG) return <ComingSoonPage />;
   const l = await getLocation(slug);
   if (!l) notFound();
   const projects = await getProjectsIn(l.slug);
@@ -34,7 +39,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
   return (
     <PageShell whatsappMessage={message}>
       {l.sample && (
-        <SampleBanner>{l.name} is a fictional sample location, there to show how location pages will look.</SampleBanner>
+        <SampleBanner>{l.name} is a demo location page, on preview deployments only, there to show how location pages will look. Details are to be confirmed by the society.</SampleBanner>
       )}
       <PageHero
         crumbs={[{ href: "/", label: "Home" }, { href: "/locations", label: "Locations" }, { label: l.name }]}
@@ -84,6 +89,19 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
               </ButtonLink>
             </div>
           </div>
+        </div>
+      </section>
+    </PageShell>
+  );
+}
+
+function ComingSoonPage() {
+  return (
+    <PageShell>
+      <PageHero crumbs={[{ href: "/", label: "Home" }, { href: "/locations", label: "Locations" }, { label: "Coming soon" }]} title="Locations coming soon" />
+      <section aria-label="Coming soon" className="bg-mist">
+        <div className="container-page py-12 lg:py-16">
+          <ComingSoon what="Locations" />
         </div>
       </section>
     </PageShell>
