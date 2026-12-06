@@ -231,3 +231,44 @@
     opacity: 1;
   }
 }
+
+/* ------------------------------------------------------------------ cards (reference card style)
+   .pcard: the white development card. .ltile: the location tile with a frosted panel.
+   Hover runs only on pointer devices. Everything that moves is transform or opacity: the card's
+   deeper shadow is a ::before layer that fades in, never an animated box-shadow. */
+.pcard {
+  transition: transform 240ms var(--ease-out-quiet);
+}
+.pcard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: 0 24px 48px -24px rgb(11 31 14 / 0.38), 0 4px 12px -6px rgb(11 31 14 / 0.12);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-out-quiet);
+  pointer-events: none;
+}
+.pcard { isolation: isolate; }
+.pcard__photo img,
+.ltile__img { transition: transform 600ms var(--ease-out-quiet); }
+.pcard__go,
+.ltile__go { transition: transform 240ms var(--ease-out-quiet), background-color 240ms var(--ease-out-quiet); }
+.pcard:has(a:focus-visible) { outline: 2px solid var(--color-gold-500); outline-offset: 3px; }
+.pcard:active { transform: scale(0.985); transition-duration: 120ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  .pcard:hover { transform: translateY(-4px); }
+  .pcard:hover::before { opacity: 1; }
+  .pcard:hover .pcard__photo img,
+  .ltile:hover .ltile__img { transform: scale(1.03); }
+  .pcard:hover .pcard__go,
+  .ltile:hover .ltile__go { transform: rotate(-45deg); background-color: var(--color-gold-700); }
+  .pcard:active { transform: translateY(-4px) scale(0.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard, .pcard:hover, .pcard:active,
+  .pcard__photo img, .ltile__img, .pcard__go, .ltile__go { transform: none !important; }
+}

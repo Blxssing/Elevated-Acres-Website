@@ -3,22 +3,23 @@ import { ButtonLink } from "@/components/Button";
 import { FaqList } from "@/components/content";
 import { HomeMotion, motionHeadScript } from "@/components/HomeMotion";
 import { Icon } from "@/components/Icon";
+import { LandScene, type Step } from "@/components/land-scene/LandScene";
 import { LocationTile } from "@/components/LocationTile";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
-import { Placeholder, PlaceholderNote } from "@/components/Placeholder";
+import { Placeholder } from "@/components/Placeholder";
 import { ProjectCard } from "@/components/ProjectCard";
 import { SampleBadge } from "@/components/Sample";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getLocations, getProjects } from "@/content/listings";
 import type { Faq, ImageAsset } from "@/content/listings/types";
-import { homeMedia, isPending, webpSrcSet } from "@/content/media/home";
+import { homeMedia, isPending } from "@/content/media/home";
 import { site, whatsappLink } from "@/content/site";
 import "./home.css";
 
 /*
   Homepage, redesign Phase 2 (plan: docs/redesign/phase-2-homepage-plan.md).
-  design-taste-frontend deal: kind product; hero product; moments pinned-chapters (#how-it-works)
+  design-taste-frontend deal: kind product; hero product; moments: a scroll-scrubbed land scene (#how-it-works, replaces pinned-chapters)
   and word-highlight (#promise); footer footer-columns; close close-word; rhythm dark-band;
   buttons solid. Palette and type are the approved Phase 1 system, not dealt (see
   .taste-skill/waivers.json). Facts come only from src/content/site.ts; listings are SAMPLE data.
@@ -26,26 +27,22 @@ import "./home.css";
 
 const visitMessage = "Hello Elevated Acres, I would like to book a site visit.";
 
-const steps: { title: string; body: string; image: ImageAsset }[] = [
+const steps: Step[] = [
   {
     title: "Message us on WhatsApp",
     body: "Tell us the area you want and your budget, and we suggest the plots that fit.",
-    image: homeMedia.stepMessage,
   },
   {
     title: "Visit the land",
     body: "We take you to the plot on a day that suits you, so you see the land before you decide.",
-    image: homeMedia.stepVisit,
   },
   {
     title: "See the beacons",
     body: "Check the plot's corners and its size on the ground, with the survey plan in hand.",
-    image: homeMedia.stepBeacons,
   },
   {
     title: "Agree and sign",
     body: "Settle the price and payment in writing, then follow the title process with the society.",
-    image: homeMedia.stepPaperwork,
   },
 ];
 
@@ -161,7 +158,7 @@ export default async function Home() {
         <section id="developments" className="bg-ivory-50" aria-labelledby="developments-h">
           <div className="wrap container-page">
             <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-6">
-              <div className="lg:col-span-6">
+              <div className="lg:col-span-7">
                 <h2 id="developments-h" className="type-h2">
                   Plots in current developments
                 </h2>
@@ -173,7 +170,7 @@ export default async function Home() {
                 </Link>
               </div>
               {featured.some((p) => p.sample) && (
-                <div className="lg:col-span-6">
+                <div className="lg:col-span-5">
                   <SampleNote>
                     These developments are fictional samples that show how listings will look. The society&rsquo;s own
                     will replace them.
@@ -183,7 +180,7 @@ export default async function Home() {
             </div>
             <ul className="-mx-5 mt-8 flex gap-4 overflow-x-auto px-5 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:mt-10 lg:grid-cols-3">
               {featured.map((p) => (
-                <li key={p.slug} className="card w-[84%] shrink-0 sm:w-auto">
+                <li key={p.slug} className="w-[84%] shrink-0 sm:w-auto">
                   <ProjectCard project={p} locationName={locName(p.location)} />
                 </li>
               ))}
@@ -228,49 +225,8 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* 4. How buying works: pinned-chapters (two screens live; static rows at rest) */}
-        <section
-          id="how-it-works"
-          className="bg-ivory-50"
-          style={{ "--h": 2 } as React.CSSProperties}
-          data-moment="pinned-chapters"
-          aria-labelledby="how-h"
-        >
-          <div className="wrap container-page mo-pc__grid">
-            <div className="mo-pc__text">
-              <div>
-                <h2 id="how-h" className="type-h2">
-                  How buying a plot works
-                </h2>
-                <div className="mt-5 max-w-[46ch]">
-                  <PlaceholderNote>These steps are a draft. The society will confirm or correct them.</PlaceholderNote>
-                </div>
-              </div>
-              <ol className="mo-pc__steps">
-                {steps.map((s) => (
-                  <li key={s.title} className="mo-pc__step">
-                    <h3>{s.title}</h3>
-                    <p>{s.body}</p>
-                    <figure className="mo-pc__visual" {...pending(s.image)}>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- static export; a bare <img> is what the scroll moment animates */}
-                      <img
-                        src={s.image.src}
-                        srcSet={webpSrcSet(s.image)}
-                        sizes="(min-width: 1024px) 50vw, 100vw"
-                        width={s.image.width}
-                        height={s.image.height}
-                        alt={s.image.alt}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </figure>
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <div className="mo-pc__visuals" />
-          </div>
-        </section>
+        {/* 4. How buying works: a drawn land scene scrubbed by the scroll (three screens live; one at rest) */}
+        <LandScene steps={steps} />
 
         {/* 5. The promise: dark band, word-highlight beside one tall photograph */}
         <section
