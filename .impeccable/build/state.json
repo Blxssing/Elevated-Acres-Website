@@ -1,0 +1,19 @@
+{
+  "comp": ".impeccable/build/approved-comp.png",
+  "measured": "2026-12-06",
+  "comp_diff": {
+    "page": {
+      "overall": 0.5,
+      "structure": 0.3,
+      "color": 0.51,
+      "detail": 0.5,
+      "bands": 0.93
+    }
+  },
+  "notes": [
+    "Every photo slot holds a labelled Photo to come image until the owner uploads photographs; structure and detail scores are expected to rise with real photos.",
+    "Build adds the kept land scene and preview-only placeholder quotes, which the comp does not have.",
+    "Hero headline exceeds the 6rem display cap on purpose: the comp's headline runs the full page width."
+  ],
+  "finish_review": "fix list applied: hero scrim contrast, floating button hidden over hero, HTML photo labels, demo badge position, single banner label"
+}

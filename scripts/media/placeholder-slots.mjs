@@ -13,12 +13,12 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 const OUT = "public/media/home";
-// bare: no label baked in (the hero carries text over its whole width; the page labels it in HTML)
+// bare: no label baked in; the homepage labels these frames in HTML, readable at any size
 const slots = [
   { id: "hero", w: 2400, h: 1300, widths: "2400,1600,800", label: "A development at golden hour, wide", bare: true },
-  { id: "hero-thumb-1", w: 800, h: 500, widths: "800,400", label: "The development, close" },
-  { id: "hero-thumb-2", w: 800, h: 500, widths: "800,400", label: "The view from the plots" },
-  { id: "banner", w: 2400, h: 760, widths: "2400,1600,800", label: "Drone view of the land" },
+  { id: "hero-thumb-1", w: 800, h: 500, widths: "800,400", label: "The development, close", bare: true },
+  { id: "hero-thumb-2", w: 800, h: 500, widths: "800,400", label: "The view from the plots", bare: true },
+  { id: "banner", w: 2400, h: 760, widths: "2400,1600,800", label: "Drone view of the land", bare: true },
   { id: "plot-frame", w: 1600, h: 1067, widths: "1600,800", label: "A plot, wide" },
 ];
 

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { HomeFooter } from "@/components/home/HomeFooter";
+import { HeroFabToggle } from "@/components/home/HeroFabToggle";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { LandScene, type Step } from "@/components/land-scene/LandScene";
 import { ResponsiveImage } from "@/components/media/ResponsiveImage";
@@ -117,6 +118,16 @@ const pending = (img: ImageAsset) => (isPending(img) ? { "data-placeholder": "" 
 const sizeLine = (p: Project) =>
   p.plots.map((x) => (x.dimensions ? `${x.dimensions} (${plotSizeLabel[x.size]})` : plotSizeLabel[x.size])).join(", ");
 
+/** The "Photo to come" label on a small frame, in HTML so it stays readable at any size. */
+function PendingLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="lx-pending" aria-hidden="true">
+      <span>Photo to come</span>
+      {children}
+    </span>
+  );
+}
+
 /** A drawn avatar for a fictional quote: initials in a toned circle, never a photograph. */
 function DrawnAvatar({ name, tone }: { name: string; tone: string }) {
   return (
@@ -184,9 +195,11 @@ export default async function Home() {
               <div className="lx-hero__thumbs">
                 <div className="lx-frame" {...pending(homeMedia.heroThumb1)}>
                   <ResponsiveImage image={homeMedia.heroThumb1} sizes="(min-width: 1024px) 280px, 45vw" decorative />
+                  {isPending(homeMedia.heroThumb1) && <PendingLabel>The development, close</PendingLabel>}
                 </div>
                 <div className="lx-frame" {...pending(homeMedia.heroThumb2)}>
                   <ResponsiveImage image={homeMedia.heroThumb2} sizes="(min-width: 1024px) 280px, 45vw" decorative />
+                  {isPending(homeMedia.heroThumb2) && <PendingLabel>The view from the plots</PendingLabel>}
                 </div>
               </div>
               <div className="lx-hero__card-body">
@@ -240,7 +253,13 @@ export default async function Home() {
             <div className="lx-banner" {...pending(homeMedia.banner)}>
               <ResponsiveImage image={homeMedia.banner} sizes="(min-width: 1312px) 1216px, 94vw" decorative />
               {/* No video yet: a label, not a play control. A <video> replaces it when the society sends one. */}
-              <span className="lx-banner__note">Site video to come</span>
+              {isPending(homeMedia.banner) ? (
+                <span className="lx-banner__note">
+                  <span>Photo and site video to come</span> Drone view of the land
+                </span>
+              ) : (
+                <span className="lx-banner__note">Site video to come</span>
+              )}
             </div>
           </div>
         </section>
@@ -393,7 +412,11 @@ export default async function Home() {
       </main>
 
       <HomeFooter />
-      <WhatsAppFab message={visitMessage} />
+      {/* hidden while the hero (which holds its own WhatsApp link) is on screen */}
+      <div className="lx-fab">
+        <WhatsAppFab message={visitMessage} />
+      </div>
+      <HeroFabToggle />
 
       <script
         type="application/ld+json"
