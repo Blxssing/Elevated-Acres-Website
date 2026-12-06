@@ -32,7 +32,8 @@ Buyers browse on phones, message on WhatsApp, visit the site in person with the 
 
 ## Evidence on Hand
 - Real: WhatsApp number, office building and room, social accounts, logo.
-- Not yet supplied: photographs and video of developments (the owner will upload), real listings, prices, title details, payment terms, customer reviews, buyer counts. None of these may be invented.
+- Supplied 6 December 2026: one aerial photo of a plotted development (owner confirms it is their land; homepage hero and card thumbnails, 736px wide, full-size original requested) and a 10-second video (homepage banner). The video is a stylised advert of finished villas and a city skyline, not footage of the society's land; the owner chose to show it without an "Illustration" label, and no page text says it shows an Elevated Acres development.
+- Not yet supplied: more photographs of developments, real listings, prices, title details, payment terms, customer reviews, buyer counts. None of these may be invented.
 - Demo quotes are fictional placeholders with fictional characters, labelled "FICTIONAL PLACEHOLDER — NOT A CUSTOMER REVIEW", previews only, with no photos, star ratings or "verified" claims.
 
 ## Product Principles

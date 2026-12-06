@@ -1,17 +1,17 @@
 {
-  "src": "/media/home/hero-2400.webp",
-  "alt": "Photo to come: a development at golden hour, wide",
-  "width": 2400,
-  "height": 1300,
+  "src": "/media/home/hero-736.webp",
+  "alt": "Plots marked out with hedges beside a paved road with street lights, at an Elevated Acres development",
+  "width": 736,
+  "height": 490,
   "sources": [
     {
       "type": "image/avif",
-      "srcSet": "/media/home/hero-2400.avif 2400w, /media/home/hero-1600.avif 1600w, /media/home/hero-800.avif 800w"
+      "srcSet": "/media/home/hero-736.avif 736w, /media/home/hero-480.avif 480w"
     },
     {
       "type": "image/webp",
-      "srcSet": "/media/home/hero-2400.webp 2400w, /media/home/hero-1600.webp 1600w, /media/home/hero-800.webp 800w"
+      "srcSet": "/media/home/hero-736.webp 736w, /media/home/hero-480.webp 480w"
     }
   ],
-  "source": "sample"
+  "source": "real"
 }

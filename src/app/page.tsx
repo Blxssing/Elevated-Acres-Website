@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { HomeFooter } from "@/components/home/HomeFooter";
+import { BannerVideo } from "@/components/home/BannerVideo";
 import { HeroFabToggle } from "@/components/home/HeroFabToggle";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { LandScene, type Step } from "@/components/land-scene/LandScene";
@@ -221,7 +222,7 @@ export default async function Home() {
                       <Icon name="pin" className="size-3.5 shrink-0" />
                       Developments coming soon
                     </p>
-                    <p className="lx-hero__card-sub">Photographs and plots to come</p>
+                    <p className="lx-hero__card-sub">Plots and prices to be confirmed</p>
                     <a
                       href={whatsappLink(askMessage)}
                       target="_blank"
@@ -251,14 +252,22 @@ export default async function Home() {
               </p>
             </div>
             <div className="lx-banner" {...pending(homeMedia.banner)}>
-              <ResponsiveImage image={homeMedia.banner} sizes="(min-width: 1312px) 1216px, 94vw" decorative />
-              {/* No video yet: a label, not a play control. A <video> replaces it when the society sends one. */}
               {isPending(homeMedia.banner) ? (
-                <span className="lx-banner__note">
-                  <span>Photo and site video to come</span> Drone view of the land
-                </span>
+                <>
+                  <ResponsiveImage image={homeMedia.banner} sizes="(min-width: 1312px) 1216px, 94vw" decorative />
+                  {/* No video: a label, not a play control */}
+                  <span className="lx-banner__note">
+                    <span>Photo and site video to come</span> Drone view of the land
+                  </span>
+                </>
               ) : (
-                <span className="lx-banner__note">Site video to come</span>
+                <BannerVideo
+                  src="/media/home/site-video.mp4"
+                  poster={homeMedia.banner.src}
+                  label="Play the Elevated Acres video, 10 seconds, with sound"
+                >
+                  <ResponsiveImage image={homeMedia.banner} sizes="(min-width: 1312px) 1216px, 94vw" decorative />
+                </BannerVideo>
               )}
             </div>
           </div>

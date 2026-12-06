@@ -169,13 +169,13 @@ html:has(.lx) { scrollbar-color: #b9b6af var(--lx-bg); scroll-padding-top: 1rem;
   position: absolute;
   inset: 0;
   /* phones: one continuous scrim, the text runs the whole height */
-  background: linear-gradient(180deg, rgb(20 17 14 / 0.55) 0%, rgb(20 17 14 / 0.5) 45%, rgb(20 17 14 / 0.62) 100%);
+  background: linear-gradient(180deg, rgb(20 17 14 / 0.62) 0%, rgb(20 17 14 / 0.58) 45%, rgb(20 17 14 / 0.68) 100%);
 }
 @media (min-width: 1024px) {
   .lx-hero__photo::after {
     background:
-      linear-gradient(180deg, rgb(20 17 14 / 0.62) 0%, rgb(20 17 14 / 0.36) 34%, rgb(20 17 14 / 0) 55%),
-      linear-gradient(0deg, rgb(20 17 14 / 0.66) 0%, rgb(20 17 14 / 0.3) 30%, rgb(20 17 14 / 0) 50%);
+      linear-gradient(180deg, rgb(20 17 14 / 0.68) 0%, rgb(20 17 14 / 0.46) 34%, rgb(20 17 14 / 0) 58%),
+      linear-gradient(0deg, rgb(20 17 14 / 0.74) 0%, rgb(20 17 14 / 0.4) 30%, rgb(20 17 14 / 0) 52%);
   }
 }
 .lx-hero__pending {
@@ -293,6 +293,30 @@ html:has(.lx) { scrollbar-color: #b9b6af var(--lx-bg); scroll-padding-top: 1rem;
 .lx-intro__line { max-width: 26ch; font-size: clamp(1.125rem, 0.9rem + 0.9vw, 1.5rem); line-height: 1.4; color: var(--lx-muted); }
 .lx-banner { position: relative; overflow: hidden; margin-top: clamp(1.75rem, 3.5vw, 2.75rem); border-radius: 16px; aspect-ratio: 16 / 9; background: #cfc8bd; }
 .lx-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* the round play button over the poster, as in the mockup */
+.lx-banner__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--lx-ink);
+  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.45);
+  cursor: pointer;
+  transition: transform 160ms var(--lx-ease);
+}
+.lx-banner__play:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .lx-banner__play:hover { transform: scale(1.04); } }
+.lx-banner__play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* playing: the frame opens to the video's own shape, so nothing is cropped */
+.lx-banner:has(.lx-banner__video) { aspect-ratio: 16 / 9; max-height: 82svh; margin-inline: auto; background: #000; }
+.lx-banner__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .lx-banner__note {
   position: absolute;
   left: 50%;

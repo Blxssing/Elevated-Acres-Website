@@ -1,17 +1,17 @@
 {
-  "src": "/media/home/hero-thumb-1-800.webp",
-  "alt": "Photo to come: the development, close",
-  "width": 800,
-  "height": 500,
+  "src": "/media/home/hero-thumb-1-500.webp",
+  "alt": "Marked plots along the paved road",
+  "width": 500,
+  "height": 312,
   "sources": [
     {
       "type": "image/avif",
-      "srcSet": "/media/home/hero-thumb-1-800.avif 800w, /media/home/hero-thumb-1-400.avif 400w"
+      "srcSet": "/media/home/hero-thumb-1-500.avif 500w, /media/home/hero-thumb-1-400.avif 400w"
     },
     {
       "type": "image/webp",
-      "srcSet": "/media/home/hero-thumb-1-800.webp 800w, /media/home/hero-thumb-1-400.webp 400w"
+      "srcSet": "/media/home/hero-thumb-1-500.webp 500w, /media/home/hero-thumb-1-400.webp 400w"
     }
   ],
-  "source": "sample"
+  "source": "real"
 }

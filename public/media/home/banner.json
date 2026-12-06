@@ -1,17 +1,17 @@
 {
-  "src": "/media/home/banner-2400.webp",
-  "alt": "Photo to come: drone view of the land",
-  "width": 2400,
-  "height": 760,
+  "src": "/media/home/banner-736.webp",
+  "alt": "Opening frame of the Elevated Acres video",
+  "width": 736,
+  "height": 414,
   "sources": [
     {
       "type": "image/avif",
-      "srcSet": "/media/home/banner-2400.avif 2400w, /media/home/banner-1600.avif 1600w, /media/home/banner-800.avif 800w"
+      "srcSet": "/media/home/banner-736.avif 736w, /media/home/banner-480.avif 480w"
     },
     {
       "type": "image/webp",
-      "srcSet": "/media/home/banner-2400.webp 2400w, /media/home/banner-1600.webp 1600w, /media/home/banner-800.webp 800w"
+      "srcSet": "/media/home/banner-736.webp 736w, /media/home/banner-480.webp 480w"
     }
   ],
-  "source": "sample"
+  "source": "real"
 }
