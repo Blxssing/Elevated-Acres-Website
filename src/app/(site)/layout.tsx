@@ -43,7 +43,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-KE" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
       <head>
         {/* reveals and the opening only hide content once JavaScript is known to run */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eaInit)document.documentElement.classList.remove('js')},3000)" }} />
       </head>
       <body>
         {children}

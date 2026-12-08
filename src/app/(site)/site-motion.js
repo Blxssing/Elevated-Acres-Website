@@ -127,7 +127,9 @@ export function initSite() {
     const media = q("[data-hero-media]"), intro = q("[data-intro]"), lines = qa("[data-line]", hero), fades = qa("[data-fade]", hero), skip = q("[data-skip]");
     const logo = q(".intro__logo", intro);
     const finish = () => { intro.style.visibility = "hidden"; skip.hidden = true; document.documentElement.style.overflow = ""; lenis && lenis.start(); gsap.set(media, { clearProps: "clipPath" }); };
-    if (RM || location.search.includes("nointro")) finish();
+    // Skip the opening on a slow load: never collapse a hero the visitor is already reading.
+    const late = performance.now() > 2500 || scrollY > 0 || !document.documentElement.classList.contains("js");
+    if (RM || late || location.search.includes("nointro")) finish();
     else {
       document.documentElement.style.overflow = "hidden"; lenis && lenis.stop();
       const tl = gsap.timeline({ onComplete: finish });

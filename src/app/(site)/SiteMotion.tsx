@@ -16,7 +16,17 @@ export function SiteMotion() {
     w.__eaInit = true;
     gsap.registerPlugin(ScrollTrigger);
     Object.assign(w, { gsap, ScrollTrigger, Lenis, EA_SHEETS: sheets });
-    initSite();
+    try {
+      initSite();
+    } catch (err) {
+      // If the motion layer fails, show the page as it is: every section visible, scroll unlocked.
+      console.error(err);
+      const root = document.documentElement;
+      root.classList.remove("js");
+      root.style.overflow = "";
+      document.querySelectorAll<HTMLElement>("[data-intro]").forEach((el) => (el.style.visibility = "hidden"));
+      gsap.set("[data-hero-media], [data-line], [data-fade], header", { clearProps: "all" });
+    }
   }, []);
   return null;
 }
