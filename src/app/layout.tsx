@@ -1,23 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { showDemo } from "@/content/listings";
-import { Fraunces, Instrument_Sans } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
 import "./globals.css";
 
-// Fraunces (display) and Instrument Sans (text and UI), self-hosted by next/font at build
-// time. Only the two Fraunces weights in use (400, 500), without the optical-size axis:
-// that axis more than doubled the preloaded file and pushed mobile LCP past budget.
-const fraunces = Fraunces({
+// The site's type, decided by the owner (8 Dec): Playfair Display for headings h1–h3 (500, 600
+// only) and Inter for body, buttons, labels and nav (400, 500, 600). Both are self-hosted by
+// next/font at build time; no Google Fonts <link> or @import. The raw font variables live on
+// <html>, and globals.css maps them to --font-heading and --font-body (Tailwind: font-heading,
+// font-body).
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["500", "600"],
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-playfair",
 });
-const instrument = Instrument_Sans({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["400", "600"],
+  weight: ["400", "500", "600"],
   display: "swap",
-  variable: "--font-instrument",
+  variable: "--font-inter",
 });
 
 // The site's own address, for canonical links and share images. NEXT_PUBLIC_SITE_URL wins
@@ -62,7 +64,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-KE" suppressHydrationWarning className={`${fraunces.variable} ${instrument.variable}`}>
+    <html lang="en-KE" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
       <body className="antialiased">{children}</body>
     </html>
   );
