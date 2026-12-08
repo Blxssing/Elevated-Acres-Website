@@ -82,7 +82,7 @@ ${body}
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="bahati.html#visit">Site visits</a></li></ul></div>
     <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p style="margin-top:.75rem"><a class="textlink" href="https://maps.google.com/?q=-0.284268,36.071797" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
-    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">${"0705 563 546"}</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li><li>Office hours: <span class="tbc">To be confirmed</span></li></ul></div>
+    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">${"0705 563 546"}</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
     <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
 </footer>
@@ -347,8 +347,8 @@ page({
       <div style="display:grid;gap:1.25rem" data-reveal><h2>Room to build, right on the tarmac</h2><p>Bahati Elevated Gardens sits along the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. Every plot measures 50 × 100 ft and comes with a ready title.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}<a class="btn btn--ghost" href="#"><span>${"Brochure (PDF)"}</span>${icon("file")}</a></div></div>
       <div class="panel" data-reveal><p class="label muted">At a glance</p><dl class="facts"><dt>Where</dt><dd>Bahati, Nakuru County</dd><dt>Access</dt><dd>Along the Nakuru–Nyahururu Highway</dd><dt>Neighbours</dt><dd>Opposite the Affordable Housing Project</dd><dt>Plot size</dt><dd>50 × 100 ft</dd><dt>Title deeds</dt><dd>Ready titles</dd><dt>Price</dt><dd>Ask on WhatsApp</dd></dl></div>
     </div>
-    <div class="tabpanel split" id="tab-location" role="tabpanel" aria-labelledby="t2" hidden><div class="panel"><h3>Getting there</h3><p>Along the Nakuru–Nyahururu Highway in Bahati, opposite the Affordable Housing Project.</p><p class="muted">Distances to town, schools and amenities: <span class="tbc">To be confirmed</span></p></div></div>
-    <div class="tabpanel split" id="tab-visit" role="tabpanel" aria-labelledby="t3" hidden><div class="panel"><h3>Site visits</h3><p>Visit dates and the pickup point: <span class="tbc">To be confirmed</span></p></div></div>
+    <div class="tabpanel split" id="tab-location" role="tabpanel" aria-labelledby="t2" hidden><div class="panel"><h3>Getting there</h3><p>Along the Nakuru–Nyahururu Highway in Bahati, opposite the Affordable Housing Project.</p></div></div>
+    <div class="tabpanel split" id="tab-visit" role="tabpanel" aria-labelledby="t3" hidden><div class="panel"><h3>Site visits</h3><p>Message us on WhatsApp with a day that suits you, and we'll arrange your visit.</p></div></div>
   </div>
 </section>
 <section class="section stone" id="film-b">
@@ -365,13 +365,13 @@ page({
 <section class="section" id="visit">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk the plots with us</h2><p>Tell us a day that suits you on WhatsApp and we'll confirm your visit. Living far away? We can show you the land on a video call.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}${btn(wa("Hello Elevated Acres, I'd like a video-call visit of Bahati Elevated Gardens."), "Video-call visit", "btn--ghost", "")}</div></div>
-    <div class="panel" data-reveal><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with a day that suits you.</span></li><li><span class="n">2</span><span>We confirm the time and meeting point on WhatsApp. <span class="tbc">Pickup point to be confirmed</span></span></li><li><span class="n">3</span><span>Walk the plots, see the beacons, ask every question.</span></li></ul></div>
+    <div class="panel" data-reveal><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with a day that suits you.</span></li><li><span class="n">2</span><span>We confirm the time and meeting point on WhatsApp.</span></li><li><span class="n">3</span><span>Walk the plots, see the beacons, ask every question.</span></li></ul></div>
   </div>
 </section>
 <section class="section stone">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Check us out</p><h2>Buy from a registered co-operative</h2><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660, with an office in Nakuru you can walk into.</p></div>
-    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd><dt>Title number</dt><dd><span class="tbc">To be confirmed</span></dd><dt>Survey map</dt><dd><span class="tbc">To be confirmed</span></dd></dl></div>
+    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd></dl></div>
   </div>
 </section>
 ${close}`,
