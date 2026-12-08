@@ -1,0 +1,54 @@
+import type { Metadata, Viewport } from "next";
+import { Inter, Playfair_Display } from "next/font/google";
+import { site } from "@/content/site";
+import { SiteMotion } from "./SiteMotion";
+import "lenis/dist/lenis.css";
+import "./site.css";
+
+// Root layout of the redesigned pages (Home, Projects, Bahati Elevated Gardens), approved by
+// the owner on 8 Dec. It is separate from the older pages' layout in (legacy), so the two
+// stylesheets never meet; moving between the two is a full page load. Type: Playfair Display
+// (headings, 500/600) and Inter (body, 400/500/600), self-hosted by next/font.
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], display: "swap", variable: "--font-playfair" });
+const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-inter" });
+
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
+const description =
+  "Own your piece of Kenya: ready-title 50 × 100 ft plots at Bahati Elevated Gardens, on the Nakuru–Nyahururu Highway. Free inquiry and site visits on WhatsApp: 0705 563 546.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  title: { default: `${site.name} | ${site.tagline}`, template: `%s | ${site.shortName}` },
+  description,
+  applicationName: site.shortName,
+  openGraph: {
+    type: "website",
+    locale: "en_KE",
+    siteName: site.name,
+    title: `${site.name} | ${site.tagline}`,
+    description,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${site.name} logo` }],
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
+
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-KE" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
+      <head>
+        {/* reveals and the opening only hide content once JavaScript is known to run */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        {children}
+        <SiteMotion />
+      </body>
+    </html>
+  );
+}

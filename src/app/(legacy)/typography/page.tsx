@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
-import hero from "../../../public/media/home/hero.json";
+import hero from "../../../../public/media/home/hero.json";
 
 /*
   The type test page (owner's spec, 8 Dec): h1–h3, body, a label, a button, and hero text over a

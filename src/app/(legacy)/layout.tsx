@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { showDemo } from "@/content/listings";
 import { Inter, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
-import "./globals.css";
+import "../globals.css";
 
 // The site's type, decided by the owner (8 Dec): Playfair Display for headings h1–h3 (500, 600
 // only) and Inter for body, buttons, labels and nav (400, 500, 600). Both are self-hosted by
