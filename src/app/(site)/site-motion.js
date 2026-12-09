@@ -39,6 +39,13 @@ export function initSite() {
   }
   ea.revealAll = () => targets.forEach((t) => t.classList.add("is-in"));
 
+  /* ---------- floating WhatsApp: hidden over the first screen, where the header button already shows */
+  const fab = q(".wa-fab"), top = q("[data-hero], .page-hero");
+  if (fab && top && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("fab-wait");
+    new IntersectionObserver(([e]) => document.documentElement.classList.toggle("past-top", !e.isIntersecting), { rootMargin: "0px 0px -40% 0px" }).observe(top);
+  }
+
   /* ---------- tabs with a sliding pill */
   qa("[data-tabs]").forEach((tabs) => {
     const pill = q("[data-pill]", tabs), btns = qa('[role="tab"]', tabs);
@@ -160,13 +167,13 @@ export function initSite() {
     const size = () => { const w = hl.offsetWidth, h = innerHeight; svg.setAttribute("viewBox", `0 0 ${w} ${h}`); svg.style.height = h + "px"; path.setAttribute("d", `M0 ${h} L${w / 2} ${h / 2}`); };
     size(); path.setAttribute("pathLength", "1"); addEventListener("resize", size);
     const N = titles.length;
-    if (RM) { hl.classList.add("hl-static"); gsap.set(bars, { scaleX: 1 }); }
+    if (RM) { hl.classList.add("hl-static"); if (bars.length) gsap.set(bars, { scaleX: 1 }); }
     else {
       gsap.set(path, { strokeDasharray: 1, strokeDashoffset: 1 });
       gsap.timeline({ scrollTrigger: { trigger: hl, start: "top 55%", end: "top top", scrub: true } })
         .to(path, { strokeDashoffset: 0, ease: "none" })
         .fromTo(hand, { scaleY: 0 }, { scaleY: 1, ease: "none" }, 0.6);
-      gsap.set(bars[0], { scaleX: 1 });
+      if (bars.length) gsap.set(bars[0], { scaleX: 1 });
       const tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: {
         trigger: hl, start: "top top", end: "+=" + (N - 1) * 90 + "%", pin: true, scrub: location.search.includes("nosnap") ? true : 0.6,
         snap: location.search.includes("nosnap") ? false : { snapTo: 1 / (N - 1), duration: { min: 0.2, max: 0.6 }, delay: 0.05, ease: "power2.inOut" } } });
@@ -177,8 +184,8 @@ export function initSite() {
           .to(hand, { rotation: 180 + 360 * i, duration: 1 }, at)
           .to(titles[i - 1], { autoAlpha: 0, y: -24, duration: 0.3, ease: "power2.in" }, at + 0.3)
           .fromTo(titles[i], { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" }, at + 0.55)
-          .to(roll, { yPercent: (-100 / N) * i, duration: 0.4, ease: "power2.inOut" }, at + 0.4)
-          .fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: 1 }, at);
+          .to(roll, { yPercent: (-100 / N) * i, duration: 0.4, ease: "power2.inOut" }, at + 0.4);
+        if (bars[i]) tl.fromTo(bars[i], { scaleX: 0 }, { scaleX: 1, duration: 1 }, at);
       }
       ea.hl = tl;
     }

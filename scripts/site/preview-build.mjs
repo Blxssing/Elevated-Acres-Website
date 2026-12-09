@@ -132,15 +132,6 @@ const bahatiCard = `
     <div class="pcard__price"><span class="muted">Price</span><strong>Ask on WhatsApp</strong></div>
   </div>
 </button>`;
-const soonCard = `
-<div class="pcard pcard--soon">
-  <div class="pcard__photo"><span class="label">Next project</span></div>
-  <div class="pcard__body">
-    <p class="label muted">Location to be announced</p>
-    <h3>Coming soon</h3>
-    <p class="muted">Our next project will be listed here as soon as its details are confirmed.</p>
-  </div>
-</div>`;
 const notifyCard = `
 <a class="pcard" href="${wa("Hello Elevated Acres, please tell me first when your next project opens.")}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--night);color:#fff">
   <div class="pcard__body" style="height:100%;align-content:space-between;padding:2rem">
@@ -151,7 +142,7 @@ const notifyCard = `
 const close = `
 <section class="close section on-dark">
   <div class="wrap">
-    <h2 data-reveal>Come and see <em>Bahati</em> for yourself.</h2>
+    <h2 data-reveal>Come and see Bahati for yourself.</h2>
     <div style="display:grid;gap:1.5rem" data-reveal>
       <p class="lead">Walk the plots with our team and ask us anything. Then take your time to decide.</p>
       <div class="btn-row">${btn(WA_VISIT, "Book a site visit", "btn--light", "wa")}<a class="btn btn--glass" href="tel:+254705563546">${icon("phone")}<span>Call 0705 563 546</span></a></div>
@@ -168,15 +159,10 @@ const HL = [
   ["media/photo-15.jpg", "Walk it with us", "See the land before you decide. Our team will take you round."],
 ];
 const SV = [
-  ["map", "Explore available plots", "See every plot the society owns or is authorised to sell."],
-  ["walk", "Visit the site", "Walk the land with our team before you decide. Booking happens on WhatsApp."],
-  ["video", "Video-call site visits", "Can't travel? We walk the plot with you live on a WhatsApp video call."],
-  ["wallet", "Payment options", "Ask about deposits and monthly payments. Terms are confirmed in writing."],
-  ["landmark", "Title and transfer guidance", "We guide you through the title and transfer process. Do your own official checks too."],
-  ["shield", "Verify us", "Registered co-operative, Reg. No. CS/28660, with an office you can walk into in Nakuru."],
-  ["file", "Bahati brochure", "The Bahati brochure is being prepared. Until it's ready, ask on WhatsApp and we'll send you the facts."],
-  ["chat", "Enquire on WhatsApp", "Tell us what you're looking for. We reply with plots that fit."],
-  ["pin", "Visit our office", "Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru."],
+  ["map", "Find your plot", "Tell us your budget and what you plan to build. We reply with plots that fit.", "Hello Elevated Acres, I'm looking for a plot. My budget is ... and I plan to build ..."],
+  ["walk", "Visit in person or by video", "Walk the land with our team. Living far away? We show you the plot live on a WhatsApp video call.", "Hello Elevated Acres, I'd like to visit Bahati Elevated Gardens (in person / by video call)."],
+  ["wallet", "Payment options", "Ask about deposits and monthly payments. We confirm every term in writing.", "Hello Elevated Acres, I'd like to ask about payment options for Bahati Elevated Gardens."],
+  ["landmark", "Title and transfer", "We guide you through the title and transfer process. Do your own official checks too.", "Hello Elevated Acres, I'd like to ask about the title and transfer process for a plot at Bahati."],
 ];
 page({
   file: "index.html", title: "Elevated Acres | Your Reputable Land Partners", key: "home", home: true,
@@ -191,7 +177,6 @@ page({
   </div>
   <div class="hero__ui" data-hero-ui>
     <div class="hero__copy">
-      <p class="hero__kicker" data-fade>Karibu · Welcome to Elevated Acres</p>
       <h1 class="hero__h1">
         <span class="ln"><span class="hero__pre" data-line>Own your</span></span>
         <span class="ln"><span class="hero__main" data-line>Piece of Kenya</span></span>
@@ -228,9 +213,8 @@ page({
   <svg class="handoff" data-handoff aria-hidden="true"><path d="M0 100 L50 50"/></svg>
   <div class="wrap hl__stage">
     <div class="hl__left">
-      <p class="eyebrow label">Bahati highlights</p>
+      <h2 class="eyebrow label">Bahati highlights</h2>
       <div class="hl__index"><span class="roll"><span data-roll>${HL.map((_, i) => `<span style="display:block">0${i + 1}</span>`).join("")}</span></span><span class="of">/ 05</span></div>
-      ${btn(WA_VISIT, "Book a site visit", "", "wa")}
     </div>
     <div class="hl__circle">
       <div class="hl__ring"></div>
@@ -239,15 +223,14 @@ page({
     </div>
     <div class="hl__right">
       <div class="hl__titles">${HL.map(([, t, d], i) => `<div class="t" data-title${i ? ' style="opacity:0"' : ""}><h3>${t}</h3><p class="muted">${d}</p></div>`).join("")}</div>
-      <div class="hl__progress">${HL.map(() => "<i><b></b></i>").join("")}</div>
-      <a class="textlink" href="bahati.html">See Bahati Elevated Gardens ${icon("arrow", "arrow")}</a>
+      <div class="btn-row hl__cta">${btn(WA_VISIT, "Book a site visit", "", "wa")}<a class="textlink" href="bahati.html">See Bahati Elevated Gardens ${icon("arrow", "arrow")}</a></div>
     </div>
   </div>
 </section>
 
 <section class="section stone" id="film">
   <div class="wrap">
-    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">The film</p><h2>See Bahati from the air</h2></div><p class="muted">31 seconds over the land, the highway and the neighbourhood.</p></div>
+    <div class="head head--split" data-reveal><h2>See Bahati from the air</h2><p class="muted">31 seconds over the land, the highway and the neighbourhood.</p></div>
     <div class="film" data-reveal><img src="media/v-1.5.jpg" alt="Drone view over Bahati Elevated Gardens and the highway"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the film, 31 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Bahati Elevated Gardens</span><strong>The film · 31 s · sound on</strong></div></div>
   </div>
 </section>
@@ -256,12 +239,11 @@ page({
   <div class="services__bg"><img src="media/v-20.5.jpg" alt="" loading="lazy"></div>
   <div class="wrap">
     <div class="services__intro" data-reveal>
-      <p class="eyebrow label">How we help</p>
       <h2>One team, from your first question to your title</h2>
       <p>From your first message to the signing, one team answers your questions and walks the land with you.</p>
       <div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}<a class="btn btn--glass" href="#contact"><span>Contact us</span></a></div>
     </div>
-    <div class="grid9" data-grid>
+    <div class="grid9 grid4" data-grid>
       <span class="cursor-dot" data-cursor>Details</span>
       ${SV.map(([ic, t], i) => `<button class="cell" type="button" data-sheet-open="sv${i}"><span class="num">0${i + 1}</span><span style="display:grid;gap:.75rem">${icon(ic)}<h3>${t}</h3><span class="tap">Tap for details ${icon("arrow")}</span></span></button>`).join("")}
     </div>
@@ -270,8 +252,8 @@ page({
 
 <section class="section">
   <div class="wrap">
-    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">Our projects</p><h2>Land you can walk before you buy</h2></div><a class="textlink" href="projects.html">All projects ${icon("arrow", "arrow")}</a></div>
-    <div class="cards" data-reveal-stagger>${bahatiCard}${soonCard}${notifyCard}</div>
+    <div class="head head--split" data-reveal><h2>Land you can walk before you buy</h2><a class="textlink" href="projects.html">All projects ${icon("arrow", "arrow")}</a></div>
+    <div class="cards cards--lead" data-reveal-stagger>${bahatiCard}${notifyCard}</div>
   </div>
 </section>
 
@@ -301,14 +283,14 @@ page({
 <section class="section">
   <div class="wrap">
     <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">Selling now</p><h2>One project, open for visits</h2></div><p class="muted">Tap a card for the details.</p></div>
-    <div class="cards" data-reveal-stagger>${bahatiCard}${soonCard}${notifyCard}</div>
+    <div class="cards cards--lead" data-reveal-stagger>${bahatiCard}${notifyCard}</div>
   </div>
 </section>
 <section class="section stone">
   <div class="wrap panels" data-reveal-stagger>
-    <div class="panel"><span class="icon-badge">${icon("walk")}</span><h3>Visit before you buy</h3><p class="muted">Every plot can be walked with our team before you pay anything.</p></div>
-    <div class="panel"><span class="icon-badge">${icon("video")}</span><h3>Video-call visits</h3><p class="muted">Living far away? We show you the land live on WhatsApp video.</p></div>
-    <div class="panel"><span class="icon-badge">${icon("shield")}</span><h3>A registered co-op</h3><p class="muted">Elevated Acres Housing Co-operative Society, Reg. No. CS/28660.</p></div>
+    <div class="panel"><h3 class="panel__head">${icon("walk")}<span>Visit before you buy</span></h3><p class="muted">Every plot can be walked with our team before you pay anything.</p></div>
+    <div class="panel"><h3 class="panel__head">${icon("video")}<span>Video-call visits</span></h3><p class="muted">Living far away? We show you the land live on WhatsApp video.</p></div>
+    <div class="panel"><h3 class="panel__head">${icon("shield")}<span>A registered co-op</span></h3><p class="muted">Elevated Acres Housing Co-operative Society, Reg. No. CS/28660.</p></div>
   </div>
 </section>
 ${close}`,
@@ -338,22 +320,15 @@ page({
 </section>
 <section class="section">
   <div class="wrap" style="display:grid;gap:2.5rem">
-    <div class="tabs" role="tablist" data-tabs><span class="pill" data-pill></span>
-      <button role="tab" aria-selected="true" aria-controls="tab-overview" id="t1">Overview</button>
-      <button role="tab" aria-selected="false" aria-controls="tab-location" id="t2">Location</button>
-      <button role="tab" aria-selected="false" aria-controls="tab-visit" id="t3">Site visits</button>
+    <div class="split">
+      <div style="display:grid;gap:1.25rem" data-reveal><h2>Room to build, right on the tarmac</h2><p>The plots touch the highway tarmac, so you can drive right up to yours. Each one is big enough for a house and a garden.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}</div></div>
+      <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The price and payment terms, in writing.</span></li></ul><p class="muted">Then do your own official title search before you pay anything.</p></div>
     </div>
-    <div class="tabpanel split" id="tab-overview" role="tabpanel" aria-labelledby="t1">
-      <div style="display:grid;gap:1.25rem" data-reveal><h2>Room to build, right on the tarmac</h2><p>Bahati Elevated Gardens is on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. Every plot measures 50 × 100 ft and comes with a ready title.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}</div></div>
-      <div class="panel" data-reveal><p class="label muted">At a glance</p><dl class="facts"><dt>Where</dt><dd>Bahati, Nakuru County</dd><dt>Access</dt><dd>Along the Nakuru–Nyahururu Highway</dd><dt>Neighbours</dt><dd>Opposite the Affordable Housing Project</dd><dt>Plot size</dt><dd>50 × 100 ft</dd><dt>Title deeds</dt><dd>Ready titles</dd><dt>Price</dt><dd>Ask on WhatsApp</dd></dl></div>
-    </div>
-    <div class="tabpanel split" id="tab-location" role="tabpanel" aria-labelledby="t2" hidden><div class="panel"><h3>Getting there</h3><p>Along the Nakuru–Nyahururu Highway in Bahati, opposite the Affordable Housing Project.</p></div></div>
-    <div class="tabpanel split" id="tab-visit" role="tabpanel" aria-labelledby="t3" hidden><div class="panel"><h3>Site visits</h3><p>Message us on WhatsApp with a day that suits you, and we'll arrange your visit.</p></div></div>
   </div>
 </section>
 <section class="section stone" id="film-b">
   <div class="wrap" style="display:grid;gap:2rem">
-    <div class="head" data-reveal style="margin:0"><p class="eyebrow label">Gallery</p><h2>The land, from the air and on foot</h2></div>
+    <div class="head" data-reveal style="margin:0"><h2>The land, from the air and on foot</h2></div>
     <div class="gallery" data-reveal-stagger>
       <figure><img src="media/photo-14.jpg" alt="Aerial view of the land outlined in yellow beside the tarmac road" loading="lazy"></figure>
       <figure><img src="media/photo-13.jpg" alt="Open grassland at Bahati under a blue sky" loading="lazy"></figure>
@@ -370,7 +345,7 @@ page({
 </section>
 <section class="section stone">
   <div class="wrap split">
-    <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Check us out</p><h2>Buy from a registered co-operative</h2><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660, with an office in Nakuru you can walk into.</p></div>
+    <div style="display:grid;gap:1.25rem" data-reveal><h2>Buy from a registered co-operative</h2><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660, with an office in Nakuru you can walk into.</p></div>
     <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd></dl></div>
   </div>
 </section>
@@ -382,7 +357,7 @@ writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify
   bahati: { img: "media/photo-14.jpg", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
     facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["Price", "Ask on WhatsApp"]],
     cta: WA_VISIT, ctaText: "Book a site visit", more: "bahati.html" },
-  ...Object.fromEntries(SV.map(([, t, d], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: WA_HELLO, ctaText: "Ask on WhatsApp" }])),
+  ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
 }) + ";\n");
 console.log("built");
 

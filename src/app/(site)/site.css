@@ -543,3 +543,31 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
 
 /* the page wrapper adds no box of its own */
 .site-root { display: contents; }
+
+/* ------------------------------------------------------------------ critique fixes (Dec 2026) */
+/* Floating WhatsApp waits until the visitor has left the first screen */
+.fab-wait .wa-fab { opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
+.fab-wait.past-top .wa-fab { opacity: 1; transform: none; pointer-events: auto; }
+/* Readable menu over bright photos on inner pages */
+.page-hero__media::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--header-h) + 5rem); background: linear-gradient(rgb(0 0 0 / .5), rgb(0 0 0 / 0)); pointer-events: none; }
+/* Four services in a 2 x 2 grid */
+.grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid4 .cell { min-height: 230px; }
+@media (max-width: 1000px) { .grid4 .cell { min-height: 170px; } }
+/* One real project leads; the notify card sits beside it */
+.cards--lead { grid-template-columns: 2fr 1fr; }
+.cards--lead .pcard__photo { aspect-ratio: 16 / 9; }
+@media (max-width: 760px) { .cards--lead { grid-template-columns: 1fr; } }
+/* Highlights: the button sits with its text */
+.hl__left { justify-content: center; }
+.hl__cta { align-items: center; gap: 1.25rem 1.5rem; }
+h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-weight: 500; line-height: 1.4; letter-spacing: .15em; text-transform: uppercase; text-wrap: nowrap; }
+@media (max-width: 900px) { .hl__left { gap: 1rem; } }
+/* Icons beside panel headings, no tile */
+.panel__head { display: flex; align-items: center; gap: .65rem; }
+.panel__head .icon { width: 24px; height: 24px; color: var(--maroon); flex: none; }
+/* Phone menu button stays readable over hero photos */
+@media (max-width: 1080px) {
+  .site-header:not(.is-solid):not(.is-light) .menu-btn { background: rgb(0 0 0 / .35); border-color: rgb(255 255 255 / .55); }
+  @supports (backdrop-filter: blur(8px)) { .site-header:not(.is-solid):not(.is-light) .menu-btn { backdrop-filter: blur(8px); } }
+}
