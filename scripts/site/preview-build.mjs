@@ -145,7 +145,7 @@ const notifyCard = `
 <a class="pcard" href="${wa("Hello Elevated Acres, please tell me first when your next project opens.")}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--night);color:#fff">
   <div class="pcard__body" style="height:100%;align-content:space-between;padding:2rem">
     <span class="pcard__go" style="position:static;background:var(--maroon);color:#fff">${waIcon()}</span>
-    <div style="display:grid;gap:.75rem"><h3>Be the first to know</h3><p style="opacity:.9">Get a WhatsApp message when a new project opens. No spam, just the news.</p><span class="textlink">Tell me first ${icon("arrow")}</span></div>
+    <div style="display:grid;gap:.75rem"><h3>Be the first to know</h3><p style="opacity:.9">Get a WhatsApp message when a new project opens. We only message you when a project opens.</p><span class="textlink">Tell me first ${icon("arrow")}</span></div>
   </div>
 </a>`;
 const close = `
@@ -153,7 +153,7 @@ const close = `
   <div class="wrap">
     <h2 data-reveal>Come and see <em>Bahati</em> for yourself.</h2>
     <div style="display:grid;gap:1.5rem" data-reveal>
-      <p class="lead">Walk the plots with our team, ask every question, then decide in your own time.</p>
+      <p class="lead">Walk the plots with our team and ask us anything. Then take your time to decide.</p>
       <div class="btn-row">${btn(WA_VISIT, "Book a site visit", "btn--light", "wa")}<a class="btn btn--glass" href="tel:+254705563546">${icon("phone")}<span>Call 0705 563 546</span></a></div>
     </div>
   </div>
@@ -162,19 +162,19 @@ const close = `
 /* ---------- home */
 const HL = [
   ["media/photo-14.jpg", "Ready titles", "Plots at Bahati Elevated Gardens come with ready titles. Ask us about the title before you pay anything."],
-  ["media/v-27.0.jpg", "Along the Nakuru–Nyahururu Highway", "Right on the tarmac, so getting there, and building there, is easy."],
-  ["media/v-8.5.jpg", "Opposite the Affordable Housing Project", "Bahati is growing. The new housing estate sits just across the road."],
-  ["media/v-15.5.jpg", "50 × 100 ft plots", "Every plot is a full 50 × 100 ft, room for a home and a garden."],
+  ["media/v-27.0.jpg", "Along the Nakuru–Nyahururu Highway", "The plots touch the tarmac, so you can drive right up to them."],
+  ["media/v-8.5.jpg", "Opposite the Affordable Housing Project", "The Affordable Housing Project is directly across the road."],
+  ["media/v-15.5.jpg", "50 × 100 ft plots", "Every plot is 50 × 100 ft, with room for a house and a garden."],
   ["media/photo-15.jpg", "Walk it with us", "See the land before you decide. Our team will take you round."],
 ];
 const SV = [
-  ["map", "Explore available plots", "See plots the society owns or is authorised to sell, with details only once they are confirmed."],
+  ["map", "Explore available plots", "See every plot the society owns or is authorised to sell."],
   ["walk", "Visit the site", "Walk the land with our team before you decide. Booking happens on WhatsApp."],
   ["video", "Video-call site visits", "Can't travel? We walk the plot with you live on a WhatsApp video call."],
   ["wallet", "Payment options", "Ask about deposits and monthly payments. Terms are confirmed in writing."],
   ["landmark", "Title and transfer guidance", "We guide you through the title and transfer process. Do your own official checks too."],
   ["shield", "Verify us", "Registered co-operative, Reg. No. CS/28660, with an office you can walk into in Nakuru."],
-  ["file", "Bahati brochure", "A free PDF with the facts about Bahati Elevated Gardens, to read and share."],
+  ["file", "Bahati brochure", "The Bahati brochure is being prepared. Until it's ready, ask on WhatsApp and we'll send you the facts."],
   ["chat", "Enquire on WhatsApp", "Tell us what you're looking for. We reply with plots that fit."],
   ["pin", "Visit our office", "Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru."],
 ];
@@ -257,7 +257,7 @@ page({
   <div class="wrap">
     <div class="services__intro" data-reveal>
       <p class="eyebrow label">How we help</p>
-      <h2>Everything you need to buy with confidence</h2>
+      <h2>One team, from your first question to your title</h2>
       <p>From your first message to the signing, one team answers your questions and walks the land with you.</p>
       <div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}<a class="btn btn--glass" href="#contact"><span>Contact us</span></a></div>
     </div>
@@ -270,7 +270,7 @@ page({
 
 <section class="section">
   <div class="wrap">
-    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">Our projects</p><h2>Land you can visit this week</h2></div><a class="textlink" href="projects.html">All projects ${icon("arrow", "arrow")}</a></div>
+    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">Our projects</p><h2>Land you can walk before you buy</h2></div><a class="textlink" href="projects.html">All projects ${icon("arrow", "arrow")}</a></div>
     <div class="cards" data-reveal-stagger>${bahatiCard}${soonCard}${notifyCard}</div>
   </div>
 </section>
@@ -344,7 +344,7 @@ page({
       <button role="tab" aria-selected="false" aria-controls="tab-visit" id="t3">Site visits</button>
     </div>
     <div class="tabpanel split" id="tab-overview" role="tabpanel" aria-labelledby="t1">
-      <div style="display:grid;gap:1.25rem" data-reveal><h2>Room to build, right on the tarmac</h2><p>Bahati Elevated Gardens sits along the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. Every plot measures 50 × 100 ft and comes with a ready title.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}<a class="btn btn--ghost" href="#"><span>${"Brochure (PDF)"}</span>${icon("file")}</a></div></div>
+      <div style="display:grid;gap:1.25rem" data-reveal><h2>Room to build, right on the tarmac</h2><p>Bahati Elevated Gardens is on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. Every plot measures 50 × 100 ft and comes with a ready title.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}</div></div>
       <div class="panel" data-reveal><p class="label muted">At a glance</p><dl class="facts"><dt>Where</dt><dd>Bahati, Nakuru County</dd><dt>Access</dt><dd>Along the Nakuru–Nyahururu Highway</dd><dt>Neighbours</dt><dd>Opposite the Affordable Housing Project</dd><dt>Plot size</dt><dd>50 × 100 ft</dd><dt>Title deeds</dt><dd>Ready titles</dd><dt>Price</dt><dd>Ask on WhatsApp</dd></dl></div>
     </div>
     <div class="tabpanel split" id="tab-location" role="tabpanel" aria-labelledby="t2" hidden><div class="panel"><h3>Getting there</h3><p>Along the Nakuru–Nyahururu Highway in Bahati, opposite the Affordable Housing Project.</p></div></div>
@@ -365,7 +365,7 @@ page({
 <section class="section" id="visit">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk the plots with us</h2><p>Tell us a day that suits you on WhatsApp and we'll confirm your visit. Living far away? We can show you the land on a video call.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}${btn(wa("Hello Elevated Acres, I'd like a video-call visit of Bahati Elevated Gardens."), "Video-call visit", "btn--ghost", "")}</div></div>
-    <div class="panel" data-reveal><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with a day that suits you.</span></li><li><span class="n">2</span><span>We confirm the time and meeting point on WhatsApp.</span></li><li><span class="n">3</span><span>Walk the plots, see the beacons, ask every question.</span></li></ul></div>
+    <div class="panel" data-reveal><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with a day that suits you.</span></li><li><span class="n">2</span><span>We confirm the time and meeting point on WhatsApp.</span></li><li><span class="n">3</span><span>Walk the plots and see the beacons with us.</span></li></ul></div>
   </div>
 </section>
 <section class="section stone">
