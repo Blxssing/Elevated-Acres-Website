@@ -46,6 +46,20 @@ export function initSite() {
     new IntersectionObserver(([e]) => document.documentElement.classList.toggle("past-top", !e.isIntersecting), { rootMargin: "0px 0px -40% 0px" }).observe(top);
   }
 
+  /* ---------- plot finder: the answers become the WhatsApp message */
+  qa("[data-finder]").forEach((f) => {
+    const go = q("[data-finder-go]", f);
+    const val = (n) => (q(`input[name="${n}"]:checked`, f) || {}).value || "Not sure yet";
+    const update = () => {
+      const see = val("f-see");
+      const ask = see === "Free site visit" ? "I'd like a free site visit. The day that suits me is: "
+        : see === "Video call" ? "I'd like a video-call visit. My time zone is: " : "Please send me the price list first.";
+      go.href = "https://wa.me/254705563546?text=" + encodeURIComponent(
+        `Hello Elevated Acres, I'm interested in a plot at Bahati Elevated Gardens.\nBudget: ${val("f-budget")}\nPayment: ${val("f-pay")}\n${ask}`);
+    };
+    f.addEventListener("change", update); update();
+  });
+
   /* ---------- tabs with a sliding pill */
   qa("[data-tabs]").forEach((tabs) => {
     const pill = q("[data-pill]", tabs), btns = qa('[role="tab"]', tabs);
