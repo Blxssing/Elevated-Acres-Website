@@ -4,7 +4,7 @@ For the team answering 0705 563 546. Every button on the website opens WhatsApp 
 
 **Rules for every reply**
 
-- Reply fast. The first reply matters most, even if it is only "Thank you, we're on it."
+- Reply fast. The website promises fast replies, Monday to Saturday. The first reply matters most, even if it is only "Thank you, we're on it."
 - Use the buyer's name once you have it.
 - One clear next step per message: a visit day, a video-call time, or a document.
 - Never promise anything we can't show: prices, title status and dates must be real.
@@ -23,7 +23,7 @@ Words in `[brackets]` are for you to fill in. The office details are written in 
 - Description: "Registered housing co-operative (CS/28660) selling plots at Bahati Elevated Gardens, Nakuru. Free site visits every day, with free transport from our office."
 - Address: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru
 - Website: https://elevated-acres.vercel.app (change it when the domain is connected)
-- Hours: `[your office hours]`
+- Hours: Monday to Saturday
 
 **Greeting message** (sent automatically to new chats)
 
@@ -31,14 +31,14 @@ Words in `[brackets]` are for you to fill in. The office details are written in 
 
 **Away message** (outside office hours)
 
-> Thank you for your message. Our office is closed right now, and we'll reply first thing on `[next working day / time]`. Site visits run every day. Tell us the day that suits you and we'll confirm it in the morning.
+> Thank you for your message. Our office is open Monday to Saturday, and we'll reply first thing when we open. Tell us the day you'd like to visit and we'll confirm it then.
 
 **Labels**, so no lead is forgotten:
 
 | Label | When to use it |
 |---|---|
 | New lead | First message, not yet answered properly |
-| Price list sent | Price list and payment plan sent |
+| Price sent | Current price given |
 | Visit booked | A day is agreed (physical or video) |
 | Visited | Walked the plot or saw it on video |
 | Deposit paid | Money received and receipt issued |
@@ -51,9 +51,9 @@ Words in `[brackets]` are for you to fill in. The office details are written in 
 
 In WhatsApp Business, type `/` and the shortcut to insert these.
 
-### `/price`: for "please send me the price list and payment plan"
+### `/price`: for "what is the current price of a plot"
 
-> Thank you for asking about Bahati Elevated Gardens. Here is our current price list and payment plan: `[attach price list]`
+> Thank you for asking about Bahati Elevated Gardens. The current price of a plot is `[current price]`.
 >
 > Plots are 50 × 100 ft with ready titles, along the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project.
 >
@@ -71,7 +71,7 @@ In WhatsApp Business, type `/` and the shortcut to insert these.
 
 > You're booked for `[day, date]` at `[time]`.
 >
-> Meeting point: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru. `[Name]` will meet you and drive you to the plots.
+> Meeting point: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru. One of our sales team will meet you there and drive you to the plots.
 >
 > Wear comfortable shoes. Bring your questions; we'll show you the beacons and the documents. If your plans change, just message us here.
 
@@ -96,14 +96,13 @@ In WhatsApp Business, type `/` and the shortcut to insert these.
 
 ### `/finder`: for messages from the website's plot finder
 
-These start "I'm interested in a plot at Bahati Elevated Gardens" and list their budget, payment and how they'd like to see the land. Answer all three in one message:
+These start "I'm interested in a plot at Bahati Elevated Gardens" and give their budget, when they'd like to buy, and how they'd like to see the land. "This month" buyers come first. Answer in one message:
 
 > Thank you, `[name]`. Here's what fits what you told us:
 >
-> Budget `[their budget]`: `[the plots or plan that fit, from the real price list]`
-> Payment `[cash / instalments]`: `[the real terms]`
+> For a budget of `[their budget]`: `[the current price, and the plots that fit]`
 >
-> `[Then the visit, video or price-list line from /visit, /video or /price]`
+> `[Then the visit, video or price line from /visit, /video or /price]`
 
 ### `/pay`: before any payment
 
@@ -117,12 +116,12 @@ Message only people who wrote to us first. Stop when someone says no.
 
 | When | Message |
 |---|---|
-| Day 1, no reply after the price list | "Hello `[name]`, did the price list come through clearly? Happy to answer any questions. Site visits run every day if you'd like to see the plots." |
+| Day 1, no reply after the price | "Hello `[name]`, thank you again for asking about Bahati. Happy to answer any questions. Site visits run every day if you'd like to see the plots." |
 | Day 3 | "Hello `[name]`, a quick note: we can show you Bahati Elevated Gardens any day this week, with free transport from our Nakuru office. Would `[day]` or `[day]` suit you?" |
 | Day 7 | "Hello `[name]`, we won't keep messaging. Whenever you're ready to see the land, just reply here and we'll book you in." |
 | Day before a visit | "Hello `[name]`, see you tomorrow at `[time]` at Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306. Reply here if anything changes." |
-| Two hours before a visit | "Good morning `[name]`, we're ready for you at `[time]`. `[Team member]` will meet you at the office." |
-| Day after a visit | "Thank you for coming out to Bahati yesterday, `[name]`. Which plot did you like best? Any questions about the documents or the payment plan?" |
+| Two hours before a visit | "Good morning `[name]`, we're ready for you at `[time]`. One of our sales team will meet you at the office." |
+| Day after a visit | "Thank you for coming out to Bahati yesterday, `[name]`. Which plot did you like best? Any questions about the documents or how to pay?" |
 | After a deposit | "Thank you, `[name]`. We've received `[amount]` on `[date]`. Your receipt is attached. Next step: `[the real next step]`." |
 
 ---
@@ -130,18 +129,17 @@ Message only people who wrote to us first. Stop when someone says no.
 ## 4. When the buyer asks something hard
 
 - **"Is the title ready?"** Say what is true for that plot, and offer to show it at the office.
-- **"Can you give me a discount?"** Only offer terms that are on the real price list or approved by management.
+- **"Can you give me a discount?"** Only offer a price or terms that management has approved.
+- **"Can I pay in instalments?"** There is no published payment plan. Don't promise one; ask management and reply in writing.
 - **"Is it a good investment?"** Don't promise returns or price growth. Tell them what is there now: the highway, the Affordable Housing Project, the plot size, the title. Invite them to see it.
 - **"Why should I trust you?"** Send `/docs`, give the registration number CS/28660, and invite them to the office. Point them to the website page "Buy land safely".
 - **"Can I pay a deposit without visiting?"** Offer `/video` first. Then send `/pay`.
 
 ---
 
-## 5. Still needed from the owner
+## 5. Facts behind these replies
 
-The site and these replies are ready for:
-
-- the real price list and payment plan (a PDF or image to attach);
-- office hours, for the away message and the profile;
-- the name of the person who meets visitors;
-- how fast you can promise to reply. Once you know, the website can say it.
+- No published price list or payment plan: the sales team gives the current price in the chat.
+- Office open Monday to Saturday; site visits leave from the office.
+- A salesperson meets each visitor.
+- Fast replies on WhatsApp.

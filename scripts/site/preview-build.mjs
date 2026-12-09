@@ -32,7 +32,7 @@ const waIcon = (cls = "") =>
 const wa = (msg) => "https://wa.me/254705563546?text=" + encodeURIComponent(msg);
 const WA_INQ = wa("Hello Elevated Acres, I'd like to make a free inquiry about your plots.");
 const WA_VISIT = wa("Hello Elevated Acres, I'd like to book a free site visit to Bahati Elevated Gardens. The day that suits me is: ");
-const WA_PRICE = wa("Hello Elevated Acres, please send me the price list and payment plan for Bahati Elevated Gardens.");
+const WA_PRICE = wa("Hello Elevated Acres, what is the current price of a plot at Bahati Elevated Gardens?");
 const WA_ABROAD = wa("Hello Elevated Acres, I live abroad and I'd like a video-call visit of Bahati Elevated Gardens. My time zone is: ");
 const WA_DOCS = wa("Hello Elevated Acres, before I pay I'd like to see the title, survey plan and your certificate of registration for a plot at Bahati Elevated Gardens.");
 const WA_HELLO = wa("Hello Elevated Acres, I'd like to know more about your plots.");
@@ -85,7 +85,7 @@ ${body}
       <p class="lead" style="font-family:var(--font-heading);font-style:italic">Your Reputable Land Partners</p>
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
-    <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p style="margin-top:.75rem"><a class="textlink" href="https://maps.google.com/?q=-0.284268,36.071797" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
+    <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday</p><p style="margin-top:.75rem"><a class="textlink" href="https://maps.google.com/?q=-0.284268,36.071797" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
     <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">${"0705 563 546"}</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
     <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
@@ -135,7 +135,7 @@ const bahatiCard = `
     <p class="label muted">Bahati · Nakuru County</p>
     <h3>Bahati Elevated Gardens</h3>
     <div class="pcard__meta"><span class="chip">Ready titles</span><span class="chip">50 × 100 ft</span><span class="chip">On the highway</span></div>
-    <div class="pcard__price"><span class="muted">Price</span><strong>Get the price list</strong></div>
+    <div class="pcard__price"><span class="muted">Price</span><strong>Ask on WhatsApp</strong></div>
   </div>
 </button>`;
 const notifyCard = `
@@ -167,7 +167,7 @@ const HL = [
 const SV = [
   ["map", "Find your plot", "Tell us your budget and what you plan to build. We reply with plots that fit.", "Hello Elevated Acres, I'm looking for a plot. My budget is ... and I plan to build ..."],
   ["walk", "Visit in person or by video", "Visits run every day, with free transport from our Nakuru office. Living far away? We show you the plot live on a WhatsApp video call.", "Hello Elevated Acres, I'd like to visit Bahati Elevated Gardens (in person / by video call). The day that suits me is: "],
-  ["wallet", "Price list and payment plan", "Ask for the price list, with cash and instalment options. We confirm every term in writing.", "Hello Elevated Acres, please send me the price list and payment plan for Bahati Elevated Gardens."],
+  ["wallet", "Prices and paying", "Ask our sales team for the current price on WhatsApp. We confirm the price and how to pay in writing before you pay anything.", "Hello Elevated Acres, what is the current price of a plot at Bahati Elevated Gardens, and how do I pay?"],
   ["landmark", "Title and transfer", "We guide you through the title and transfer process. Do your own official checks too.", "Hello Elevated Acres, I'd like to ask about the title and transfer process for a plot at Bahati."],
 ];
 page({
@@ -211,7 +211,7 @@ page({
     <div class="item"><span class="label">Registered co-operative</span><strong>Reg. No. CS/28660</strong></div>
     <div class="item"><span class="label">Our office</span><strong>Lydia Arcade, Kenyatta Ave, Nakuru</strong></div>
     <div class="item"><span class="label">Site visits</span><strong>Every day, free transport</strong></div>
-    <div class="item"><span class="label">Talk to us</span><strong>0705 563 546</strong></div>
+    <div class="item"><span class="label">Fast replies on WhatsApp</span><strong>0705 563 546</strong></div>
   </div>
 </section>
 
@@ -238,14 +238,14 @@ page({
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem;align-content:start" data-reveal>
       <h2>Find your plot in three taps</h2>
-      <p>Answer three quick questions. We write the WhatsApp message for you, and our team replies with the plots and price list that fit.</p>
+      <p>Answer three quick questions. We write the WhatsApp message for you, and our sales team replies fast with the plots that fit.</p>
       <p class="muted">No account, no forms. Your answers only go to us when you press send.</p>
     </div>
     <div class="panel finder" data-finder data-reveal>
       <fieldset><legend>1. Your budget</legend><div class="opts">${["Under KSh 1M", "KSh 1M to 2M", "Over KSh 2M", "Not sure yet"].map((o, i) => `<label><input type="radio" name="f-budget" value="${o}"${i === 3 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
-      <fieldset><legend>2. How you'd like to pay</legend><div class="opts">${["Cash", "Instalments", "Not sure yet"].map((o, i) => `<label><input type="radio" name="f-pay" value="${o}"${i === 2 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
-      <fieldset><legend>3. How you'd like to see the land</legend><div class="opts">${["Free site visit", "Video call", "Price list first"].map((o, i) => `<label><input type="radio" name="f-see" value="${o}"${i === 0 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
-      <a class="btn" data-finder-go href="${wa("Hello Elevated Acres, I'm interested in a plot at Bahati Elevated Gardens. Please send me the price list.")}" target="_blank" rel="noopener">${waIcon()}<span>Send on WhatsApp</span></a>
+      <fieldset><legend>2. When you'd like to buy</legend><div class="opts">${["This month", "In 1 to 3 months", "Just looking"].map((o, i) => `<label><input type="radio" name="f-when" value="${o}"${i === 2 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
+      <fieldset><legend>3. How you'd like to see the land</legend><div class="opts">${["Free site visit", "Video call", "Just the price"].map((o, i) => `<label><input type="radio" name="f-see" value="${o}"${i === 0 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
+      <a class="btn" data-finder-go href="${wa("Hello Elevated Acres, I'm interested in a plot at Bahati Elevated Gardens. I'd like a free site visit.")}" target="_blank" rel="noopener">${waIcon()}<span>Send on WhatsApp</span></a>
     </div>
   </div>
 </section>
@@ -329,7 +329,7 @@ page({
     <p class="place-chip" data-reveal>${icon("pin")}Bahati, Nakuru County · Selling now</p>
     <h1 data-reveal>Bahati Elevated Gardens</h1>
     <p class="lead" data-reveal>Ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project.</p>
-    <div class="btn-row" data-reveal>${btn(WA_VISIT, "Book a free site visit", "", "wa")}${btn(WA_PRICE, "Get the price list", "btn--glass", "")}<a class="textlink" style="color:#fff" href="#film-b">${icon("play")}Watch the film</a></div>
+    <div class="btn-row" data-reveal>${btn(WA_VISIT, "Book a free site visit", "", "wa")}${btn(WA_PRICE, "Ask the price", "btn--glass", "")}<a class="textlink" style="color:#fff" href="#film-b">${icon("play")}Watch the film</a></div>
   </div>
 </section>
 <section class="proof" aria-label="Key facts">
@@ -337,7 +337,7 @@ page({
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
     <div class="item"><span class="label">Title deeds</span><strong>Ready titles</strong></div>
     <div class="item"><span class="label">Access</span><strong>On the Nakuru–Nyahururu Highway</strong></div>
-    <div class="item"><span class="label">Price</span><strong><a href="${WA_PRICE}" target="_blank" rel="noopener">Get the price list</a></strong></div>
+    <div class="item"><span class="label">Price</span><strong><a href="${WA_PRICE}" target="_blank" rel="noopener">Ask on WhatsApp</a></strong></div>
   </div>
 </section>
 <section class="section">
@@ -362,7 +362,7 @@ page({
 <section class="section" id="visit">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk the plots with us</h2><p>Visits run every day, and transport from our Nakuru office is free. Tell us the day that suits you on WhatsApp. Living far away? We can show you the land on a video call.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}${btn(wa("Hello Elevated Acres, I'd like a video-call visit of Bahati Elevated Gardens."), "Video-call visit", "btn--ghost", "")}</div></div>
-    <div class="panel" data-reveal><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with the day you'd like to come. We run visits every day.</span></li><li><span class="n">2</span><span>Meet us at our office: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru.</span></li><li><span class="n">3</span><span>We drive you to the plots and back, free.</span></li><li><span class="n">4</span><span>Walk the plots and see the beacons with us.</span></li></ul></div>
+    <div class="panel" data-reveal><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with the day you'd like to come. We run visits every day.</span></li><li><span class="n">2</span><span>Meet our sales team at our office: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru.</span></li><li><span class="n">3</span><span>We drive you to the plots and back, free.</span></li><li><span class="n">4</span><span>Walk the plots and see the beacons with us.</span></li></ul></div>
   </div>
 </section>
 <section class="section stone">

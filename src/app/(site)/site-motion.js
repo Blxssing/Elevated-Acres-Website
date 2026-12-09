@@ -49,13 +49,13 @@ export function initSite() {
   /* ---------- plot finder: the answers become the WhatsApp message */
   qa("[data-finder]").forEach((f) => {
     const go = q("[data-finder-go]", f);
-    const val = (n) => (q(`input[name="${n}"]:checked`, f) || {}).value || "Not sure yet";
+    const val = (n) => (q(`input[name="${n}"]:checked`, f) || {}).value || "";
     const update = () => {
       const see = val("f-see");
       const ask = see === "Free site visit" ? "I'd like a free site visit. The day that suits me is: "
-        : see === "Video call" ? "I'd like a video-call visit. My time zone is: " : "Please send me the price list first.";
+        : see === "Video call" ? "I'd like a video-call visit. My time zone is: " : "Please tell me the current price.";
       go.href = "https://wa.me/254705563546?text=" + encodeURIComponent(
-        `Hello Elevated Acres, I'm interested in a plot at Bahati Elevated Gardens.\nBudget: ${val("f-budget")}\nPayment: ${val("f-pay")}\n${ask}`);
+        `Hello Elevated Acres, I'm interested in a plot at Bahati Elevated Gardens.\nBudget: ${val("f-budget")}\nWhen: ${val("f-when")}\n${ask}`);
     };
     f.addEventListener("change", update); update();
   });
