@@ -20,14 +20,14 @@ Words in `[brackets]` are for you to fill in. The office details are written in 
 
 - Name: Elevated Acres Housing Co-op Society
 - Category: Real estate
-- Description: "Registered housing co-operative (CS/28660) selling plots at Bahati Elevated Gardens, Nakuru. Free site visits every day, with free transport from our office."
+- Description: "Registered housing co-operative (CS/28660) selling plots at Bahati Elevated Gardens, Nakuru. Free site visits Monday to Saturday, with free transport from our office."
 - Address: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru
 - Website: https://elevated-acres.vercel.app (change it when the domain is connected)
 - Hours: Monday to Saturday, 8:00 am to 5:00 pm
 
 **Greeting message** (sent automatically to new chats)
 
-> Hello, and welcome to Elevated Acres. Thank you for your message. A member of our team will reply shortly. Site visits to Bahati Elevated Gardens run every day, with free transport from our Nakuru office.
+> Hello, and welcome to Elevated Acres. Thank you for your message. A member of our team will reply shortly. Site visits to Bahati Elevated Gardens run Monday to Saturday, with free transport from our Nakuru office.
 
 **Away message** (outside office hours)
 
@@ -57,11 +57,11 @@ In WhatsApp Business, type `/` and the shortcut to insert these.
 >
 > Plots are 50 × 100 ft with ready titles, along the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project.
 >
-> The best way to choose a plot is to walk it. Site visits run every day, with free transport from our Nakuru office. Which day suits you?
+> The best way to choose a plot is to walk it. Site visits run Monday to Saturday, with free transport from our Nakuru office. Which day suits you?
 
 ### `/visit`: for "I'd like to book a free site visit"
 
-> Thank you, we'd love to show you the land. Site visits run every day.
+> Thank you, we'd love to show you the land. Site visits run Monday to Saturday.
 >
 > We meet at our office: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru. From there we drive you to the plots and back, free.
 >
@@ -116,7 +116,7 @@ Message only people who wrote to us first. Stop when someone says no.
 
 | When | Message |
 |---|---|
-| Day 1, no reply after the price | "Hello `[name]`, thank you again for asking about Bahati. Happy to answer any questions. Site visits run every day if you'd like to see the plots." |
+| Day 1, no reply after the price | "Hello `[name]`, thank you again for asking about Bahati. Happy to answer any questions. Site visits run Monday to Saturday if you'd like to see the plots." |
 | Day 3 | "Hello `[name]`, a quick note: we can show you Bahati Elevated Gardens any day this week, with free transport from our Nakuru office. Would `[day]` or `[day]` suit you?" |
 | Day 7 | "Hello `[name]`, we won't keep messaging. Whenever you're ready to see the land, just reply here and we'll book you in." |
 | Day before a visit | "Hello `[name]`, see you tomorrow at `[time]` at Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306. Reply here if anything changes." |
