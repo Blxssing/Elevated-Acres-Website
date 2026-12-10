@@ -110,7 +110,7 @@ ${body}
       <p class="lead" style="font-family:var(--font-heading)">Your Reputable Land Partners</p>
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
-    <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nairobi</p><p>Open Monday to Saturday, 8am to 5pm</p></div>
+    <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday, 8am to 5pm</p><p style="margin-top:.75rem"><a class="textlink" href="https://maps.google.com/?q=-0.284268,36.071797" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
     <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">${"0705 563 546"}</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
     <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
@@ -186,11 +186,11 @@ const HL = [
   ["media/v-27.0.jpg", "Along the Nakuru–Nyahururu Highway", "The plots touch the tarmac, so you can drive right up to them."],
   ["media/v-8.5.jpg", "Opposite the Affordable Housing Project", "The Affordable Housing Project is directly across the road."],
   ["media/v-15.5.jpg", "50 × 100 ft plots", "Every plot is 50 × 100 ft, with room for a house and a garden."],
-  ["media/photo-15.jpg", "Walk it with us", "Free site visits Monday to Saturday, with free transport from our Nairobi office."],
+  ["media/photo-15.jpg", "Walk it with us", "Free site visits Monday to Saturday, with free transport from our Nakuru office."],
 ];
 const SV = [
   ["map", "Find your plot", "Tell us your budget and what you plan to build. We reply with plots that fit.", "Hello Elevated Acres, I'm looking for a plot. My budget is ... and I plan to build ..."],
-  ["walk", "Visit in person or by video", "Visits run Monday to Saturday, with free transport from our Nairobi office. Living far away? We show you the plot live on a WhatsApp video call.", "Hello Elevated Acres, I'd like to visit Bahati Elevated Gardens (in person / by video call). The day that suits me is: "],
+  ["walk", "Visit in person or by video", "Visits run Monday to Saturday, with free transport from our Nakuru office. Living far away? We show you the plot live on a WhatsApp video call.", "Hello Elevated Acres, I'd like to visit Bahati Elevated Gardens (in person / by video call). The day that suits me is: "],
   ["wallet", "Prices and paying", "Ask our sales team for the current price on WhatsApp. We confirm the price and how to pay in writing before you pay anything.", "Hello Elevated Acres, what is the current price of a plot at Bahati Elevated Gardens, and how do I pay?"],
   ["landmark", "Title and transfer", "We guide you through the title and transfer process. Do your own official checks too.", "Hello Elevated Acres, I'd like to ask about the title and transfer process for a plot at Bahati."],
 ];
@@ -211,7 +211,7 @@ page({
         <span class="ln"><span class="hero__pre" data-line>Own your</span></span>
         <span class="ln"><span class="hero__main" data-line>Piece of Kenya</span></span>
       </h1>
-      <p class="hero__tagline" data-fade><span>Ready-title plots in Bahati, on the <span style="white-space:nowrap">Nakuru–Nyahururu</span>&nbsp;Highway.</span> <span>Free site visits Monday to Saturday, with free transport from our Nairobi office.</span></p>
+      <p class="hero__tagline" data-fade><span>Ready-title plots in Bahati, on the <span style="white-space:nowrap">Nakuru–Nyahururu</span>&nbsp;Highway.</span> <span>Free site visits Monday to Saturday, with free transport from our Nakuru office.</span></p>
       <div class="btn-row" data-fade>${btn(WA_INQ, "Free inquiry", "", "wa")}<a class="btn btn--glass" href="bahati.html"><span>See the plots</span>${icon("arrow", "arrow")}</a></div>
       <ul class="hero__perks" data-fade aria-label="Why buy with us">
         <li><span class="hero__ic">${icon("file")}</span><span>Ready<br>titles</span></li>
@@ -305,7 +305,7 @@ page({
   <div class="wrap">
     <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">How buying works</p><h2>From message to signature</h2></div><div class="links-col"><a class="textlink" href="buy-safely.html">How to buy safely ${icon("arrow", "arrow")}</a><a class="textlink" href="abroad.html">Buying from abroad ${icon("arrow", "arrow")}</a></div></div>
     <div class="steps" data-steps><span class="bar" data-bar></span>
-      ${[["Message us on WhatsApp", "Tell us the area you want and your budget, and we suggest the plots that fit."], ["Visit the land", "Visits run Monday to Saturday. Meet us at our Nairobi office and we drive you to the plot, free."], ["See the beacons", "Check the plot's corners and size on the ground, with the survey plan in hand."], ["Agree and sign", "Settle the price and payment in writing, then follow the title process with the society."]].map(([t, d], i) => `<div class="step" data-reveal><span class="n">${i + 1}</span><h3>${t}</h3><p class="muted">${d}</p></div>`).join("")}
+      ${[["Message us on WhatsApp", "Tell us the area you want and your budget, and we suggest the plots that fit."], ["Visit the land", "Visits run Monday to Saturday. Meet us at our Nakuru office and we drive you to the plot, free."], ["See the beacons", "Check the plot's corners and size on the ground, with the survey plan in hand."], ["Agree and sign", "Settle the price and payment in writing, then follow the title process with the society."]].map(([t, d], i) => `<div class="step" data-reveal><span class="n">${i + 1}</span><h3>${t}</h3><p class="muted">${d}</p></div>`).join("")}
     </div>
   </div>
 </section>
@@ -384,14 +384,14 @@ page({
 </section>
 <section class="section" id="visit">
   <div class="wrap split">
-    <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk the plots with us</h2><p>Visits run Monday to Saturday, and transport from our Nairobi office is free. Tell us the day that suits you on WhatsApp. Living far away? We can show you the land on a video call.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}${btn(wa("Hello Elevated Acres, I'd like a video-call visit of Bahati Elevated Gardens."), "Video-call visit", "btn--ghost", "")}</div></div>
-    <div class="panel" data-reveal><img class="panel__photo panel__photo--front" src="media/office-front.jpg" alt="Lydia Arcade on Kenyatta Avenue, Nairobi, where our site visits start" width="1440" height="1080" loading="lazy"><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with the day you'd like to come. We run visits Monday to Saturday.</span></li><li><span class="n">2</span><span>Meet our sales team at our office: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nairobi.</span></li><li><span class="n">3</span><span>We drive you to the plots and back, free.</span></li><li><span class="n">4</span><span>Walk the plots and see the beacons with us.</span></li></ul></div>
+    <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk the plots with us</h2><p>Visits run Monday to Saturday, and transport from our Nakuru office is free. Tell us the day that suits you on WhatsApp. Living far away? We can show you the land on a video call.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}${btn(wa("Hello Elevated Acres, I'd like a video-call visit of Bahati Elevated Gardens."), "Video-call visit", "btn--ghost", "")}</div></div>
+    <div class="panel" data-reveal><img class="panel__photo panel__photo--front" src="media/office-front.jpg" alt="Lydia Arcade on Kenyatta Avenue, Nakuru, where our site visits start" width="1440" height="1080" loading="lazy"><p class="label muted">How a visit works</p><ul class="checklist"><li><span class="n">1</span><span>Message us with the day you'd like to come. We run visits Monday to Saturday.</span></li><li><span class="n">2</span><span>Meet our sales team at our office: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru.</span></li><li><span class="n">3</span><span>We drive you to the plots and back, free.</span></li><li><span class="n">4</span><span>Walk the plots and see the beacons with us.</span></li></ul></div>
   </div>
 </section>
 <section class="section stone">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><h2>Buy from a registered co-operative</h2><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660, with an office in Nakuru you can walk into.</p></div>
-    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nairobi</dd></dl></div>
+    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd></dl></div>
   </div>
 </section>
 ${close}`,
@@ -427,7 +427,7 @@ page({
     <div class="panel"><h3 class="panel__head">${icon("shield")}<span>Check that we're registered</span></h3><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660. Ask to see our certificate of registration: under the Co-operative Societies Act, a certificate signed by the Commissioner for Co-operative Development is conclusive evidence that a society is registered. You can also ask the county co-operative office in Nakuru.</p></div>
     <div class="panel"><h3 class="panel__head">${icon("landmark")}<span>Do your own title search</span></h3><p>An official search shows who owns a parcel and whether anything is registered against it. It's done through the Ministry of Lands' Ardhisasa platform where the land registry is online, or at the land registry for the area. There is an official fee; check the amount on the invoice. A lawyer can do this for you.</p></div>
     <div class="panel"><h3 class="panel__head">${icon("walk")}<span>Walk the land first</span></h3><p>See the plot, its beacons and its neighbours before you pay anything. Our site visits run Monday to Saturday, with free transport from our office.</p></div>
-    <div class="panel"><img class="panel__photo" src="media/office-door.jpg" alt="The door of our office, Room 306, with the Elevated Acres sign" width="1600" height="862" loading="lazy"><h3 class="panel__head">${icon("pin")}<span>Visit our office</span></h3><p>Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nairobi. Come in and meet the team.</p></div>
+    <div class="panel"><img class="panel__photo" src="media/office-door.jpg" alt="The door of our office, Room 306, with the Elevated Acres sign" width="1600" height="862" loading="lazy"><h3 class="panel__head">${icon("pin")}<span>Visit our office</span></h3><p>Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru. Come in and meet the team.</p></div>
   </div>
 </section>
 <section class="section">
@@ -475,7 +475,7 @@ page({
     <ol class="steps-list" data-reveal-stagger>
       <li><span class="n">1</span><div><h3>Message us on WhatsApp</h3><p class="muted">Tell us your budget, how you'd like to pay and your time zone.</p></div></li>
       <li><span class="n">2</span><div><h3>See the plot live</h3><p class="muted">We walk the plot with you on a WhatsApp video call, at a time that suits you.</p></div></li>
-      <li><span class="n">3</span><div><h3>Send someone you trust</h3><p class="muted">A relative, friend or lawyer can join a free site visit Monday to Saturday, with free transport from our Nairobi office.</p></div></li>
+      <li><span class="n">3</span><div><h3>Send someone you trust</h3><p class="muted">A relative, friend or lawyer can join a free site visit any day, with free transport from our Nakuru office.</p></div></li>
       <li><span class="n">4</span><div><h3>Check the documents</h3><p class="muted">Ask for the title, the survey plan and our certificate of registration, and have your lawyer run an official search. <a class="textlink" href="buy-safely.html">How to buy safely</a></p></div></li>
       <li><span class="n">5</span><div><h3>Agree in writing</h3><p class="muted">The price and payment terms are confirmed in writing before you pay anything.</p></div></li>
       <li><span class="n">6</span><div><h3>Confirm before you send money</h3><p class="muted">Call our office on 0705 563 546 to confirm the payment details before every payment.</p></div></li>
