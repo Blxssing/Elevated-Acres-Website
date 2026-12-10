@@ -175,7 +175,7 @@ page({
   body: `
 <section class="hero" data-hero>
   <div class="intro" data-intro aria-hidden="true">
-    <div><img class="intro__logo" src="media/logo.png" width="970" height="653" alt=""></div>
+    <div><img class="intro__logo" src="media/logo.png" width="970" height="653" fetchpriority="high" alt=""></div>
   </div>
   <div class="hero__media" data-hero-media>
     <img class="hero__photo" src="media/hero-keys.jpg" srcset="media/hero-keys-sm.jpg 1400w, media/hero-keys.jpg 3200w" sizes="(min-width: 1100px) 135vw, 100vw" width="3200" height="2133" alt="A hand placing a house-shaped keychain with a key into an open palm" fetchpriority="high">
@@ -295,7 +295,7 @@ page({
   file: "projects.html", title: "Projects | Elevated Acres", key: "projects",
   body: `
 <section class="page-hero">
-  <div class="page-hero__media"><img src="media/v-1.5.jpg" alt="Drone view over Bahati, Nakuru County"><div class="scrim"></div></div>
+  <div class="page-hero__media"><img src="media/v-1.5.jpg" srcset="media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Drone view over Bahati, Nakuru County"><div class="scrim"></div></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><span>Projects</span></nav>
     <h1 data-reveal>Our projects</h1>
@@ -323,7 +323,7 @@ page({
   file: "bahati.html", title: "Bahati Elevated Gardens | Elevated Acres", key: "bahati",
   body: `
 <section class="page-hero" style="min-height:min(86vh,780px)">
-  <div class="page-hero__media"><img src="media/v-27.0.jpg" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens"><div class="scrim"></div></div>
+  <div class="page-hero__media"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens"><div class="scrim"></div></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Bahati Elevated Gardens</span></nav>
     <p class="place-chip" data-reveal>${icon("pin")}Bahati, Nakuru County · Selling now</p>
@@ -381,7 +381,7 @@ page({
   file: "buy-safely.html", title: "Buy land safely | Elevated Acres", key: "safe",
   body: `
 <section class="page-hero">
-  <div class="page-hero__media"><img src="media/photo-14.jpg" alt="Aerial view of Bahati Elevated Gardens, outlined in yellow beside the tarmac road"><div class="scrim"></div></div>
+  <div class="page-hero__media"><img src="media/photo-14.jpg" srcset="media/photo-14-sm.jpg 900w, media/photo-14.jpg 1808w" sizes="100vw" fetchpriority="high" alt="Aerial view of Bahati Elevated Gardens, outlined in yellow beside the tarmac road"><div class="scrim"></div></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><span>Buy safely</span></nav>
     <h1 data-reveal>Buy land safely</h1>
@@ -438,7 +438,7 @@ page({
   file: "abroad.html", title: "Buying land from abroad | Elevated Acres", key: "abroad",
   body: `
 <section class="page-hero">
-  <div class="page-hero__media"><img src="media/v-27.0.jpg" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens"><div class="scrim"></div></div>
+  <div class="page-hero__media"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens"><div class="scrim"></div></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><span>Buying from abroad</span></nav>
     <h1 data-reveal>Buy land in Bahati from wherever you live</h1>

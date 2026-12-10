@@ -157,8 +157,8 @@ export function initSite() {
       gsap.set(media, { clipPath: "inset(50% 50% 50% 50% round 22px)" });
       gsap.set(header, { autoAlpha: 0 });
       gsap.set(lines, { yPercent: 115 }); gsap.set(fades, { autoAlpha: 0, y: 18 });
-      tl.fromTo(logo, { clipPath: "inset(100% 0 0 0)", y: 24 }, { clipPath: "inset(0% 0 0 0)", y: 0, duration: 0.45, ease: "power3.out" })
-        .to(logo, { y: -24, autoAlpha: 0, duration: 0.25, ease: "power2.in" }, 0.5)
+      // The logo is already painted with the page (it is the first thing a phone draws), so it only leaves.
+      tl.to(logo, { y: -24, autoAlpha: 0, duration: 0.25, ease: "power2.in" }, 0.5)
         .to(media, { clipPath: "inset(40% 38% 40% 38% round 22px)", duration: 0.25, ease: "power3.out" }, 0.55)
         .to(media, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.6, ease: "expo.inOut" }, 0.8)
         .to(lines, { yPercent: 0, duration: 0.5, stagger: 0.08, ease: "expo.out" }, 1.05)
