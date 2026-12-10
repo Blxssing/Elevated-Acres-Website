@@ -177,7 +177,7 @@ page({
     <div><img class="intro__logo" src="media/logo.png" width="970" height="653" alt=""></div>
   </div>
   <div class="hero__media" data-hero-media>
-    <img class="hero__photo" src="media/hero-keys.jpg" srcset="media/hero-keys-sm.jpg 1400w, media/hero-keys.jpg 3200w" sizes="(min-width: 1100px) 135vw, 100vw" width="3200" height="2133" alt="A hand placing a house-shaped keychain with a key into an open palm" fetchpriority="high">
+    <picture><source media="(max-width: 760px)" srcset="media/photo-13.jpg" width="900" height="1600"><img class="hero__photo" src="media/hero-keys.jpg" srcset="media/hero-keys-sm.jpg 1400w, media/hero-keys.jpg 3200w" sizes="(min-width: 1100px) 135vw, 100vw" width="3200" height="2133" alt="" fetchpriority="high"></picture>
     <div class="scrim"></div>
   </div>
   <div class="hero__ui" data-hero-ui>
@@ -349,10 +349,11 @@ page({
   <div class="wrap" style="display:grid;gap:2rem">
     <div class="head" data-reveal style="margin:0"><h2>The land, from the air and on foot</h2></div>
     <div class="gallery" data-reveal-stagger>
-      <figure><img src="media/photo-14.jpg" alt="Aerial view of the land outlined in yellow beside the tarmac road" loading="lazy"></figure>
-      <figure><img src="media/photo-13.jpg" alt="Open grassland at Bahati under a blue sky" loading="lazy"></figure>
-      <figure><img src="media/photo-16.jpg" alt="Open grassland at Bahati with hills behind" loading="lazy"></figure>
-      <figure><img src="media/v-8.5.jpg" alt="The Affordable Housing Project across the highway" loading="lazy"></figure>
+      <figure class="g-aerial"><img src="media/photo-14.jpg" alt="Aerial view of the land outlined in yellow beside the tarmac road" loading="lazy" decoding="async"></figure>
+      <figure class="g-road"><img src="media/v-8.5.jpg" alt="The Affordable Housing Project across the highway" loading="lazy" decoding="async"></figure>
+      <figure class="g-tall"><img src="media/photo-15.jpg" alt="People walking the open land at Bahati, with a house and hills behind" loading="lazy" decoding="async"></figure>
+      <figure class="g-tall"><img src="media/photo-13.jpg" alt="Open land at Bahati under a blue sky, with a house and hills on the horizon" loading="lazy" decoding="async"></figure>
+      <figure class="g-tall"><img src="media/photo-16.jpg" alt="Green grass at Bahati with a block building and hills behind" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
@@ -454,6 +455,16 @@ page({
       <li><span class="n">5</span><div><h3>Agree in writing</h3><p class="muted">The price and payment terms are confirmed in writing before you pay anything.</p></div></li>
       <li><span class="n">6</span><div><h3>Confirm before you send money</h3><p class="muted">Call our office on 0705 563 546 to confirm the payment details before every payment.</p></div></li>
     </ol>
+  </div>
+</section>
+<section class="section stone">
+  <div class="wrap" style="display:grid;gap:2rem">
+    <div class="head" data-reveal style="margin:0"><h2>The land your visitor will walk</h2></div>
+    <div class="trio" data-reveal-stagger>
+      <figure><img src="media/photo-15.jpg" alt="People walking the open land at Bahati, with a house and hills behind" width="900" height="1600" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/photo-13.jpg" alt="Open land at Bahati under a blue sky, with a house and hills on the horizon" width="900" height="1600" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/photo-16.jpg" alt="Green grass at Bahati with a block building and hills behind" width="900" height="1600" loading="lazy" decoding="async"></figure>
+    </div>
   </div>
 </section>
 ${close}`,
