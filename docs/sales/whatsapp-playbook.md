@@ -4,7 +4,7 @@ For the team answering 0705 563 546. Every button on the website opens WhatsApp 
 
 **Rules for every reply**
 
-- Reply fast. The website promises fast replies, Monday to Saturday. The first reply matters most, even if it is only "Thank you, we're on it."
+- Reply fast. The website promises fast replies, Monday to Saturday, 8am to 5pm. The first reply matters most, even if it is only "Thank you, we're on it."
 - Use the buyer's name once you have it.
 - One clear next step per message: a visit day, a video-call time, or a document.
 - Never promise anything we can't show: prices, title status and dates must be real.
@@ -23,7 +23,7 @@ Words in `[brackets]` are for you to fill in. The office details are written in 
 - Description: "Registered housing co-operative (CS/28660) selling plots at Bahati Elevated Gardens, Nakuru. Free site visits every day, with free transport from our office."
 - Address: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru
 - Website: https://elevated-acres.vercel.app (change it when the domain is connected)
-- Hours: Monday to Saturday
+- Hours: Monday to Saturday, 8:00 am to 5:00 pm
 
 **Greeting message** (sent automatically to new chats)
 
@@ -31,7 +31,7 @@ Words in `[brackets]` are for you to fill in. The office details are written in 
 
 **Away message** (outside office hours)
 
-> Thank you for your message. Our office is open Monday to Saturday, and we'll reply first thing when we open. Tell us the day you'd like to visit and we'll confirm it then.
+> Thank you for your message. Our office is open Monday to Saturday, 8am to 5pm, and we'll reply first thing when we open. Tell us the day you'd like to visit and we'll confirm it then.
 
 **Labels**, so no lead is forgotten:
 
@@ -140,6 +140,6 @@ Message only people who wrote to us first. Stop when someone says no.
 ## 5. Facts behind these replies
 
 - No published price list or payment plan: the sales team gives the current price in the chat.
-- Office open Monday to Saturday; site visits leave from the office.
+- Office open Monday to Saturday, 8am to 5pm; site visits leave from the office.
 - A salesperson meets each visitor.
 - Fast replies on WhatsApp.

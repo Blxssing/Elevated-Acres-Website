@@ -150,7 +150,9 @@ export function initSite() {
     const finish = () => { intro.style.visibility = "hidden"; skip.hidden = true; document.documentElement.style.overflow = ""; lenis && lenis.start(); gsap.set(media, { clearProps: "clipPath" }); };
     // Skip the opening on a slow load: never collapse a hero the visitor is already reading.
     const late = performance.now() > 2500 || scrollY > 0 || !document.documentElement.classList.contains("js");
-    if (RM || late || location.search.includes("nointro")) finish();
+    // The opening plays on desktop only (owner, 10 Dec): phones and tablets go straight to the hero.
+    const desktop = matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches;
+    if (RM || late || !desktop || location.search.includes("nointro")) finish();
     else {
       document.documentElement.style.overflow = "hidden"; lenis && lenis.stop();
       const tl = gsap.timeline({ onComplete: finish });

@@ -600,3 +600,6 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 /* owner's office photos inside panels */
 .panel__photo { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; }
 .panel__photo--front { aspect-ratio: 4 / 3; object-position: 50% 78%; }
+
+/* opening sequence is desktop only: phones and tablets never draw it */
+@media (max-width: 1023px), (hover: none), (pointer: coarse) { .intro { display: none; } }

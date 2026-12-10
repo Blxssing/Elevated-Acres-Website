@@ -36,8 +36,8 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-// Structured data for Google (local search): only facts the owner has confirmed. Opening hours
-// are left out until the owner gives times (Google needs opening and closing times, not just days).
+// Structured data for Google (local search): only facts the owner has confirmed
+// (office hours: Monday to Saturday, 8am to 5pm, given 10 Dec).
 const business = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
@@ -60,6 +60,14 @@ const business = {
   hasMap: "https://maps.google.com/?q=-0.284268,36.071797",
   areaServed: { "@type": "AdministrativeArea", name: "Nakuru County" },
   identifier: { "@type": "PropertyValue", propertyID: "Co-operative society registration number", value: "CS/28660" },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "08:00",
+      closes: "17:00",
+    },
+  ],
   contactPoint: { "@type": "ContactPoint", telephone: "+254705563546", contactType: "sales" },
 };
 

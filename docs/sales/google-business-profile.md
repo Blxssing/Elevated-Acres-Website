@@ -28,7 +28,7 @@ Everything below uses only facts you have confirmed. Words in `[brackets]` still
 | Phone | 0705 563 546 |
 | WhatsApp | 0705 563 546 (add it under "Chat" if Google offers it) |
 | Website | https://elevated-acres.vercel.app (change it once www.elevatedacres.com is connected) |
-| Opening hours | Monday to Saturday, `[opening time]` to `[closing time]`; Sunday closed |
+| Opening hours | Monday to Saturday, 8:00 am to 5:00 pm; Sunday closed |
 | Opening date | `[year the society opened its office, if you want it shown]` |
 
 Google's rule: the name must be the real name on your sign and papers, with no extra words like "Plots for Sale Nakuru". Extra words can get a profile suspended.

@@ -85,7 +85,7 @@ ${body}
       <p class="lead" style="font-family:var(--font-heading);font-style:italic">Your Reputable Land Partners</p>
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
-    <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday</p><p style="margin-top:.75rem"><a class="textlink" href="https://maps.google.com/?q=-0.284268,36.071797" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
+    <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday, 8am to 5pm</p><p style="margin-top:.75rem"><a class="textlink" href="https://maps.google.com/?q=-0.284268,36.071797" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
     <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">${"0705 563 546"}</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
     <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
@@ -175,7 +175,7 @@ page({
   body: `
 <section class="hero" data-hero>
   <div class="intro" data-intro aria-hidden="true">
-    <div><img class="intro__logo" src="media/logo.png" width="970" height="653" fetchpriority="high" alt=""></div>
+    <div><img class="intro__logo" src="media/logo.png" width="970" height="653" alt=""></div>
   </div>
   <div class="hero__media" data-hero-media>
     <img class="hero__photo" src="media/hero-keys.jpg" srcset="media/hero-keys-sm.jpg 1400w, media/hero-keys.jpg 3200w" sizes="(min-width: 1100px) 135vw, 100vw" width="3200" height="2133" alt="A hand placing a house-shaped keychain with a key into an open palm" fetchpriority="high">
@@ -197,7 +197,7 @@ page({
       </ul>
     </div>
     <div class="hero__cardwrap" data-fade><a class="hero__card" href="bahati.html">
-      <img src="media/photo-14.jpg" alt="Aerial photo of a Bahati Elevated Gardens plot beside the tarmac road" width="904" height="554">
+      <img src="media/photo-14-thumb.jpg" alt="Aerial photo of a Bahati Elevated Gardens plot beside the tarmac road" width="600" height="368">
       <span class="hero__card-txt"><span class="label">Plots for sale</span><strong>Bahati Elevated Gardens</strong><span>Bahati, Nakuru County</span></span>
       <span class="hero__card-go">${icon("ur")}</span>
     </a></div>
@@ -224,7 +224,7 @@ page({
     </div>
     <div class="hl__circle">
       <div class="hl__ring"></div>
-      <div class="hl__disc">${HL.map(([src, t], i) => `<img src="${src}" alt="${t}, Bahati Elevated Gardens"${i ? ' data-wipe' : ""}>`).join("")}</div>
+      <div class="hl__disc">${HL.map(([src, t], i) => `<img src="${src}" alt="${t}, Bahati Elevated Gardens" loading="lazy" decoding="async"${i ? ' data-wipe' : ""}>`).join("")}</div>
       <span class="hl__hand" data-hand></span><span class="hl__dot"></span>
     </div>
     <div class="hl__right">
@@ -253,7 +253,7 @@ page({
 <section class="section stone" id="film">
   <div class="wrap">
     <div class="head head--split" data-reveal><h2>See Bahati from the air</h2><p class="muted">31 seconds over the land, the highway and the neighbourhood.</p></div>
-    <div class="film" data-reveal><img src="media/v-1.5.jpg" alt="Drone view over Bahati Elevated Gardens and the highway"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the film, 31 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Bahati Elevated Gardens</span><strong>The film · 31 s · sound on</strong></div></div>
+    <div class="film" data-reveal><img src="media/v-1.5.jpg" srcset="media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w" sizes="(min-width: 1100px) 1100px, 100vw" loading="lazy" decoding="async" alt="Drone view over Bahati Elevated Gardens and the highway"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the film, 31 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Bahati Elevated Gardens</span><strong>The film · 31 s · sound on</strong></div></div>
   </div>
 </section>
 
