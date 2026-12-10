@@ -82,7 +82,7 @@ ${body}
   <div class="wrap">
     <div class="brand" style="display:grid;gap:1.1rem;align-content:start">
       <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
-      <p class="lead" style="font-family:var(--font-heading);font-style:italic">Your Reputable Land Partners</p>
+      <p class="lead" style="font-family:var(--font-heading)">Your Reputable Land Partners</p>
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
     <div><h2>Head office, Nairobi</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nairobi</p><p>Open Monday to Saturday, 8am to 5pm</p><h2 style="margin-top:1.75rem">Our project</h2><p>Bahati Elevated Gardens<br>Bahati, Nakuru County</p></div>
@@ -140,15 +140,14 @@ const bahatiCard = `
 </button>`;
 const notifyCard = `
 <a class="pcard" href="${wa("Hello Elevated Acres, please tell me first when your next project opens.")}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--night);color:#fff">
-  <div class="pcard__body" style="height:100%;align-content:space-between;padding:2rem">
-    <span class="pcard__go" style="position:static;background:var(--maroon);color:#fff">${waIcon()}</span>
-    <div style="display:grid;gap:.75rem"><h3>Be the first to know</h3><p style="opacity:.9">Get a WhatsApp message when a new project opens. We only message you when a project opens.</p><span class="textlink">Tell me first ${icon("arrow")}</span></div>
+  <div class="pcard__body" style="height:100%;align-content:end;padding:2rem">
+    <div style="display:grid;gap:.75rem"><h3>Be the first to know</h3><p style="opacity:.9">Get a WhatsApp message when a new project opens. We only message you when a project opens.</p><span class="textlink">${waIcon()}Tell me first ${icon("arrow")}</span></div>
   </div>
 </a>`;
 const close = `
 <section class="close section on-dark">
   <div class="wrap">
-    <h2 data-reveal>Come and see Bahati for yourself.</h2>
+    <h2 data-reveal>Come and see Bahati for yourself</h2>
     <div style="display:grid;gap:1.5rem" data-reveal>
       <p class="lead">Walk the plots with our team and ask us anything. Then take your time to decide.</p>
       <div class="btn-row">${btn(WA_VISIT, "Book a site visit", "btn--light", "wa")}<a class="btn btn--glass" href="tel:+254705563546">${icon("phone")}<span>Call 0705 563 546</span></a></div>
@@ -187,7 +186,6 @@ page({
         <span class="ln"><span class="hero__pre" data-line>Own your</span></span>
         <span class="ln"><span class="hero__main" data-line>Piece of Kenya</span></span>
       </h1>
-      <i class="hero__rule" data-fade aria-hidden="true"></i>
       <p class="hero__tagline" data-fade><span>Ready-title plots in Bahati, Nakuru County, on the <span style="white-space:nowrap">Nakuru–Nyahururu</span>&nbsp;Highway.</span> <span>Free site visits Monday to Saturday, with free transport.</span></p>
       <div class="btn-row" data-fade>${btn(WA_INQ, "Free inquiry", "", "wa")}<a class="btn btn--glass" href="bahati.html"><span>See the plots</span>${icon("arrow", "arrow")}</a></div>
       <ul class="hero__perks" data-fade aria-label="Why buy with us">
@@ -201,7 +199,6 @@ page({
       <span class="hero__card-txt"><span class="label">Plots for sale</span><strong>Bahati Elevated Gardens</strong><span>Bahati, Nakuru County</span></span>
       <span class="hero__card-go">${icon("ur")}</span>
     </a></div>
-    <div class="scroll-cue" data-fade><span>Scroll</span><i></i></div>
   </div>
   <button class="skip-intro" type="button" data-skip>Skip intro</button>
 </section>
