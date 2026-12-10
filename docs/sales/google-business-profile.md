@@ -39,7 +39,7 @@ Google's rule: the name must be the real name on your sign and papers, with no e
 
 > Elevated Acres Housing Co-operative Society (Reg. No. CS/28660) sells residential plots at Bahati Elevated Gardens in Nakuru County. Plots are 50 × 100 ft with ready titles, along the Nakuru–Nyahururu Highway and opposite the Affordable Housing Project.
 >
-> Site visits are free, with free transport from our office at Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nairobi. Buyers living abroad can see the land on a live WhatsApp video call.
+> Our head office is at Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nairobi. Our land is at Bahati Elevated Gardens in Bahati, Nakuru County. Site visits to the land are free, with free transport. Buyers living abroad can see the land on a live WhatsApp video call.
 >
 > Before you pay, we show you the title, the survey plan and the beacons on the ground, and our certificate of registration, and we put the price and terms in writing. Message us on WhatsApp on 0705 563 546 for the current price.
 
@@ -50,7 +50,7 @@ Google's rule: the name must be the real name on your sign and papers, with no e
 | Service | Short description |
 |---|---|
 | Residential plots at Bahati Elevated Gardens | 50 × 100 ft plots with ready titles, on the Nakuru–Nyahururu Highway. |
-| Free site visits | Free transport from our Nairobi office to the plots and back. |
+| Free site visits | Free transport to the plots in Bahati and back. We confirm the meeting point on WhatsApp. |
 | Video-call site visits | See the plot live on WhatsApp from anywhere. |
 | Title and transfer guidance | We guide you through the title and transfer process. |
 
@@ -81,7 +81,7 @@ Add a new photo every few weeks (a visit group, a beacon, progress on site). Pro
 Post one a week after the profile is live.
 
 **Post 1: site visits**
-> Free site visits to Bahati Elevated Gardens. Meet our sales team at Lydia Arcade, Kenyatta Avenue, Room 306, Nairobi, and we drive you to the plots and back, free. Message us on WhatsApp on 0705 563 546 to book your day.
+> Free site visits to Bahati Elevated Gardens in Nakuru County, with free transport to the plots and back. Our head office is at Lydia Arcade, Kenyatta Avenue, Room 306, Nairobi. Message us on WhatsApp on 0705 563 546 to book your day.
 Button: **Call now**. Photo: the aerial.
 
 **Post 2: buy safely**
