@@ -36,6 +36,33 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
+// Structured data for Google (local search): only facts the owner has confirmed. Opening hours
+// are left out until the owner gives times (Google needs opening and closing times, not just days).
+const business = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  "@id": `${siteUrl}/#business`,
+  name: "Elevated Acres Housing Co-operative Society",
+  alternateName: "Elevated Acres",
+  slogan: "Your Reputable Land Partners",
+  url: siteUrl,
+  logo: `${siteUrl}/v2/media/logo.png`,
+  image: [`${siteUrl}/v2/media/office-front.jpg`, `${siteUrl}/v2/media/photo-14.jpg`],
+  telephone: "+254705563546",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306",
+    addressLocality: "Nakuru",
+    addressRegion: "Nakuru County",
+    addressCountry: "KE",
+  },
+  geo: { "@type": "GeoCoordinates", latitude: -0.284268, longitude: 36.071797 },
+  hasMap: "https://maps.google.com/?q=-0.284268,36.071797",
+  areaServed: { "@type": "AdministrativeArea", name: "Nakuru County" },
+  identifier: { "@type": "PropertyValue", propertyID: "Co-operative society registration number", value: "CS/28660" },
+  contactPoint: { "@type": "ContactPoint", telephone: "+254705563546", contactType: "sales" },
+};
+
 export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width", initialScale: 1 };
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
@@ -44,6 +71,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* reveals and the opening only hide content once JavaScript is known to run */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eaInit)document.documentElement.classList.remove('js')},3000)" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
       </head>
       <body>
         {children}
