@@ -72,7 +72,32 @@ function page({ file, title, key, light = false, body, home = false }) {
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
     <nav class="nav" aria-label="Main">${nav}</nav>
     <span class="header-cta">${btn(WA_VISIT, "Book a site visit", "", "wa")}</span>
-    <button class="menu-btn" type="button">${icon("menu")}<span>Menu</span></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>${icon("menu")}<span>Menu</span></button>
+  </div>
+  <div class="menu" id="site-menu" data-menu data-lenis-prevent hidden>
+    <div class="menu__col">
+      <p class="label muted">Pages</p>
+      <ul class="menu__pages">
+        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li>
+        <li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="menu__col">
+      <p class="label muted">Talk to us</p>
+      <a class="btn" href="${WA_INQ}" target="_blank" rel="noopener">${waIcon()}<span>Inquire now</span></a>
+      <ul class="menu__acts">
+        <li><a href="${WA_VISIT}" target="_blank" rel="noopener">${icon("cal")}Book a site visit</a></li>
+        <li><a href="${WA_PRICE}" target="_blank" rel="noopener">${waIcon()}Ask the price</a></li>
+        <li><a href="${WA_ABROAD}" target="_blank" rel="noopener">${waIcon()}Video-call visit</a></li>
+        <li><a href="tel:+254705563546">${icon("phone")}Call 0705 563 546</a></li>
+      </ul>
+    </div>
+    <div class="menu__col">
+      <p class="label muted">Head office</p>
+      <p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nairobi</p>
+      <p class="muted small">Open Monday to Saturday, 8am to 5pm</p>
+      <a class="textlink" href="https://www.google.com/maps/search/?api=1&amp;query=Lydia+Arcade%2C+Kenyatta+Avenue%2C+Nairobi" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a>
+    </div>
   </div>
 </header>
 <main id="main">

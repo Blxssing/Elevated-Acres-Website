@@ -22,6 +22,32 @@ export function initSite() {
     ea.lenis = lenis;
   }
 
+  /* ---------- dropdown menu: every page link, the WhatsApp actions, call and map */
+  const menuBtn = q("[data-menu-btn]"), menu = q("[data-menu]");
+  if (menuBtn && menu) {
+    const isOpen = () => !menu.hidden;
+    const openMenu = () => {
+      menu.hidden = false; menu.classList.add("is-entering"); menuBtn.setAttribute("aria-expanded", "true");
+      requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove("is-entering")));
+      const first = q("a", menu); first && first.focus({ preventScroll: true });
+    };
+    const closeMenu = (focusBtn) => {
+      if (!isOpen()) return;
+      menu.hidden = true; menuBtn.setAttribute("aria-expanded", "false");
+      if (focusBtn) menuBtn.focus({ preventScroll: true });
+    };
+    const here = location.pathname.replace(/\/$/, "") || "/";
+    qa(".menu__pages a", menu).forEach((a) => {
+      const path = new URL(a.href, location.href).pathname.replace(/\/$/, "") || "/";
+      if (!a.hash && path === here) a.setAttribute("aria-current", "page");
+    });
+    menuBtn.addEventListener("click", () => (isOpen() ? closeMenu(false) : openMenu()));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(false); });
+    document.addEventListener("click", (e) => { if (isOpen() && !menu.contains(e.target) && !menuBtn.contains(e.target)) closeMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && isOpen()) closeMenu(true); });
+    menu.addEventListener("focusout", (e) => { if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== menuBtn) closeMenu(false); });
+  }
+
   /* ---------- header: transparent over the hero, solid once you scroll */
   const header = q("[data-header]");
   const setHeader = () => header && header.classList.toggle("is-solid", scrollY > 40);
