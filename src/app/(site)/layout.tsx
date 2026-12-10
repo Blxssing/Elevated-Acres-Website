@@ -52,12 +52,10 @@ const business = {
   address: {
     "@type": "PostalAddress",
     streetAddress: "Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306",
-    addressLocality: "Nakuru",
-    addressRegion: "Nakuru County",
+    addressLocality: "Nairobi",
+    addressRegion: "Nairobi County",
     addressCountry: "KE",
   },
-  geo: { "@type": "GeoCoordinates", latitude: -0.284268, longitude: 36.071797 },
-  hasMap: "https://maps.google.com/?q=-0.284268,36.071797",
   areaServed: { "@type": "AdministrativeArea", name: "Nakuru County" },
   identifier: { "@type": "PropertyValue", propertyID: "Co-operative society registration number", value: "CS/28660" },
   openingHoursSpecification: [
