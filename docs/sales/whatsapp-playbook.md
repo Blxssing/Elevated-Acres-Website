@@ -81,7 +81,7 @@ In WhatsApp Business, type `/` and the shortcut to insert these.
 >
 > What time zone are you in, and which day and time suit you? We'll match your time.
 >
-> If someone you trust in Kenya can join a free site visit for you, they're welcome any day, with free transport from our Nakuru office.
+> If someone you trust in Kenya can join a free site visit for you, they're welcome Monday to Saturday, with free transport from our Nakuru office.
 
 ### `/docs`: for "before I pay I'd like to see the title, survey plan and certificate of registration"
 
@@ -117,7 +117,7 @@ Message only people who wrote to us first. Stop when someone says no.
 | When | Message |
 |---|---|
 | Day 1, no reply after the price | "Hello `[name]`, thank you again for asking about Bahati. Happy to answer any questions. Site visits run Monday to Saturday if you'd like to see the plots." |
-| Day 3 | "Hello `[name]`, a quick note: we can show you Bahati Elevated Gardens any day this week, with free transport from our Nakuru office. Would `[day]` or `[day]` suit you?" |
+| Day 3 | "Hello `[name]`, a quick note: we can show you Bahati Elevated Gardens any day from Monday to Saturday this week, with free transport from our Nakuru office. Would `[day]` or `[day]` suit you?" |
 | Day 7 | "Hello `[name]`, we won't keep messaging. Whenever you're ready to see the land, just reply here and we'll book you in." |
 | Day before a visit | "Hello `[name]`, see you tomorrow at `[time]` at Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306. Reply here if anything changes." |
 | Two hours before a visit | "Good morning `[name]`, we're ready for you at `[time]`. One of our sales team will meet you at the office." |

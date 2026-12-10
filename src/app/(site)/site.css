@@ -330,6 +330,8 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
 /* the keys photo: zoomed from its left edge on wide screens so the keys sit right of the copy */
 .hero__media img.hero__photo { object-position: 50% 45%; }
 @media (min-width: 1100px) { .hero__media img.hero__photo { width: 135%; max-width: none; object-position: 0% 42%; } }
+/* the land photo fills the hero as it is: people on the right, sky behind the menu */
+@media (min-width: 761px) { .hero__media img.hero__photo--land { width: 100%; object-position: 50% 55%; } }
 .hero__copy h1, .hero__copy p { text-shadow: 0 1px 18px rgb(0 0 0 / .35); }
 .hero__copy {
   position: absolute; left: var(--pad); top: 50%; transform: translateY(-46%);
@@ -531,22 +533,21 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
 .tabs button[aria-selected="true"] { color: #fff; }
 .tabs .pill { position: absolute; z-index: 0; top: .35rem; bottom: .35rem; border-radius: 999px; background: var(--ink); transition: transform 460ms var(--ease-out), width 460ms var(--ease-out); }
 .tabpanel[hidden] { display: none; }
-.gallery { display: grid; grid-template-columns: 1fr 1fr .8fr .8fr .8fr; grid-template-rows: 1fr 1fr; gap: 12px; height: clamp(420px, 40vw, 560px); }
+/* gallery: every photo at its own shape, nothing squeezed */
+.gallery { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .gallery figure { margin: 0; overflow: hidden; border-radius: 16px; }
-.gallery .g-aerial { grid-column: 1 / 3; grid-row: 1; }
-.gallery .g-road { grid-column: 1 / 3; grid-row: 2; }
-.gallery .g-tall { grid-row: 1 / 3; }
+.gallery .g-aerial, .gallery .g-road { grid-column: span 3; aspect-ratio: 16 / 10; }
+.gallery .g-wide { grid-column: span 2; aspect-ratio: 16 / 9; }
 .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 900ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .gallery figure:hover img { transform: scale(1.03); } }
 @media (max-width: 760px) {
-  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; height: auto; }
-  .gallery .g-aerial, .gallery .g-road { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 10; }
-  .gallery .g-tall { grid-row: auto; aspect-ratio: 9 / 16; }
+  .gallery { grid-template-columns: 1fr; gap: 8px; }
+  .gallery .g-aerial, .gallery .g-road, .gallery .g-wide { grid-column: auto; }
 }
 .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.trio figure { margin: 0; overflow: hidden; border-radius: 16px; aspect-ratio: 3 / 4; }
+.trio figure { margin: 0; overflow: hidden; border-radius: 16px; aspect-ratio: 16 / 9; }
 .trio img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 760px) { .trio { gap: 8px; } .trio figure { aspect-ratio: 9 / 16; border-radius: 12px; } }
+@media (max-width: 760px) { .trio { grid-template-columns: 1fr; gap: 8px; } }
 .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 900px) { .people { grid-template-columns: 1fr 1fr; } }
 .person .ph { aspect-ratio: 4 / 5; border-radius: 18px; background: var(--stone); display: grid; place-items: center; color: var(--ink-2); border: 1px dashed var(--line); }
