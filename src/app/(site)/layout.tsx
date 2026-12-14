@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteMotion } from "./SiteMotion";
+import { TrackClicks } from "./TrackClicks";
 import "lenis/dist/lenis.css";
 import "./site.css";
 
@@ -84,6 +86,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <body>
         {children}
         <SiteMotion />
+        <TrackClicks />
+        <Analytics />
       </body>
     </html>
   );
