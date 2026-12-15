@@ -227,10 +227,43 @@ export function initSite() {
   /* ---------- film: play in place */
   qa(".film__play").forEach((b) => b.addEventListener("click", () => {
     const film = b.closest(".film"), v = document.createElement("video");
-    Object.assign(v, { src: "/v2/media/hero.mp4", controls: true, autoplay: true, playsInline: true });
-    v.style.cssText = "width:100%;height:100%;object-fit:cover";
+    Object.assign(v, { src: film.dataset.src || "/v2/media/hero.mp4", controls: true, autoplay: true, playsInline: true });
+    v.style.cssText = "width:100%;height:100%;object-fit:" + (film.classList.contains("film--wide") ? "contain" : "cover");
     film.replaceChildren(v);
   }));
+
+  /* ---------- project gallery: full-screen photo viewer */
+  qa("[data-mg]").forEach((mg) => {
+    const dlg = q(".lb", mg), img = q(".lb__fig img", dlg), cap = q(".lb__cap", dlg);
+    let items = [];
+    try { items = JSON.parse(q(".lb__data", dlg).textContent); } catch { return; }
+    let i = 0, opener = null;
+    const show = (n) => {
+      i = (n + items.length) % items.length;
+      img.src = items[i].src; img.alt = items[i].alt;
+      cap.textContent = `${i + 1} / ${items.length} · ${items[i].alt}`;
+    };
+    qa("[data-lb]", mg).forEach((t) => t.addEventListener("click", () => {
+      opener = t; show(+t.dataset.lb); dlg.showModal();
+      if (lenis) lenis.stop();
+    }));
+    q(".lb__close", dlg).addEventListener("click", () => dlg.close());
+    q(".lb__prev", dlg).addEventListener("click", () => show(i - 1));
+    q(".lb__next", dlg).addEventListener("click", () => show(i + 1));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+    });
+    let x0 = null;
+    dlg.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    });
+    dlg.addEventListener("close", () => { if (lenis) lenis.start(); if (opener) opener.focus(); });
+  });
 
   /* ---------- home: opening, hero, highlights, steps */
   const hero = q("[data-hero]");
