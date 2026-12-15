@@ -164,7 +164,7 @@ export function initSite() {
   /* ---------- film: play in place */
   qa(".film__play").forEach((b) => b.addEventListener("click", () => {
     const film = b.closest(".film"), v = document.createElement("video");
-    Object.assign(v, { src: "/v2/media/hero.mp4", controls: true, autoplay: true, playsInline: true });
+    Object.assign(v, { src: film.dataset.src || "/v2/media/hero.mp4", controls: true, autoplay: true, playsInline: true });
     v.style.cssText = "width:100%;height:100%;object-fit:cover";
     film.replaceChildren(v);
   }));

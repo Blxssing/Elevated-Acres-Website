@@ -49,6 +49,7 @@ const business = {
   logo: `${siteUrl}/v2/media/logo.png`,
   image: [`${siteUrl}/v2/media/office-front.jpg`, `${siteUrl}/v2/media/photo-14.jpg`],
   telephone: "+254705563546",
+  email: "elevatedacres123@gmail.com",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306",

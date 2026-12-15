@@ -548,6 +548,14 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
 .trio figure { margin: 0; overflow: hidden; border-radius: 16px; aspect-ratio: 16 / 9; }
 .trio img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 760px) { .trio { grid-template-columns: 1fr; gap: 8px; } }
+/* Title handover: one tall photo beside one wide photo */
+.handover { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 12px; }
+.handover figure { margin: 0; overflow: hidden; border-radius: 16px; }
+.handover__tall { aspect-ratio: 4 / 5; }
+.handover__wide { aspect-ratio: auto; }
+.handover img { width: 100%; height: 100%; object-fit: cover; }
+.handover__tall img { object-position: 50% 60%; }
+@media (max-width: 760px) { .handover { grid-template-columns: 1fr; gap: 8px; } .handover__wide { aspect-ratio: 16 / 9; } }
 .people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
 @media (max-width: 900px) { .people { grid-template-columns: 1fr 1fr; } }
 .person .ph { aspect-ratio: 4 / 5; border-radius: 18px; background: var(--stone); display: grid; place-items: center; color: var(--ink-2); border: 1px dashed var(--line); }

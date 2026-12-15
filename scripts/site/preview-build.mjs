@@ -12,6 +12,7 @@ const I = {
   phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/>',
   pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   x: '<path d="M18 6L6 18M6 6l12 12"/>',
+  mail: '<path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
   menu: '<path d="M4 5h16M4 12h16M4 19h16"/>',
   file: '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/>',
   video: '<path d="m16 13l5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect width="14" height="12" x="2" y="6" rx="2"/>',
@@ -35,6 +36,12 @@ const WA_VISIT = wa("Hello Elevated Acres, I'd like to book a free site visit to
 const WA_PRICE = wa("Hello Elevated Acres, what is the current price of a plot at Bahati Elevated Gardens?");
 const WA_ABROAD = wa("Hello Elevated Acres, I live abroad and I'd like a video-call visit of Bahati Elevated Gardens. My time zone is: ");
 const WA_DOCS = wa("Hello Elevated Acres, before I pay I'd like to see the title, survey plan and your certificate of registration for a plot at Bahati Elevated Gardens.");
+const mwWa = (msg) => "https://wa.me/254710974092?text=" + encodeURIComponent(msg);
+const WA_MW_INQ = mwWa("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available.");
+const WA_MW_VISIT = mwWa("Hello Elevated Acres, I'd like to book a site visit to Mwariki C. The day that suits me is: ");
+const WA_MW_PRICE = mwWa("Hello Elevated Acres, what are the current prices at Mwariki C, and which plots touch the national park?");
+const WA_MW_TITLE = mwWa("Hello Elevated Acres, I'd like to ask about the title for a plot at Mwariki C.");
+const EMAIL = "elevatedacres123@gmail.com";
 const WA_HELLO = wa("Hello Elevated Acres, I'd like to know more about your plots.");
 const btn = (href, text, kind = "", ic = "arrow") =>
   `<a class="btn ${kind}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic === "wa" ? waIcon() : ""}<span>${text}</span>${ic === "arrow" ? icon("arrow", "arrow") : ""}</a>`;
@@ -78,7 +85,7 @@ function page({ file, title, key, light = false, body, home = false }) {
     <div class="menu__col">
       <p class="label muted">Pages</p>
       <ul class="menu__pages">
-        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li>
+        <li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="mwariki-c.html">Mwariki C</a></li>
         <li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li><li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -90,6 +97,7 @@ function page({ file, title, key, light = false, body, home = false }) {
         <li><a href="${WA_PRICE}" target="_blank" rel="noopener">${waIcon()}Ask the price</a></li>
         <li><a href="${WA_ABROAD}" target="_blank" rel="noopener">${waIcon()}Video-call visit</a></li>
         <li><a href="tel:+254705563546">${icon("phone")}Call 0705 563 546</a></li>
+        <li><a href="mailto:${EMAIL}">${icon("mail")}${EMAIL}</a></li>
       </ul>
     </div>
     <div class="menu__col">
@@ -109,9 +117,9 @@ ${body}
       <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
       <p class="lead" style="font-family:var(--font-heading)">Your Reputable Land Partners</p>
     </div>
-    <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
+    <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="mwariki-c.html">Mwariki C</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
     <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday, 8am to 5pm</p><p style="margin-top:.75rem"><a class="textlink" href="https://maps.google.com/?q=-0.284268,36.071797" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
-    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">${"0705 563 546"}</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li></ul></div>
+    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">${"0705 563 546"}</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
     <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
 </footer>
@@ -142,6 +150,7 @@ function toLive(s) {
     .replace(/href="index\.html"/g, 'href="/"')
     .replace(/href="projects\.html/g, 'href="/projects')
     .replace(/href="bahati\.html/g, 'href="/bahati-elevated-gardens')
+    .replace(/href="mwariki-c\.html/g, 'href="/mwariki-c')
     .replace(/href="buy-safely\.html/g, 'href="/buy-safely')
     .replace(/href="abroad\.html/g, 'href="/buying-from-abroad')
     .replace(/(src|poster)="media\//g, '$1="/v2/media/')
@@ -149,7 +158,8 @@ function toLive(s) {
     .replace(/url\(media\//g, 'url(/v2/media/')
     .replace(/"media\//g, '"/v2/media/')
     .replace(/"bahati\.html/g, '"/bahati-elevated-gardens')
-    .replace(/"projects\.html/g, '"/projects');
+    .replace(/"projects\.html/g, '"/projects')
+    .replace(/"mwariki-c\.html/g, '"/mwariki-c');
 }
 
 /* ---------- shared bits */
@@ -180,16 +190,17 @@ const notifyCard = `
     <div style="display:grid;gap:.75rem"><h3>Be the first to know</h3><p style="opacity:.9">Get a WhatsApp message when a new project opens. We only message you when a project opens.</p><span class="textlink">${waIcon()}Tell me first ${icon("arrow")}</span></div>
   </div>
 </a>`;
-const close = `
+const closeBand = (place, visit, tel, telText) => `
 <section class="close section on-dark">
   <div class="wrap">
-    <h2 data-reveal>Come and see Bahati for yourself</h2>
+    <h2 data-reveal>Come and see ${place} for yourself</h2>
     <div style="display:grid;gap:1.5rem" data-reveal>
       <p class="lead">Walk the plots with our team and ask us anything. Then take your time to decide.</p>
-      <div class="btn-row">${btn(WA_VISIT, "Book a site visit", "btn--light", "wa")}<a class="btn btn--glass" href="tel:+254705563546">${icon("phone")}<span>Call 0705 563 546</span></a></div>
+      <div class="btn-row">${btn(visit, "Book a site visit", "btn--light", "wa")}<a class="btn btn--glass" href="${tel}">${icon("phone")}<span>${telText}</span></a></div>
     </div>
   </div>
 </section>`;
+const close = closeBand("Bahati", WA_VISIT, "tel:+254705563546", "Call 0705 563 546");
 
 /* ---------- home */
 const HL = [
@@ -320,6 +331,15 @@ page({
     </div>
   </div>
 </section>
+<section class="section">
+  <div class="wrap" style="display:grid;gap:2rem">
+    <div class="head head--split" data-reveal style="margin:0"><div style="display:grid;gap:1rem"><p class="eyebrow label">Title handover</p><h2>Our members, on title handover day</h2></div><p class="muted">We gathered our members on the land to hand over their titles. More photos from the day are coming.</p></div>
+    <div class="handover" data-reveal-stagger>
+      <figure class="handover__tall"><img src="media/titles-day-land.jpg" width="720" height="1280" alt="The Elevated Acres team and guests on the land on title handover day, with hills behind" loading="lazy" decoding="async"></figure>
+      <figure class="handover__wide"><img src="media/titles-day-tent.jpg" width="1280" height="575" alt="Members seated under a tent on the land at the title handover event" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
 ${close}`,
 });
 
@@ -406,6 +426,63 @@ page({
   </div>
 </section>
 ${close}`,
+});
+
+/* ---------- mwariki c */
+page({
+  file: "mwariki-c.html", title: "Mwariki C, Nakuru | Elevated Acres", key: "mwariki",
+  body: `
+<section class="page-hero" style="min-height:min(86vh,780px)">
+  <div class="page-hero__media"><img src="media/mwariki-hero.jpg" srcset="media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w" sizes="100vw" width="1920" height="818" fetchpriority="high" alt="Drone view of the Mwariki C plots in Nakuru, with new murram roads between them"><div class="scrim"></div></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Mwariki C</span></nav>
+    <p class="place-chip" data-reveal>${icon("pin")}Mwariki, Nakuru · Selling now</p>
+    <h1 data-reveal>Mwariki C</h1>
+    <p class="lead" data-reveal>50 × 100 ft plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac.</p>
+    <div class="btn-row" data-reveal>${btn(WA_MW_VISIT, "Book a site visit", "", "wa")}${btn(WA_MW_PRICE, "Ask the price", "btn--glass", "")}<a class="textlink" style="color:#fff" href="#film-m">${icon("play")}Watch the film</a></div>
+  </div>
+</section>
+<section class="proof" aria-label="Key facts">
+  <div class="wrap" data-reveal-stagger>
+    <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
+    <div class="item"><span class="label">Price</span><strong>From Ksh 650,000</strong></div>
+    <div class="item"><span class="label">Access</span><strong>2 km off the tarmac</strong></div>
+    <div class="item"><span class="label">Next to</span><strong>Lake Nakuru National Park</strong></div>
+  </div>
+</section>
+<section class="section stone" id="film-m">
+  <div class="wrap" style="display:grid;gap:2rem">
+    <div class="head head--split" data-reveal style="margin:0"><h2>See Mwariki C from the air</h2><p class="muted">42 seconds over the plots, the roads and the neighbourhood.</p></div>
+    <div class="film" data-reveal data-src="media/mwariki-c-film.mp4"><img src="media/mwariki-hero.jpg" srcset="media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w" sizes="(min-width: 1100px) 1100px, 100vw" width="1920" height="818" loading="lazy" decoding="async" alt="Drone view over the Mwariki C plots"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the Mwariki C film, 42 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Mwariki C</span><strong>The film · 42 s · sound on</strong></div></div>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap split">
+    <div style="display:grid;gap:1.25rem;align-content:start" data-reveal><h2>Two prices, one quiet neighbourhood</h2><p>Mwariki C is 11 acres in Mwariki, past Mzee Wanyama, subdivided into 50 × 100 ft plots. The land sits next to Lake Nakuru National Park, 2 km off the tarmac.</p><p class="muted">Ask which plots are still available before you visit.</p><div class="btn-row">${btn(WA_MW_INQ, "Ask on WhatsApp", "", "wa")}<a class="btn btn--ghost" href="tel:+254710974092">${icon("phone")}<span>Call 0710 974 092</span></a></div></div>
+    <div class="panel" data-reveal><dl class="facts"><dt>Plots touching the national park</dt><dd>Ksh 750,000</dd><dt>Plots further from the park</dt><dd>Ksh 650,000</dd><dt>Plot size</dt><dd>50 × 100 ft</dd><dt>Land</dt><dd>11 acres, subdivided into plots</dd><dt>Title</dt><dd><a class="textlink" href="${WA_MW_TITLE}" target="_blank" rel="noopener">Ask us on WhatsApp</a></dd></dl></div>
+  </div>
+</section>
+<section class="section stone">
+  <div class="wrap" style="display:grid;gap:2rem">
+    <div class="head" data-reveal style="margin:0"><h2>The land and its neighbours</h2></div>
+    <div class="trio" data-reveal-stagger>
+      ${[["13", "Mwariki from the air, with homes, green fields and hills on the horizon"], ["21", "Homes and fenced plots around Mwariki C"], ["31", "Plots at Mwariki C with a yellow field and homes behind"]].map(([n, a]) => `<figure><img src="media/mwariki-${n}.jpg" srcset="media/mwariki-${n}-sm.jpg 960w, media/mwariki-${n}.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" width="1440" height="810" alt="${a}" loading="lazy" decoding="async"></figure>`).join("")}
+    </div>
+  </div>
+</section>
+<section class="section" id="visit">
+  <div class="wrap split">
+    <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk the plots before you pay</h2><p>Visits run Monday to Saturday. Tell us the day that suits you on WhatsApp and we'll confirm where to meet. Living far away? We can show you the land on a video call.</p><div class="btn-row">${btn(WA_MW_VISIT, "Book a site visit", "", "wa")}${btn(mwWa("Hello Elevated Acres, I'd like a video-call visit of Mwariki C."), "Video-call visit", "btn--ghost", "")}</div></div>
+    <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The price and payment terms, in writing.</span></li></ul><p class="muted">Then do your own official title search before you pay anything. <a class="textlink" href="buy-safely.html">How to buy safely</a></p></div>
+  </div>
+</section>
+<section class="section stone">
+  <div class="wrap split">
+    <div style="display:grid;gap:1.25rem" data-reveal><h2>Buy from a registered co-operative</h2><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660, with an office in Nakuru you can walk into.</p></div>
+    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd><dt>Mwariki C sales</dt><dd><a class="textlink" href="tel:+254710974092">0710 974 092</a></dd></dl></div>
+  </div>
+</section>
+${closeBand("Mwariki C", WA_MW_VISIT, "tel:+254710974092", "Call 0710 974 092")}`,
 });
 
 /* sheet content for cards and cells, read by site.js */
@@ -513,7 +590,7 @@ writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
     facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots touching the national park", "Ksh 750,000"], ["Plots further from the park", "Ksh 650,000"]],
     cta: "https://wa.me/254710974092?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
-    call: "tel:+254710974092", callText: "Call 0710 974 092" },
+    call: "tel:+254710974092", callText: "Call 0710 974 092", more: "mwariki-c.html" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
 }) + ";\n");
 console.log("built");
