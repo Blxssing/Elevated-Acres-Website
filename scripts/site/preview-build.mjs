@@ -51,10 +51,11 @@ const UPDATED = "15 Dec 2026";
 // Christmas offer: 5% off the cash price on every project, cash buyers only; a deposit by
 // 31 Dec 2026 locks it in and the balance is due within 90 days. site.js hides every
 // [data-offer] element and shows every [data-no-offer] one once this moment has passed.
-const OFFER_TERMS = "5% off the cash price. Pay your deposit by 31 December 2026 and the balance within 90 days.";
+const OFFER_TERMS = "The cash prices shown already include 5% off. Pay your deposit by 31 December 2026 and the balance within 90 days.";
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const ksh = (n) => "Ksh " + fmt(n);
-const offerPrice = (n) => Math.round(n * 0.95);
+/* the owner's prices (15 Dec, afternoon) already have the 5% Christmas offer taken off */
+const offerPrice = (n) => n;
 // Each project has its own salesperson's number (owner, 15 Dec): Call, WhatsApp, SMS and the form all use it.
 const P = {
   bahati: {
@@ -85,9 +86,9 @@ const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
 const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + plot.label.toLowerCase() + " at " : ""}${p.name}. Please share more details.`;
 // The price with the offer applied and the old price crossed out; after the offer, the plain price.
 /* a "From" price for the key-facts strip: the offer price with the usual one crossed out, until the offer ends */
-const proofPrice = (n) => `<span data-offer>${ksh(offerPrice(n))} <s><span class="sr-only">was </span>${ksh(n)}</s></span><span data-no-offer hidden>${ksh(n)}</span>`;
+const proofPrice = (n) => ksh(n);
 const price = (n) =>
-  `<span class="price"><span class="price__now" data-offer><strong>${ksh(offerPrice(n))}</strong> <s><span class="sr-only">was </span>${ksh(n)}</s></span><strong data-no-offer hidden>${ksh(n)}</strong></span>`;
+  `<span class="price"><strong>${ksh(n)}</strong><span class="price__tag" data-offer>Christmas price</span></span>`;
 
 /* listing card: photo, badge, area, name, price, Enquire on WhatsApp and View plot */
 const lcard = (p, plot = null) => {
@@ -372,7 +373,7 @@ const DV_PROJ = [
 /* the project reel, second on the homepage (owner's third reference, 15 Dec): the centre card large,
    the others smaller and veiled, a soft glow behind, one card per scroll step. White ground. */
 const shortKsh = (n) => n >= 1e6 ? `Ksh ${(n / 1e6).toFixed(3).replace(/\.?0+$/, "")}M` : `Ksh ${(n / 1000).toFixed(1).replace(/\.0$/, "")}K`;
-const reelPrice = (n) => `<span data-offer>From ${shortKsh(offerPrice(n))}</span><span data-no-offer hidden>From ${shortKsh(n)}</span>`;
+const reelPrice = (n) => `From ${shortKsh(n)}`;
 const PORTRAIT = /bahati-(field|sign-road|visit-sign)|photo-1[356]|titles-day-land/;
 const REEL = [
   { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-field-2.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
@@ -659,7 +660,7 @@ page({
     <p class="results__count" data-count aria-live="polite">${ALL_PLOTS.length} plots</p>
     <div class="rail rail--grid results" data-results>${ALL_PLOTS.sort((a, b) => a.x.price - b.x.price).map(({ p, x }) => lcard(p, x)).join("")}</div>
     <div class="panel empty" data-empty hidden><h2>No plots match those filters</h2><p class="muted">Tell us your budget and area, and our sales team will tell you what's coming up.</p><div class="btn-row">${btn(wa("Hello Elevated Acres, I'm looking for a plot. My budget is ... and the area I want is ..."), "Ask on WhatsApp", "", "wa")}<a class="textlink" href="plots.html">Show all plots</a></div></div>
-    <p class="small muted">Prices updated ${UPDATED}. Prices shown with a line through them are the usual cash price; the lower price is the Christmas offer, for cash buyers who pay a deposit by 31 December 2026.</p>
+    <p class="small muted">Prices updated ${UPDATED}. Cash prices include the 5% Christmas offer, for cash buyers who pay a deposit by 31 December 2026.</p>
   </div>
 </section>
 ${offerSection}
@@ -805,10 +806,10 @@ ${close}`,
 
 writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify({
   bahati: { img: "media/photo-14.jpg", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
-    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(1700000)} cash`], ["Further from the highway", `${ksh(1500000)} cash`], ["Christmas offer", "5% off for cash buyers who pay a deposit by 31 Dec 2026"]],
+    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(1700000)} cash`], ["Further from the highway", `${ksh(1500000)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
     cta: WA_VISIT, ctaText: "Book a site visit", more: "bahati.html" },
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
-    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(950000)} cash`], ["Plots further from the park", `${ksh(850000)} cash`], ["Christmas offer", "5% off for cash buyers who pay a deposit by 31 Dec 2026"]],
+    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(950000)} cash`], ["Plots further from the park", `${ksh(850000)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
     cta: "https://wa.me/254710974092?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
     call: "tel:+254710974092", callText: "Call 0710 974 092", more: "mwariki.html" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),

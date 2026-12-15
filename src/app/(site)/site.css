@@ -1059,3 +1059,4 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .dv-reel__head .dv-cap { order: 0; text-align: left; }
   .dv-reel__track { width: 56vw; }
 }
+.price__tag { display: inline-flex; align-items: center; padding: .1rem .55rem; border-radius: 999px; background: var(--maroon); color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.6; white-space: nowrap; }
