@@ -57,7 +57,7 @@ const business = {
     addressCountry: "KE",
   },
   geo: { "@type": "GeoCoordinates", latitude: -0.284268, longitude: 36.071797 },
-  hasMap: "https://maps.google.com/?q=-0.284268,36.071797",
+  hasMap: "https://maps.app.goo.gl/tp5fwcMZNdkmWXPe7",
   areaServed: { "@type": "AdministrativeArea", name: "Nakuru County" },
   identifier: { "@type": "PropertyValue", propertyID: "Co-operative society registration number", value: "CS/28660" },
   openingHoursSpecification: [
