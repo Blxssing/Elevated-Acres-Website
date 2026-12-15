@@ -80,6 +80,8 @@ const waTo = (p, msg) => `https://wa.me/${p.num}?text=` + encodeURIComponent(msg
 const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
 const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + plot.label.toLowerCase() + " at " : ""}${p.name}. Please share more details.`;
 // The price with the offer applied and the old price crossed out; after the offer, the plain price.
+/* a "From" price for the key-facts strip: the offer price with the usual one crossed out, until the offer ends */
+const proofPrice = (n) => `<span data-offer>${ksh(offerPrice(n))} <s><span class="sr-only">was </span>${ksh(n)}</s></span><span data-no-offer hidden>${ksh(n)}</span>`;
 const price = (n) =>
   `<span class="price"><span class="price__now" data-offer><strong>${ksh(offerPrice(n))}</strong> <s><span class="sr-only">was </span>${ksh(n)}</s></span><strong data-no-offer hidden>${ksh(n)}</strong></span>`;
 
@@ -513,7 +515,7 @@ page({
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
     <div class="item"><span class="label">Title deeds</span><strong>Ready titles</strong></div>
     <div class="item"><span class="label">Access</span><strong>On the Nakuru–Nyahururu Highway</strong></div>
-    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${ksh(1500000)}</a></strong></div>
+    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${proofPrice(1500000)}</a></strong></div>
   </div>
 </section>
 <section class="section">
@@ -621,7 +623,7 @@ page({
   <div class="wrap" data-reveal-stagger>
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
     <div class="item"><span class="label">Title deeds</span><strong>Ready titles</strong></div>
-    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${ksh(650000)}</a></strong></div>
+    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${proofPrice(650000)}</a></strong></div>
     <div class="item"><span class="label">Next to</span><strong>Lake Nakuru National Park</strong></div>
   </div>
 </section>

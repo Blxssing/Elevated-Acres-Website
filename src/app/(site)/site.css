@@ -833,3 +833,5 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 @media (max-width: 900px) { .contactband__in { grid-template-columns: 1fr; } }
 
 .page-hero .price s { color: rgb(255 255 255 / .8); }
+
+.proof .item s { font-weight: 400; font-size: .8em; color: var(--ink-2); }
