@@ -644,7 +644,9 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 }
 .offer-strip .icon { width: 16px; height: 16px; flex: none; }
 .offer-strip__end { opacity: .85; }
-@media (max-width: 520px) { .offer-strip > span:not(.offer-strip__end) { display: none; } }
+.offer-strip__short { display: none; }
+@media (max-width: 600px) { .offer-strip__long { display: none; } .offer-strip__short { display: inline; } }
+@media (max-width: 380px) { .offer-strip__end { display: none; } }
 @media (hover: hover) and (pointer: fine) { .offer-strip:hover { background: var(--maroon-deep); } }
 :root:has(.offer-strip:not([hidden])) { --header-h: 132px; }
 @media (max-width: 1080px) { :root:has(.offer-strip:not([hidden])) { --header-h: 118px; } }

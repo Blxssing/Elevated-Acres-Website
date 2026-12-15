@@ -170,7 +170,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
 <body data-page="${key}">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="site-header${light ? " is-light" : ""}" data-header>
-  <a class="offer-strip" href="index.html#offer" data-offer><strong>Christmas offer:</strong> <span>5% off the cash price on every project.</span> <span class="offer-strip__end">Ends Thu 31 Dec</span>${icon("arrow")}</a>
+  <a class="offer-strip" href="index.html#offer" data-offer><strong>Christmas offer:</strong> <span class="offer-strip__long">5% off the cash price on every project.</span><span class="offer-strip__short">5% off cash prices.</span> <span class="offer-strip__end">Ends Thu 31 Dec</span>${icon("arrow")}</a>
   <div class="wrap">
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
     <nav class="nav" aria-label="Main">${nav}</nav>
@@ -222,7 +222,7 @@ ${body}
 <nav class="tabbar" aria-label="Quick links">${project ? `
   ${tab("index.html", "Home", "home", icon("home"))}
   ${tab("tel:+" + project.num, "Call", "call", icon("phone"))}
-  ${tab("#enquire", "Visit", "visit", icon("cal"))}
+  ${tab("#visit", "Visit", "visit", icon("cal"))}
   ${tab(waTo(project, enquireMsg(project)), "WhatsApp", "wa", waIcon(), "tab-wa")}` : `
   ${tab("index.html", "Home", "home", icon("home"))}
   ${tab("plots.html", "Plots", "plots", icon("grid"))}
