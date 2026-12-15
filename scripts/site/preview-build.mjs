@@ -62,7 +62,10 @@ const P = {
     num: "254705563546", show: "0705 563 546", badge: "Selling now",
     img: "media/photo-14-sm.jpg", imgW: 900, imgH: 552, alt: "Aerial view of the Bahati Elevated Gardens land, outlined in yellow beside the tarmac road",
     facts: ["Ready titles", "50 × 100 ft", "On the highway"],
-    plots: [{ id: "bahati-50x100", label: "50 × 100 ft plot", price: 1500000 }],
+    plots: [
+      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", price: 1700000 },
+      { id: "bahati-far", label: "Plot further from the highway", price: 1500000 },
+    ],
   },
   mwariki: {
     key: "mwariki", name: "Mwariki C", area: "mwariki", areaLine: "Mwariki, Nakuru", page: "mwariki.html",
@@ -70,12 +73,13 @@ const P = {
     img: "media/mwariki-c-720.jpg", imgW: 720, imgH: 404, alt: "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road",
     facts: ["Ready titles", "50 × 100 ft", "Next to the national park"],
     plots: [
-      { id: "mwariki-park", label: "Plot touching the national park", price: 750000 },
-      { id: "mwariki-far", label: "Plot further from the park", price: 650000 },
+      { id: "mwariki-park", label: "Plot close to the national park", price: 950000 },
+      { id: "mwariki-far", label: "Plot further from the park", price: 850000 },
     ],
   },
 };
 const PROJECTS = [P.bahati, P.mwariki];
+const lowOf = (p) => Math.min(...p.plots.map((x) => x.price));
 const waTo = (p, msg) => `https://wa.me/${p.num}?text=` + encodeURIComponent(msg);
 const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
 const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + plot.label.toLowerCase() + " at " : ""}${p.name}. Please share more details.`;
@@ -327,7 +331,7 @@ const offerSection = `
 /* ---------- home */
 const HL = [
   ["media/photo-14.jpg", "Ready titles", "Plots at Bahati Elevated Gardens come with ready titles. Ask us about the title before you pay anything."],
-  ["media/v-27.0.jpg", "Along the Nakuru–Nyahururu Highway", "The plots touch the tarmac, so you can drive right up to them."],
+  ["media/v-27.0.jpg", "Along the Nakuru–Nyahururu Highway", "The plots on the highway touch the tarmac, so you can drive right up to them."],
   ["media/v-8.5.jpg", "Opposite the Affordable Housing Project", "The Affordable Housing Project is directly across the road."],
   ["media/v-15.5.jpg", "50 × 100 ft plots", "Every plot is 50 × 100 ft, with room for a house and a garden."],
   ["media/photo-15.jpg", "Walk it with us", "Free site visits Monday to Saturday, with free transport from our Nakuru office."],
@@ -359,26 +363,26 @@ const DV_ABOUT = [
   ["media/titles-day-tent.jpg", 1280, 575, "Members at the title handover event on the land", "CS/28660", "Registered co-operative", "Elevated Acres Housing Co-operative Society, with an office you can walk into: Lydia Arcade, 3rd Floor, Room 306."],
 ];
 const DV_PROJ = [
-  { p: P.bahati, low: 1500000, size: "50 × 100 ft", text: "Ready-title plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. The plots touch the tarmac.",
+  { p: P.bahati, low: lowOf(P.bahati), size: "50 × 100 ft", text: "Ready-title plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. The plots on the highway touch the tarmac.",
     tiles: [["media/photo-14.jpg", "Bahati Elevated Gardens from the air, the land outlined in yellow"], ["media/v-27.0.jpg", "The Nakuru–Nyahururu Highway beside the plots"], ["media/v-8.5.jpg", "The Affordable Housing Project across the highway"], ["media/land-people.jpg", "Buyers walking the land at Bahati"], ["media/v-15.5.jpg", "The plots and the highway from the air"], ["media/land-house.jpg", "Open land at Bahati with hills on the horizon"]] },
-  { p: P.mwariki, low: 650000, size: "50 × 100 ft", text: "Ready-title plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac, past Mzee Wanyama.",
+  { p: P.mwariki, low: lowOf(P.mwariki), size: "50 × 100 ft", text: "Ready-title plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac, past Mzee Wanyama.",
     tiles: [["media/mwariki-aerial.jpg", MWARIKI_ALT], ["media/mwariki-hero.jpg", "Drone view of the Mwariki C plots and the murram roads"], ["media/mwariki-13.jpg", "Mwariki from the air, with homes, fields and hills"], ["media/mwariki-21.jpg", "Homes and fenced plots around Mwariki C"], ["media/mwariki-31.jpg", "Plots at Mwariki C with a yellow field and homes behind"], ["media/mwariki-hero.jpg", "The Mwariki C land from above"]] },
 ];
 
 /* the project reel, second on the homepage (owner's third reference, 15 Dec): the centre card large,
    the others smaller and veiled, a soft glow behind, one card per scroll step. White ground. */
-const shortKsh = (n) => n >= 1e6 ? `Ksh ${(n / 1e6).toFixed(2).replace(/0$/, "")}M` : `Ksh ${Math.round(n / 1000)}K`;
+const shortKsh = (n) => n >= 1e6 ? `Ksh ${(n / 1e6).toFixed(3).replace(/\.?0+$/, "")}M` : `Ksh ${(n / 1000).toFixed(1).replace(/\.0$/, "")}K`;
 const reelPrice = (n) => `<span data-offer>From ${shortKsh(offerPrice(n))}</span><span data-no-offer hidden>From ${shortKsh(n)}</span>`;
 const PORTRAIT = /bahati-(field|sign-road|visit-sign)|photo-1[356]|titles-day-land/;
 const REEL = [
-  { p: P.bahati, low: 1500000, src: "media/bahati-field-2.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
-  { p: P.mwariki, low: 650000, src: "media/mwariki-hero.jpg", pos: "62% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · 50 × 100 ft", alt: "The Mwariki C plots from the air" },
-  { p: P.bahati, low: 1500000, src: "media/bahati-sign-road.jpg", pos: "70% 50%", glow: "#8fb069", meta: "Bahati, Nakuru · Ready titles", alt: "The Bahati Elevated Gardens sign beside the highway" },
-  { p: P.mwariki, low: 650000, src: "media/mwariki-13.jpg", pos: "40% 50%", glow: "#d6b25e", meta: "Next to Lake Nakuru National Park", alt: "Mwariki from the air, with fields and hills" },
-  { p: P.bahati, low: 1500000, src: "media/bahati-field-3.jpg", glow: "#8fb069", meta: "On the Nakuru–Nyahururu Highway", alt: "Buyers walking across the land at Bahati toward the hills" },
-  { p: P.mwariki, low: 650000, src: "media/mwariki-31.jpg", pos: "55% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · Ready titles", alt: "Plots at Mwariki C with homes behind" },
-  { p: P.bahati, low: 1500000, src: "media/bahati-field-1.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Buyers on the open land at Bahati, with a house and hills behind" },
-  { p: P.mwariki, low: 650000, src: "media/mwariki-visit.jpg", pos: "45% 50%", glow: "#d6b25e", meta: "Site visits Monday to Saturday", alt: "Buyers and our team on the land at Mwariki C" },
+  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-field-2.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
+  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-hero.jpg", pos: "62% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · 50 × 100 ft", alt: "The Mwariki C plots from the air" },
+  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-sign-road.jpg", pos: "70% 50%", glow: "#8fb069", meta: "Bahati, Nakuru · Ready titles", alt: "The Bahati Elevated Gardens sign beside the highway" },
+  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-13.jpg", pos: "40% 50%", glow: "#d6b25e", meta: "Next to Lake Nakuru National Park", alt: "Mwariki from the air, with fields and hills" },
+  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-field-3.jpg", glow: "#8fb069", meta: "On the Nakuru–Nyahururu Highway", alt: "Buyers walking across the land at Bahati toward the hills" },
+  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-31.jpg", pos: "55% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · Ready titles", alt: "Plots at Mwariki C with homes behind" },
+  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-field-1.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Buyers on the open land at Bahati, with a house and hills behind" },
+  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-visit.jpg", pos: "45% 50%", glow: "#d6b25e", meta: "Site visits Monday to Saturday", alt: "Buyers and our team on the land at Mwariki C" },
 ];
 const reelSection = `
 <section class="dv-reel" data-dv-reel aria-label="Our projects">
@@ -523,7 +527,7 @@ const PS_BAHATI = [
   { src: "media/bahati-sign-road.jpg", set: "media/bahati-sign-road-sm.jpg 720w, media/bahati-sign-road.jpg 1440w", pos: "50% 58%", alt: "The Bahati Elevated Gardens sign beside the highway, with the Affordable Housing Project behind", place: "Bahati, Nakuru", t1: "Bahati Elevated", t2: "Gardens", text: "Ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project." },
   { src: "media/v-8.5.jpg", alt: "The Affordable Housing Project across the highway from the plots", place: "Across the road", t1: "Opposite affordable", t2: "housing", text: "The Affordable Housing Project is directly across the highway from the plots." },
   { src: "media/photo-14.jpg", set: "media/photo-14-sm.jpg 900w, media/photo-14.jpg 1920w", alt: "Aerial photo of the land outlined in yellow beside the tarmac road", place: "Title deeds", t1: "Ready", t2: "titles", text: "Every plot comes with a ready title. Ask to see the title for your exact plot before you pay anything." },
-  { src: "media/v-15.5.jpg", alt: "The plots and the highway from the air", place: "On the tarmac", t1: "Touching", t2: "the tarmac", text: "The plots touch the highway tarmac, so you can drive right up to yours." },
+  { src: "media/v-15.5.jpg", alt: "The plots and the highway from the air", place: "On the tarmac", t1: "Touching", t2: "the tarmac", text: "The plots on the highway touch the tarmac, so you can drive right up to them." },
   { src: "media/bahati-visit-sign.jpg", set: "media/bahati-visit-sign-sm.jpg 720w, media/bahati-visit-sign.jpg 1080w", pos: "50% 62%", alt: "Our sales team showing a buyer the land at Bahati Elevated Gardens, beside the project sign", place: "Site visits", t1: "Walk it", t2: "with us", text: "Free site visits Monday to Saturday, with free transport from our Nakuru office." },
   { src: "media/bahati-house.jpg", set: "media/bahati-house-sm.jpg 960w, media/bahati-house.jpg 1920w", alt: "A two-storey home on farmland at Bahati, with hills behind", place: "50 × 100 ft", t1: "Room to", t2: "build", text: "Every plot is 50 × 100 ft, with room for a house and a garden." },
 ];
@@ -576,13 +580,13 @@ ${psSlider({ p: P.bahati, slides: PS_BAHATI,
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
     <div class="item"><span class="label">Title deeds</span><strong>Ready titles</strong></div>
     <div class="item"><span class="label">Access</span><strong>On the Nakuru–Nyahururu Highway</strong></div>
-    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${proofPrice(1500000)}</a></strong></div>
+    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${proofPrice(lowOf(P.bahati))}</a></strong></div>
   </div>
 </section>
 <section class="section">
   <div class="wrap" style="display:grid;gap:2.5rem">
     <div class="split">
-      <div style="display:grid;gap:1.25rem" data-reveal><h2>Room to build, right on the tarmac</h2><p>The plots touch the highway tarmac, so you can drive right up to yours. Each one is big enough for a house and a garden.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}</div></div>
+      <div style="display:grid;gap:1.25rem" data-reveal><h2>Room to build, right on the tarmac</h2><p>The plots on the highway touch the tarmac, so you can drive right up to them. Each one is big enough for a house and a garden.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}</div></div>
       <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The price and payment terms, in writing.</span></li></ul><p class="muted">Then do your own official title search before you pay anything.</p></div>
     </div>
   </div>
@@ -648,7 +652,7 @@ page({
     <div style="display:grid;gap:.75rem"><h1>Plots for sale</h1><p class="lead muted">Every plot we sell, with its price. All of them have ready titles, and you can pay cash or in instalments agreed with our sales team.</p></div>
     <form class="filters panel" data-filters action="plots.html" method="get" role="search" aria-label="Filter plots">
       <label class="field"><span>Area</span><select name="area"><option value="">All areas</option><option value="bahati">Bahati</option><option value="mwariki">Mwariki</option></select></label>
-      <label class="field"><span>Budget</span><select name="budget"><option value="">Any budget</option><option value="0-700000">Under Ksh 700,000</option><option value="700000-1000000">Ksh 700,000 to 1M</option><option value="1000000-2000000">Ksh 1M to 2M</option><option value="2000000-">Over Ksh 2M</option></select></label>
+      <label class="field"><span>Budget</span><select name="budget"><option value="">Any budget</option><option value="0-1000000">Under Ksh 1M</option><option value="1000000-1500000">Ksh 1M to 1.5M</option><option value="1500000-2000000">Ksh 1.5M to 2M</option><option value="2000000-">Over Ksh 2M</option></select></label>
       <label class="field"><span>Sort by</span><select name="sort"><option value="">Lowest price first</option><option value="high">Highest price first</option></select></label>
       <div class="filters__acts"><button class="btn" type="submit">${icon("search")}<span>Show plots</span></button><a class="textlink" href="plots.html" data-filters-clear>Clear</a></div>
     </form>
@@ -669,12 +673,12 @@ page({
   body: `
 ${psSlider({ p: P.mwariki, slides: PS_MWARIKI,
   crumbs: `<a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="plots.html">Plots for sale</a><span aria-hidden="true">/</span><span>Mwariki C</span>`,
-  acts: `<a class="btn btn--wa" href="${waTo(P.mwariki, enquireMsg(P.mwariki))}" target="_blank" rel="noopener">${waIcon()}<span>Enquire on WhatsApp</span></a><a class="ps__pill" href="#prices">From ${proofPrice(650000)}</a><a class="ps__pill" href="#film-m">${icon("play")}Watch the film</a>` })}
+  acts: `<a class="btn btn--wa" href="${waTo(P.mwariki, enquireMsg(P.mwariki))}" target="_blank" rel="noopener">${waIcon()}<span>Enquire on WhatsApp</span></a><a class="ps__pill" href="#prices">From ${proofPrice(lowOf(P.mwariki))}</a><a class="ps__pill" href="#film-m">${icon("play")}Watch the film</a>` })}
 <section class="proof" aria-label="Key facts">
   <div class="wrap" data-reveal-stagger>
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
     <div class="item"><span class="label">Title deeds</span><strong>Ready titles</strong></div>
-    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${proofPrice(650000)}</a></strong></div>
+    <div class="item"><span class="label">Cash price</span><strong><a href="#prices">From ${proofPrice(lowOf(P.mwariki))}</a></strong></div>
     <div class="item"><span class="label">Next to</span><strong>Lake Nakuru National Park</strong></div>
   </div>
 </section>
@@ -801,10 +805,10 @@ ${close}`,
 
 writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify({
   bahati: { img: "media/photo-14.jpg", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
-    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["Cash price", "From Ksh 1,500,000. 5% off for cash buyers who pay a deposit by 31 Dec 2026"]],
+    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(1700000)} cash`], ["Further from the highway", `${ksh(1500000)} cash`], ["Christmas offer", "5% off for cash buyers who pay a deposit by 31 Dec 2026"]],
     cta: WA_VISIT, ctaText: "Book a site visit", more: "bahati.html" },
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
-    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots touching the national park", "Ksh 750,000 cash"], ["Plots further from the park", "Ksh 650,000 cash"], ["Christmas offer", "5% off for cash buyers who pay a deposit by 31 Dec 2026"]],
+    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(950000)} cash`], ["Plots further from the park", `${ksh(850000)} cash`], ["Christmas offer", "5% off for cash buyers who pay a deposit by 31 Dec 2026"]],
     cta: "https://wa.me/254710974092?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
     call: "tel:+254710974092", callText: "Call 0710 974 092", more: "mwariki.html" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
