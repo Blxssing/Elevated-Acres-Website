@@ -338,135 +338,198 @@ const SV = [
   ["wallet", "Prices and paying", "Prices are on every listing. Pay cash or in instalments agreed with our sales team, and we confirm the price in writing before you pay anything.", "Hello Elevated Acres, I'd like to ask about prices and paying in instalments."],
   ["landmark", "Title and transfer", "We guide you through the title and transfer process. Do your own official checks too.", "Hello Elevated Acres, I'd like to ask about the title and transfer process for a plot at Bahati."],
 ];
+/* ---------- home, in the owner's reference style (15 Dec): loader, curtain, split headings,
+   framed zig-zag cards, outlined vertical wordmark, project mosaics, a closing panel. */
+const dvBtn = (href, text, cls = "") => `<a class="dv-btn ${cls}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}><span>${text}</span>${icon("ur")}</a>`;
+const dvHead = (cap, a, b, id = "") => `
+  <header class="dv-head"${id ? ` id="${id}"` : ""}>
+    <p class="dv-cap">${cap}</p>
+    <h2 class="dv-split"><span class="dv-split__a" data-dv-l>${a}</span><span class="dv-split__b" data-dv-r>${b}</span></h2>
+    <img class="dv-head__logo" src="media/logo-sm.png" width="485" height="326" alt="" loading="lazy">
+  </header>`;
+const DV_HELP = [
+  ["media/photo-14.jpg", 1808, 1108, "Aerial photo of a Bahati Elevated Gardens plot outlined in yellow beside the tarmac", "Find your plot", "Tell us your budget and what you plan to build. We reply with the plots that fit, with the price for each.", SV[0][3]],
+  ["media/land-people.jpg", 1440, 810, "Buyers walking the open land at Bahati, with hills behind", "Site visits", "Visits run Monday to Saturday, with free transport from our Nakuru office. Living far away? We show you the plot live on a WhatsApp video call.", SV[1][3]],
+  ["media/office-front.jpg", 1440, 1080, "Lydia Arcade on Kenyatta Avenue, Nakuru, home of our office", "Prices and paying", "Pay cash or in instalments agreed with our sales team. We confirm the price in writing before you pay anything.", SV[2][3]],
+  ["media/titles-day-tent.jpg", 1280, 575, "Members seated under a tent on the land at a title handover", "Title and transfer", "Both projects have ready titles. We guide you through the transfer, and you do your own official title search too.", SV[3][3]],
+];
+const DV_ABOUT = [
+  ["media/titles-day-land.jpg", 720, 1280, "Our team and members on the land on title handover day", "2013", "In land since", "Thirteen years of helping families in Nakuru buy land they can walk before they pay."],
+  ["media/office-front.jpg", 1440, 1080, "Lydia Arcade on Kenyatta Avenue, Nakuru", "50+", "Plots sold", "Members who bought with us and now hold their plots."],
+  ["media/titles-day-tent.jpg", 1280, 575, "Members at the title handover event on the land", "CS/28660", "Registered co-operative", "Elevated Acres Housing Co-operative Society, with an office you can walk into: Lydia Arcade, 3rd Floor, Room 306."],
+];
+const DV_PROJ = [
+  { p: P.bahati, low: 1500000, size: "50 × 100 ft", text: "Ready-title plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. The plots touch the tarmac.",
+    tiles: [["media/photo-14.jpg", "Bahati Elevated Gardens from the air, the land outlined in yellow"], ["media/v-27.0.jpg", "The Nakuru–Nyahururu Highway beside the plots"], ["media/v-8.5.jpg", "The Affordable Housing Project across the highway"], ["media/land-people.jpg", "Buyers walking the land at Bahati"], ["media/v-15.5.jpg", "The plots and the highway from the air"], ["media/land-house.jpg", "Open land at Bahati with hills on the horizon"]] },
+  { p: P.mwariki, low: 650000, size: "50 × 100 ft", text: "Ready-title plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac, past Mzee Wanyama.",
+    tiles: [["media/mwariki-aerial.jpg", MWARIKI_ALT], ["media/mwariki-hero.jpg", "Drone view of the Mwariki C plots and the murram roads"], ["media/mwariki-13.jpg", "Mwariki from the air, with homes, fields and hills"], ["media/mwariki-21.jpg", "Homes and fenced plots around Mwariki C"], ["media/mwariki-31.jpg", "Plots at Mwariki C with a yellow field and homes behind"], ["media/mwariki-hero.jpg", "The Mwariki C land from above"]] },
+];
+
+/* the project reel, second on the homepage (owner's third reference, 15 Dec): the centre card large,
+   the others smaller and veiled, a soft glow behind, one card per scroll step. White ground. */
+const shortKsh = (n) => n >= 1e6 ? `Ksh ${(n / 1e6).toFixed(2).replace(/0$/, "")}M` : `Ksh ${Math.round(n / 1000)}K`;
+const reelPrice = (n) => `<span data-offer>From ${shortKsh(offerPrice(n))}</span><span data-no-offer hidden>From ${shortKsh(n)}</span>`;
+const REEL = [
+  { p: P.bahati, low: 1500000, src: "media/photo-13.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Open land at Bahati Elevated Gardens" },
+  { p: P.mwariki, low: 650000, src: "media/mwariki-hero.jpg", pos: "62% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · 50 × 100 ft", alt: "The Mwariki C plots from the air" },
+  { p: P.bahati, low: 1500000, src: "media/photo-15.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · Ready titles", alt: "The open land at Bahati under a blue sky" },
+  { p: P.mwariki, low: 650000, src: "media/mwariki-13.jpg", pos: "40% 50%", glow: "#d6b25e", meta: "Next to Lake Nakuru National Park", alt: "Mwariki from the air, with fields and hills" },
+  { p: P.bahati, low: 1500000, src: "media/photo-16.jpg", glow: "#8fb069", meta: "On the Nakuru–Nyahururu Highway", alt: "The land at Bahati Elevated Gardens" },
+  { p: P.mwariki, low: 650000, src: "media/mwariki-31.jpg", pos: "55% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · Ready titles", alt: "Plots at Mwariki C with homes behind" },
+  { p: P.bahati, low: 1500000, src: "media/photo-13.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Open land at Bahati Elevated Gardens" },
+  { p: P.mwariki, low: 650000, src: "media/mwariki-21.jpg", pos: "50% 50%", glow: "#d6b25e", meta: "2 km off the tarmac", alt: "Homes and fenced plots around Mwariki C" },
+];
+const reelSection = `
+<section class="dv-reel" data-dv-reel aria-label="Our projects">
+  <div class="dv-reel__pin">
+    <div class="wrap dv-reel__head">
+      <p class="dv-cap">Two projects, selling now.<br>Scroll to move through them.</p>
+      <h2 class="dv-reel__h"><span>Plots</span><span>for sale</span></h2>
+    </div>
+    <div class="dv-reel__stage">
+      <span class="dv-reel__glow" data-dv-glow style="--g:${REEL[2].glow}" aria-hidden="true"></span>
+      <ul class="dv-reel__track" data-dv-track>${REEL.map((c, i) => `
+        <li class="dv-rcard" data-dv-rcard style="--glow:${c.glow}">
+          <a href="${c.p.page}" aria-label="${c.p.name}, ${c.meta}. See the project"${i === 2 || i === 3 ? "" : ' tabindex="-1"'}>
+            <img src="${c.src}" alt="${c.alt}" loading="lazy" decoding="async"${c.pos ? ` style="object-position:${c.pos}"` : ""}>
+            <span class="dv-rcard__price">${reelPrice(c.low)}</span>
+            <span class="dv-rcard__txt"><span class="dv-rcard__badge">${c.p.badge}</span><strong>${c.p.name}</strong><span>${c.meta}</span></span>
+            <span class="dv-rcard__veil" aria-hidden="true"></span>
+          </a>
+        </li>`).join("")}
+      </ul>
+    </div>
+  </div>
+</section>`;
+const FROM = ["l", "u", "r", "d", "l", "r"];
 page({
   file: "index.html", title: "Elevated Acres | Your Reputable Land Partners", key: "home", home: true,
   body: `
-<section class="hero" data-hero>
-  <div class="intro" data-intro aria-hidden="true">
-    <div><img class="intro__logo" src="media/logo.png" width="970" height="653" alt=""></div>
+<div class="dv" data-dv>
+<div class="dv-loader" data-dv-loader data-intro aria-hidden="true">
+  <div class="dv-loader__in">
+    <img class="dv-loader__logo" src="media/logo.png" width="970" height="653" alt="">
+    <span class="dv-loader__bar"><i data-dv-bar></i></span>
+    <span class="dv-loader__count" data-dv-count>${[0, 1, 2].map(() => `<span class="dv-digit"><span>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<i>${d}</i>`).join("")}</span></span>`).join("")}</span>
   </div>
-  <div class="hero__media" data-hero-media>
-    <picture><source media="(max-width: 760px)" srcset="media/photo-13.jpg" width="900" height="1600"><img class="hero__photo hero__photo--land" src="media/land-people.jpg" srcset="media/land-people-sm.jpg 960w, media/land-people.jpg 1440w" sizes="100vw" width="1440" height="810" alt="The open land at Bahati Elevated Gardens, with hills on the horizon" fetchpriority="high"></picture>
-    <div class="scrim"></div>
-  </div>
-  <div class="hero__ui" data-hero-ui>
-    <div class="hero__copy">
-      <h1 class="hero__h1">
-        <span class="ln"><span class="hero__pre" data-line>Own your</span></span>
-        <span class="ln"><span class="hero__main" data-line>Piece of Kenya</span></span>
-      </h1>
-      <p class="hero__tagline" data-fade><span>Ready-title plots in Bahati, on the <span style="white-space:nowrap">Nakuru–Nyahururu</span>&nbsp;Highway.</span> <span>Free site visits Monday to Saturday, with free transport from our Nakuru office.</span></p>
-      <div class="btn-row" data-fade>${btn(WA_INQ, "Free inquiry", "", "wa")}<a class="btn btn--glass" href="bahati.html"><span>See the plots</span>${icon("arrow", "arrow")}</a></div>
-      <ul class="hero__perks" data-fade aria-label="Why buy with us">
-        <li><span class="hero__ic">${icon("file")}</span><span>Ready<br>titles</span></li>
-        <li><span class="hero__ic">${icon("grid")}</span><span>50 × 100 ft<br>plots</span></li>
-        <li><span class="hero__ic">${icon("shield")}</span><span>Registered<br>co-operative</span></li>
-      </ul>
+</div>
+<section class="dv-hero" data-dv-hero>
+  <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px)" srcset="media/photo-13.jpg" width="900" height="1600"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" width="1920" height="820" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens" fetchpriority="high"></picture></div>
+  <div class="wrap dv-hero__ui">
+    <ul class="dv-hero__cats" data-dv-fade><li>Ready-title plots</li><li>Bahati · Mwariki C</li><li>Nakuru County</li></ul>
+    <h1 class="dv-hero__mark"><span class="dv-hero__line" data-dv-mark>Elevated</span><span class="dv-hero__line" data-dv-mark>Acres</span><span class="sr-only">: ready-title plots for sale in Nakuru</span></h1>
+    <div class="dv-hero__foot">
+      <p class="dv-hero__sub" data-dv-fade>Ready-title plots<br>you can walk first</p>
+      <span class="dv-script" data-dv-fade>since 2013</span>
     </div>
-    <div class="hero__cardwrap" data-fade><a class="hero__card" href="bahati.html">
-      <img src="media/photo-14-thumb.jpg" alt="Aerial photo of a Bahati Elevated Gardens plot beside the tarmac road" width="600" height="368">
-      <span class="hero__card-txt"><span class="label">Plots for sale</span><strong>Bahati Elevated Gardens</strong><span>Bahati, Nakuru County</span></span>
-      <span class="hero__card-go">${icon("ur")}</span>
-    </a></div>
-  </div>
-  <button class="skip-intro" type="button" data-skip>Skip intro</button>
-</section>
-
-<section class="trustband" aria-label="Why buyers trust us">
-  <div class="wrap" data-reveal-stagger>
-    <div class="trustband__item"><strong>13 years</strong><span>in land, since 2013</span></div>
-    <div class="trustband__item"><strong>50+</strong><span>plots sold</span></div>
-    <div class="trustband__item"><strong>CS/28660</strong><span>registered co-operative society</span></div>
-    <div class="trustband__item"><strong>Ready titles</strong><span>on both projects</span></div>
+    <div data-dv-fade>${dvBtn(WA_INQ, "Free inquiry on WhatsApp")}</div>
   </div>
 </section>
-
-<section class="highlights" data-hl aria-label="Bahati highlights">
-  <svg class="handoff" data-handoff aria-hidden="true"><path d="M0 100 L50 50"/></svg>
-  <div class="wrap hl__stage">
-    <div class="hl__left">
-      <h2 class="eyebrow label">Bahati highlights</h2>
-      <div class="hl__index"><span class="roll"><span data-roll>${HL.map((_, i) => `<span style="display:block">0${i + 1}</span>`).join("")}</span></span><span class="of">/ 05</span></div>
-    </div>
-    <div class="hl__circle">
-      <div class="hl__ring"></div>
-      <div class="hl__disc">${HL.map(([src, t], i) => `<img src="${src}" alt="${t}, Bahati Elevated Gardens" loading="lazy" decoding="async"${i ? ' data-wipe' : ""}>`).join("")}</div>
-      <span class="hl__hand" data-hand></span><span class="hl__dot"></span>
-    </div>
-    <div class="hl__right">
-      <div class="hl__titles">${HL.map(([, t, d], i) => `<div class="t" data-title${i ? ' style="opacity:0"' : ""}><h3>${t}</h3><p class="muted">${d}</p></div>`).join("")}</div>
-      <div class="btn-row hl__cta">${btn(WA_VISIT, "Book a site visit", "", "wa")}<a class="textlink" href="bahati.html">See Bahati Elevated Gardens ${icon("arrow", "arrow")}</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="section finder-sec" id="finder">
-  <div class="wrap split">
-    <div style="display:grid;gap:1.25rem;align-content:start" data-reveal>
-      <h2>Find your plot in three taps</h2>
-      <p>Answer three quick questions. We write the WhatsApp message for you, and our sales team replies fast with the plots that fit.</p>
-      <p class="muted">No account, no forms. Your answers only go to us when you press send.</p>
-    </div>
-    <div class="panel finder" data-finder data-reveal>
-      <fieldset><legend>1. Your budget</legend><div class="opts">${["Under KSh 1M", "KSh 1M to 2M", "Over KSh 2M", "Not sure yet"].map((o, i) => `<label><input type="radio" name="f-budget" value="${o}"${i === 3 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
-      <fieldset><legend>2. When you'd like to buy</legend><div class="opts">${["This month", "In 1 to 3 months", "Just looking"].map((o, i) => `<label><input type="radio" name="f-when" value="${o}"${i === 2 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
-      <fieldset><legend>3. How you'd like to see the land</legend><div class="opts">${["Free site visit", "Video call", "Just the price"].map((o, i) => `<label><input type="radio" name="f-see" value="${o}"${i === 0 ? " checked" : ""}><span>${o}</span></label>`).join("")}</div></fieldset>
-      <a class="btn" data-finder-go href="${wa("Hello Elevated Acres, I'm interested in a plot. I'd like a free site visit.")}" target="_blank" rel="noopener">${waIcon()}<span>Send on WhatsApp</span></a>
-    </div>
-  </div>
-</section>
-
-<section class="section stone" id="film">
+${reelSection}
+<section class="dv-sec" id="help">
   <div class="wrap">
-    <div class="head head--split" data-reveal><h2>See Bahati from the air</h2><p class="muted">31 seconds over the land, the highway and the neighbourhood.</p></div>
-    <div class="film" data-reveal data-src="media/bahati-film.mp4"><img src="media/v-1.5.jpg" srcset="media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w" sizes="(min-width: 1100px) 1100px, 100vw" loading="lazy" decoding="async" alt="Drone view over Bahati Elevated Gardens and the highway"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the film, 31 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Bahati Elevated Gardens</span><strong>The film · 31 s · sound on</strong></div></div>
+    ${dvHead("From your first message<br>to your title deed", "How we", "Help you")}
+    <div class="dv-cards">${DV_HELP.map(([src, w, h, alt, t, d, msg], i) => `
+      <article class="dv-card${i % 2 ? " dv-card--flip" : ""}">
+        <div class="dv-card__media" data-dv-x="${i % 2 ? 1 : -1}"><span class="dv-frame" aria-hidden="true"></span><span class="dv-num" aria-hidden="true">0${i + 1}</span><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></div>
+        <div class="dv-card__txt" data-dv-x="${i % 2 ? -1 : 1}"><h3><span>${t}</span><i class="dv-dash" aria-hidden="true"></i></h3><p>${d}</p><a class="textlink" href="${wa(msg)}" target="_blank" rel="noopener">${waIcon()}Ask on WhatsApp</a></div>
+      </article>`).join("")}
+    </div>
+    <div class="dv-cta">${dvBtn(WA_VISIT, "Book a free site visit")}</div>
   </div>
 </section>
 
-<section class="services section on-dark">
-  <div class="services__bg"><img src="media/v-20.5.jpg" alt="" loading="lazy"></div>
+<section class="dv-sec dv-about">
+  <div class="dv-vert" aria-hidden="true"><span data-dv-vert>Elevated</span></div>
   <div class="wrap">
-    <div class="services__intro" data-reveal>
-      <h2>One team, from your first question to your title</h2>
-      <p>From your first message to the signing, one team answers your questions and walks the land with you.</p>
-      <div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}<a class="btn btn--glass" href="#contact-us"><span>Contact us</span></a></div>
-    </div>
-    <div class="grid9 grid4" data-grid>
-      <span class="cursor-dot" data-cursor>Details</span>
-      ${SV.map(([ic, t], i) => `<button class="cell" type="button" data-sheet-open="sv${i}"><span class="num">0${i + 1}</span><span style="display:grid;gap:.75rem">${icon(ic)}<h3>${t}</h3><span class="tap">Tap for details ${icon("arrow")}</span></span></button>`).join("")}
+    ${dvHead("Learn more<br>about the society", "Who we", "Are")}
+    <div class="dv-stats">${DV_ABOUT.map(([src, w, h, alt, n, l, d], i) => `
+      <article class="dv-stat">
+        <div class="dv-stat__media" data-dv-x="-1"><span class="dv-frame" aria-hidden="true"></span><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></div>
+        <div class="dv-stat__txt" data-dv-x="1"><strong class="dv-stat__n">${n}</strong><h3><span>${l}</span><i class="dv-dash" aria-hidden="true"></i></h3><p>${d}</p></div>
+      </article>`).join("")}
     </div>
   </div>
 </section>
 
-<section class="section explore" id="plots">
+<section class="dv-sec" id="projects">
   <div class="wrap">
-    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">Plots for sale</p><h2>Land you can walk before you buy</h2></div><a class="textlink" href="plots.html">View all plots ${icon("arrow", "arrow")}</a></div>
-    <nav class="areachips" aria-label="Browse by area" data-reveal><a class="chip chip--link is-on" href="plots.html">All areas</a><a class="chip chip--link" href="plots.html?area=bahati">Bahati</a><a class="chip chip--link" href="plots.html?area=mwariki">Mwariki</a></nav>
-    <ul class="ticks" data-reveal>${["Ready titles on every plot", "Registered co-operative, CS/28660", "Site visits Monday to Saturday", "Instalments agreed with our sales team"].map((t) => `<li>${icon("check")}<span>${t}</span></li>`).join("")}</ul>
-    <div class="rail" data-reveal-stagger>${PROJECTS.map((p) => lcard(p)).join("")}${notifyCard}</div>
+    ${dvHead("Land we own<br>and sell ourselves", "Our", "Projects")}
+    ${DV_PROJ.map(({ p, low, size, text, tiles }, i) => `
+    <article class="dv-proj">
+      <div class="dv-mosaic">
+        <div class="dv-proj__head" data-dv-x="1">
+          <div class="dv-proj__copy"><h3>${p.name}</h3><p>${text}</p><a class="textlink" href="${p.page}">See the project ${icon("arrow", "arrow")}</a></div>
+          <dl class="dv-proj__facts"><dt>location</dt><dd>${p.areaLine}</dd><dt>plot size</dt><dd>${size}</dd><dt>cash price from</dt><dd>${proofPrice(low)}</dd></dl>
+          <span class="dv-num" aria-hidden="true">0${i + 1}</span>
+        </div>
+        ${tiles.map(([src, alt], k) => `<figure class="dv-tile dv-tile--${k}" data-dv-tile="${FROM[k]}"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></figure>`).join("")}
+        <span class="dv-frame dv-frame--proj" aria-hidden="true"></span>
+      </div>
+    </article>`).join("")}
   </div>
 </section>
 ${offerSection}
-
-<section class="section stone">
+<section class="dv-sec dv-film" id="film">
   <div class="wrap">
-    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">How buying works</p><h2>From message to signature</h2></div><div class="links-col"><a class="textlink" href="buy-safely.html">How to buy safely ${icon("arrow", "arrow")}</a><a class="textlink" href="abroad.html">Buying from abroad ${icon("arrow", "arrow")}</a></div></div>
-    <div class="steps" data-steps><span class="bar" data-bar></span>
-      ${[["Message us on WhatsApp", "Tell us the area you want and your budget, and we suggest the plots that fit."], ["Visit the land", "Visits run Monday to Saturday. Meet us at our Nakuru office and we drive you to the plot, free."], ["See the beacons", "Check the plot's corners and size on the ground, with the survey plan in hand."], ["Agree and sign", "Settle the price and payment in writing, then follow the title process with the society."]].map(([t, d], i) => `<div class="step" data-reveal><span class="n">${i + 1}</span><h3>${t}</h3><p class="muted">${d}</p></div>`).join("")}
-    </div>
+    ${dvHead("31 seconds over the land,<br>the highway and the neighbours", "See Bahati", "From the air")}
+    <div class="film film--wide" data-src="media/bahati-film.mp4"><img src="media/v-1.5.jpg" srcset="media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w" sizes="(min-width: 1320px) 1240px, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="Drone view over Bahati Elevated Gardens and the highway"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the film, 31 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Bahati Elevated Gardens</span><strong>The film · 31 s · sound on</strong></div></div>
   </div>
 </section>
-<section class="section">
-  <div class="wrap" style="display:grid;gap:2rem">
-    <div class="head head--split" data-reveal style="margin:0"><div style="display:grid;gap:1rem"><p class="eyebrow label">Title handover</p><h2>Our members, on title handover day</h2></div><p class="muted">We gathered our members on the land to hand over their titles. More photos from the day are coming.</p></div>
-    <div class="handover" data-reveal-stagger>
-      <figure class="handover__tall"><img src="media/titles-day-land.jpg" width="720" height="1280" alt="The Elevated Acres team and guests on the land on title handover day, with hills behind" loading="lazy" decoding="async"></figure>
-      <figure class="handover__wide"><img src="media/titles-day-tent.jpg" width="1280" height="575" alt="Members seated under a tent on the land at the title handover event" loading="lazy" decoding="async"></figure>
-    </div>
+<section class="dv-close" data-dv-close>
+  <div class="dv-close__media" data-dv-close-media><img src="media/land-house.jpg" srcset="media/land-house-sm.jpg 960w, media/land-house.jpg 1440w" sizes="100vw" width="1440" height="810" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap dv-close__in">
+    <p class="dv-cap dv-cap--light">Talk to us about<br>your next plot</p>
+    <h2 class="dv-close__h"><span data-dv-in>Own land</span><span data-dv-in>you can</span><span data-dv-in>walk first</span></h2>
+    <a class="dv-close__tel" href="tel:+254705563546" data-dv-in>0705 563 546</a>
+    <div class="dv-close__acts" data-dv-in>${dvBtn(WA_VISIT, "Book a site visit")}<a class="textlink" style="color:#fff" href="tel:+254710974092">${icon("phone")}Mwariki C: 0710 974 092</a></div>
+    <p class="dv-close__note">Elevated Acres Housing Co-operative Society. Site visits Monday to Saturday, 8am to 5pm.</p>
   </div>
 </section>
-${close}`,
+</div>`,
 });
+
+/* ---------- product pages: the full-screen card slider (owner's second reference, 15 Dec).
+   The first card grows into the background; titles in Oswald. Stand-in photos until the owner's arrive. */
+function psSlider({ p, crumbs, slides, acts }) {
+  const img = (s, cls, extra = "") => `<img class="${cls}" src="${s.src}"${s.set ? ` srcset="${s.set}" sizes="100vw"` : ""} alt="${s.alt}"${extra}>`;
+  return `
+<section class="ps" data-ps aria-roledescription="carousel" aria-label="${p.name} in pictures">
+  <div class="ps__bgs">${slides.map((s, i) => img(s, "ps__bg" + (i ? "" : " is-on"), i ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"')).join("")}</div>
+  <div class="ps__scrim"></div>
+  <div class="wrap ps__ui">
+    <nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
+    <div class="ps__copy">
+      <h1 class="ps__name"><i class="ps__dash" aria-hidden="true"></i>${p.name} · ${p.areaLine}</h1>
+      <p class="ps__title" data-ps-title aria-live="polite"><span class="ln"><span>${slides[0].t1}</span></span><span class="ln"><span>${slides[0].t2}</span></span></p>
+      <p class="ps__text" data-ps-text>${slides[0].text}</p>
+      <div class="ps__acts">${acts}</div>
+    </div>
+  </div>
+  <div class="ps__cards" data-ps-cards>${slides.map((s, i) => `<button class="ps__card" type="button" data-ps-go="${i}" aria-label="Show: ${s.t1} ${s.t2}">${img({ ...s, set: s.cardSet || s.set }, "ps__cimg", ' loading="lazy" decoding="async"')}<span class="ps__ctxt"><i class="ps__dash" aria-hidden="true"></i><span class="ps__cplace">${s.place}</span><strong>${s.t1}<br>${s.t2}</strong></span></button>`).join("")}</div>
+  <div class="ps__ctrl">
+    <button class="ps__arrow" type="button" data-ps-prev aria-label="Previous picture">${icon("arrow")}</button>
+    <button class="ps__arrow" type="button" data-ps-next aria-label="Next picture">${icon("arrow")}</button>
+    <span class="ps__bar" aria-hidden="true"><i data-ps-bar></i></span>
+    <span class="ps__num" data-ps-num aria-hidden="true">1</span>
+  </div>
+  <script type="application/json" class="ps__data">${JSON.stringify(slides.map(({ t1, t2, text }) => ({ t1, t2, text })))}</script>
+</section>`;
+}
+const PS_BAHATI = [
+  { src: "media/v-27.0.jpg", set: "media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w", alt: "Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens", place: "Bahati, Nakuru", t1: "Bahati Elevated", t2: "Gardens", text: "Ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project." },
+  { src: "media/v-8.5.jpg", alt: "The Affordable Housing Project across the highway from the plots", place: "Across the road", t1: "Opposite affordable", t2: "housing", text: "The Affordable Housing Project is directly across the highway from the plots." },
+  { src: "media/photo-14.jpg", set: "media/photo-14-sm.jpg 900w, media/photo-14.jpg 1808w", alt: "Aerial photo of the land outlined in yellow beside the tarmac road", place: "Title deeds", t1: "Ready", t2: "titles", text: "Every plot comes with a ready title. Ask to see the title for your exact plot before you pay anything." },
+  { src: "media/v-15.5.jpg", alt: "The plots and the highway from the air", place: "On the tarmac", t1: "Touching", t2: "the tarmac", text: "The plots touch the highway tarmac, so you can drive right up to yours." },
+  { src: "media/land-people.jpg", set: "media/land-people-sm.jpg 960w, media/land-people.jpg 1440w", alt: "Buyers walking the open land at Bahati, with a house and hills behind", place: "Site visits", t1: "Walk it", t2: "with us", text: "Free site visits Monday to Saturday, with free transport from our Nakuru office." },
+];
+const PS_MWARIKI = [
+  { src: "media/mwariki-hero.jpg", set: "media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w", alt: "Drone view of the Mwariki C plots in Nakuru, with new murram roads between them", place: "Mwariki, Nakuru", t1: "Mwariki", t2: "C", text: "Ready-title 50 × 100 ft plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac, past Mzee Wanyama." },
+  { src: "media/mwariki-aerial.jpg", set: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1440w", alt: MWARIKI_ALT, place: "11 acres", t1: "Plots marked", t2: "out", text: "The plots are marked out on the ground. Walk them with our team and see the beacons for yourself." },
+  { src: "media/mwariki-13.jpg", set: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1440w", alt: "Mwariki from the air, with homes, green fields and hills on the horizon", place: "Next door", t1: "Lake Nakuru", t2: "National Park", text: "Some plots touch the national park. Ask us which ones are still free." },
+  { src: "media/mwariki-21.jpg", set: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1440w", alt: "Homes and fenced plots around Mwariki C", place: "Getting there", t1: "2 km off", t2: "the tarmac", text: "Mwariki C is 2 km off the tarmac, past Mzee Wanyama, with homes already built around it." },
+  { src: "media/mwariki-31.jpg", set: "media/mwariki-31-sm.jpg 960w, media/mwariki-31.jpg 1440w", alt: "Plots at Mwariki C with a yellow field and homes behind", place: "Title deeds", t1: "Ready", t2: "titles", text: "Every plot comes with a ready title. Ask to see it before you pay anything." },
+];
 
 /* ---------- projects */
 page({
@@ -500,16 +563,9 @@ ${close}`,
 page({
   file: "bahati.html", title: "Bahati Elevated Gardens | Elevated Acres", key: "bahati", project: P.bahati,
   body: `
-<section class="page-hero" style="min-height:min(86vh,780px)">
-  <div class="page-hero__media"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens"><div class="scrim"></div></div>
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Bahati Elevated Gardens</span></nav>
-    <p class="place-chip" data-reveal>${icon("pin")}Bahati, Nakuru County · Selling now</p>
-    <h1 data-reveal>Bahati Elevated Gardens</h1>
-    <p class="lead" data-reveal>Ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project.</p>
-    <div class="btn-row" data-reveal>${btn(WA_VISIT, "Book a free site visit", "", "wa")}<a class="btn btn--glass" href="tel:+${P.bahati.num}">${icon("phone")}<span>Call ${P.bahati.show}</span></a><a class="textlink" style="color:#fff" href="#prices">See prices</a><a class="textlink" style="color:#fff" href="#film-b">${icon("play")}Watch the film</a></div>
-  </div>
-</section>
+${psSlider({ p: P.bahati, slides: PS_BAHATI,
+  crumbs: `<a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Bahati Elevated Gardens</span>`,
+  acts: `${btn(WA_VISIT, "Book a free site visit", "", "wa")}<a class="ps__pill" href="#prices">See prices</a><a class="ps__pill" href="#film-b">${icon("play")}Watch the film</a>` })}
 <section class="proof" aria-label="Key facts">
   <div class="wrap" data-reveal-stagger>
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
@@ -606,17 +662,9 @@ const MW_VISIT = waTo(P.mwariki, "Hello Elevated Acres, I'd like to book a site 
 page({
   file: "mwariki.html", title: "Mwariki C plots for sale, Nakuru | Elevated Acres", key: "mwariki", project: P.mwariki,
   body: `
-<section class="page-hero" style="min-height:min(86vh,780px)">
-  <div class="page-hero__media"><img src="media/mwariki-hero.jpg" srcset="media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w" sizes="100vw" width="1920" height="818" fetchpriority="high" alt="Drone view of the Mwariki C plots in Nakuru, with new murram roads between them"><div class="scrim"></div></div>
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="plots.html">Plots for sale</a><span aria-hidden="true">/</span><span>Mwariki C</span></nav>
-    <p class="place-chip" data-reveal>${icon("pin")}Mwariki, Nakuru · ${P.mwariki.badge}</p>
-    <h1 data-reveal>Mwariki C</h1>
-    <p class="lead" data-reveal>Ready-title 50 × 100 ft plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac, past Mzee Wanyama.</p>
-    <p class="hero-price" data-reveal><span>Cash price from</span> ${price(650000)}</p>
-    <div class="btn-row" data-reveal><a class="btn btn--wa" href="${waTo(P.mwariki, enquireMsg(P.mwariki))}" target="_blank" rel="noopener">${waIcon()}<span>Enquire on WhatsApp</span></a><a class="btn btn--glass" href="tel:+${P.mwariki.num}">${icon("phone")}<span>Call ${P.mwariki.show}</span></a><a class="textlink" style="color:#fff" href="#film-m">${icon("play")}Watch the film</a></div>
-  </div>
-</section>
+${psSlider({ p: P.mwariki, slides: PS_MWARIKI,
+  crumbs: `<a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="plots.html">Plots for sale</a><span aria-hidden="true">/</span><span>Mwariki C</span>`,
+  acts: `<a class="btn btn--wa" href="${waTo(P.mwariki, enquireMsg(P.mwariki))}" target="_blank" rel="noopener">${waIcon()}<span>Enquire on WhatsApp</span></a><a class="ps__pill" href="#prices">From ${proofPrice(650000)}</a><a class="ps__pill" href="#film-m">${icon("play")}Watch the film</a>` })}
 <section class="proof" aria-label="Key facts">
   <div class="wrap" data-reveal-stagger>
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>

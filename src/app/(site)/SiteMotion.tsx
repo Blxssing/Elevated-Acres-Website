@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { sheets } from "./pages.generated";
 import { initSite } from "./site-motion";
+import { initDevun } from "./dv-motion";
 
 // Starts the approved motion layer once per page load. Pages are plain links (full loads, with
 // the cross-document fade), so there is nothing to tear down between routes.
@@ -18,6 +19,7 @@ export function SiteMotion() {
     Object.assign(w, { gsap, ScrollTrigger, Lenis, EA_SHEETS: sheets });
     try {
       initSite();
+      initDevun();
     } catch (err) {
       // If the motion layer fails, show the page as it is: every section visible, scroll unlocked.
       console.error(err);
@@ -25,7 +27,7 @@ export function SiteMotion() {
       root.classList.remove("js");
       root.style.overflow = "";
       document.querySelectorAll<HTMLElement>("[data-intro]").forEach((el) => (el.style.visibility = "hidden"));
-      gsap.set("[data-hero-media], [data-line], [data-fade], header", { clearProps: "all" });
+      gsap.set("[data-hero-media], [data-line], [data-fade], [data-dv-mark], [data-dv-fade], header", { clearProps: "all" });
     }
   }, []);
   return null;

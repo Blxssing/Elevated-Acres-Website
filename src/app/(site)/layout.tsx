@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Allura, Inter, Inter_Tight, Oswald, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
 import { SiteMotion } from "./SiteMotion";
 import "lenis/dist/lenis.css";
@@ -10,6 +10,11 @@ import "./site.css";
 // stylesheets never meet; moving between the two is a full page load. Type: Playfair Display
 // (headings, 500/600) and Inter (body, 400/500/600), self-hosted by next/font.
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], display: "swap", variable: "--font-playfair" });
+// Owner's references (15 Dec): a Helvetica-style grotesk and a script on the homepage,
+// Oswald on the product pages' slider.
+const interTight = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500"], display: "swap", variable: "--font-grotesk" });
+const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600", "700"], display: "swap", variable: "--font-oswald" });
+const allura = Allura({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-script" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-inter" });
 
 const siteUrl =
@@ -76,7 +81,7 @@ export const viewport: Viewport = { themeColor: "#ffffff", width: "device-width"
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-KE" suppressHydrationWarning className={`${playfair.variable} ${inter.variable}`}>
+    <html lang="en-KE" suppressHydrationWarning className={`${playfair.variable} ${inter.variable} ${interTight.variable} ${oswald.variable} ${allura.variable}`}>
       <head>
         {/* reveals and the opening only hide content once JavaScript is known to run */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eaInit)document.documentElement.classList.remove('js')},3000)" }} />

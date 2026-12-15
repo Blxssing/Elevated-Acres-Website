@@ -66,7 +66,7 @@ export function initSite() {
   ea.revealAll = () => targets.forEach((t) => t.classList.add("is-in"));
 
   /* ---------- floating WhatsApp: hidden over the first screen, where the header button already shows */
-  const fab = q(".wa-fab"), top = q("[data-hero], .page-hero");
+  const fab = q(".wa-fab"), top = q("[data-hero], .page-hero, .dv-hero, .ps");
   if (fab && top && "IntersectionObserver" in window) {
     document.documentElement.classList.add("fab-wait");
     new IntersectionObserver(([e]) => document.documentElement.classList.toggle("past-top", !e.isIntersecting), { rootMargin: "0px 0px -40% 0px" }).observe(top);
