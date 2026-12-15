@@ -114,6 +114,7 @@ export function initSite() {
       (d.facts ? `<dl class="facts">${d.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "") +
       (d.text ? `<p>${esc(d.text)}</p>` : "") +
       `<div class="btn-row"><a class="btn" href="${d.cta}" target="_blank" rel="noopener"><span>${esc(d.ctaText)}</span></a>` +
+      (d.call ? `<a class="btn btn--ghost" href="${d.call}"><span>${esc(d.callText)}</span></a>` : "") +
       (d.more ? `<a class="btn btn--ghost" href="${d.more}"><span>See the project</span></a>` : "") + `</div></div>`;
   }
   function open(key, from) {

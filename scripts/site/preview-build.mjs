@@ -163,6 +163,17 @@ const bahatiCard = `
     <div class="pcard__price"><span class="muted">Price</span><strong>Ask on WhatsApp</strong></div>
   </div>
 </button>`;
+const MWARIKI_ALT = "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road";
+const mwarikiCard = `
+<button class="pcard" type="button" data-sheet-open="mwariki">
+  <div class="pcard__photo"><picture><source type="image/webp" srcset="media/mwariki-c-480.webp 480w, media/mwariki-c-720.webp 720w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 360px"><img src="media/mwariki-c-480.jpg" srcset="media/mwariki-c-480.jpg 480w, media/mwariki-c-720.jpg 720w" sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 360px" width="720" height="404" style="object-position:35% 50%" alt="${MWARIKI_ALT}" loading="lazy" decoding="async"></picture><span class="pcard__tag">Selling now</span><span class="pcard__go">${icon("ur")}</span></div>
+  <div class="pcard__body">
+    <p class="label muted">Mwariki C · Nakuru</p>
+    <h3>Mwariki C</h3>
+    <div class="pcard__meta"><span class="chip">11 acres</span><span class="chip">2 km off the tarmac</span><span class="chip">Next to the national park</span></div>
+    <div class="pcard__price"><span class="muted">Price</span><strong>From Ksh 650,000</strong></div>
+  </div>
+</button>`;
 const notifyCard = `
 <a class="pcard" href="${wa("Hello Elevated Acres, please tell me first when your next project opens.")}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--night);color:#fff">
   <div class="pcard__body" style="height:100%;align-content:end;padding:2rem">
@@ -297,7 +308,7 @@ page({
 <section class="section">
   <div class="wrap">
     <div class="head head--split" data-reveal><h2>Land you can walk before you buy</h2><a class="textlink" href="projects.html">All projects ${icon("arrow", "arrow")}</a></div>
-    <div class="cards cards--lead" data-reveal-stagger>${bahatiCard}${notifyCard}</div>
+    <div class="cards" data-reveal-stagger>${bahatiCard}${mwarikiCard}${notifyCard}</div>
   </div>
 </section>
 
@@ -326,8 +337,8 @@ page({
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">Selling now</p><h2>One project, open for visits</h2></div><p class="muted">Tap a card for the details.</p></div>
-    <div class="cards cards--lead" data-reveal-stagger>${bahatiCard}${notifyCard}</div>
+    <div class="head head--split" data-reveal><div style="display:grid;gap:1rem"><p class="eyebrow label">Selling now</p><h2>Two projects in Nakuru</h2></div><p class="muted">Tap a card for the details.</p></div>
+    <div class="cards" data-reveal-stagger>${bahatiCard}${mwarikiCard}${notifyCard}</div>
   </div>
 </section>
 <section class="section stone">
@@ -499,6 +510,10 @@ writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify
   bahati: { img: "media/photo-14.jpg", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
     facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["Price", "Ask on WhatsApp"]],
     cta: WA_VISIT, ctaText: "Book a site visit", more: "bahati.html" },
+  mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
+    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots touching the national park", "Ksh 750,000"], ["Plots further from the park", "Ksh 650,000"]],
+    cta: wa("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
+    call: "tel:+254710974092", callText: "Call 0710 974 092" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
 }) + ";\n");
 console.log("built");
