@@ -18,7 +18,7 @@ const jsonLd = pageJsonLd({
   place: {
     name: "Bahati Elevated Gardens",
     locality: "Bahati",
-    description: "Ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. The plots touch the tarmac.",
+    description: "Ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. The plots on the highway touch the tarmac.",
     images: ["/v2/media/photo-14.jpg", "/v2/media/bahati-sign-road.jpg"],
   },
 });
