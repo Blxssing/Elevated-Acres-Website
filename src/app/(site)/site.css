@@ -891,7 +891,9 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 .dv-card, .dv-stat { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
 .dv-card--flip .dv-card__media { order: 2; }
 .dv-card__media, .dv-stat__media { position: relative; margin: 26px 26px 0 0; }
-.dv-card__media img, .dv-stat__media img { position: relative; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.dv-card__media img, .dv-stat__media img { position: relative; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+/* tall phone photos get a taller frame so less of them is cut away */
+.dv-card__media--tall img, .dv-stat__media--tall img { aspect-ratio: 4 / 5; object-position: 50% 62%; }
 .dv-frame { position: absolute; inset: -26px -26px 26px 26px; border: 1px solid var(--dv-hair); pointer-events: none; }
 .dv-num { position: absolute; top: -.62em; right: -26px; z-index: 1; font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1; font-weight: 300; color: #fff; -webkit-text-stroke: 1px rgb(20 20 20 / .4); letter-spacing: -.02em; transform: translateX(-.25em); }
 .dv-card__txt, .dv-stat__txt { display: grid; gap: 1rem; max-width: 30rem; }
@@ -907,6 +909,7 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
   font-size: clamp(3.5rem, 9vw, 8rem); line-height: 1; font-weight: 300; text-transform: uppercase; letter-spacing: .12em; color: transparent; -webkit-text-stroke: 1px rgb(20 20 20 / .3); }
 .dv-about .dv-stats { padding-left: clamp(2.5rem, 8vw, 7rem); }
 .dv-stat__media img { aspect-ratio: 16 / 10; }
+.dv-stat__media--tall img { aspect-ratio: 4 / 5; object-position: 50% 55%; }
 .dv-stat__n { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 300; line-height: 1; letter-spacing: -.04em; }
 
 /* projects: a header row and a mosaic of photos that assembles as you scroll */

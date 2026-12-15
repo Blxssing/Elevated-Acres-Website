@@ -431,7 +431,7 @@ ${reelSection}
     ${dvHead("From your first message<br>to your title deed", "How we", "Help you")}
     <div class="dv-cards">${DV_HELP.map(([src, w, h, alt, t, d, msg], i) => `
       <article class="dv-card${i % 2 ? " dv-card--flip" : ""}">
-        <div class="dv-card__media" data-dv-x="${i % 2 ? 1 : -1}"><span class="dv-frame" aria-hidden="true"></span><span class="dv-num" aria-hidden="true">0${i + 1}</span><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></div>
+        <div class="dv-card__media${h > w ? " dv-card__media--tall" : ""}" data-dv-x="${i % 2 ? 1 : -1}"><span class="dv-frame" aria-hidden="true"></span><span class="dv-num" aria-hidden="true">0${i + 1}</span><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></div>
         <div class="dv-card__txt" data-dv-x="${i % 2 ? -1 : 1}"><h3><span>${t}</span><i class="dv-dash" aria-hidden="true"></i></h3><p>${d}</p><a class="textlink" href="${wa(msg)}" target="_blank" rel="noopener">${waIcon()}Ask on WhatsApp</a></div>
       </article>`).join("")}
     </div>
@@ -445,7 +445,7 @@ ${reelSection}
     ${dvHead("Learn more<br>about the society", "Who we", "Are")}
     <div class="dv-stats">${DV_ABOUT.map(([src, w, h, alt, n, l, d], i) => `
       <article class="dv-stat">
-        <div class="dv-stat__media" data-dv-x="-1"><span class="dv-frame" aria-hidden="true"></span><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></div>
+        <div class="dv-stat__media${h > w ? " dv-stat__media--tall" : ""}" data-dv-x="-1"><span class="dv-frame" aria-hidden="true"></span><img src="${src}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"></div>
         <div class="dv-stat__txt" data-dv-x="1"><strong class="dv-stat__n">${n}</strong><h3><span>${l}</span><i class="dv-dash" aria-hidden="true"></i></h3><p>${d}</p></div>
       </article>`).join("")}
     </div>
