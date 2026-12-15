@@ -369,6 +369,7 @@ const DV_PROJ = [
    the others smaller and veiled, a soft glow behind, one card per scroll step. White ground. */
 const shortKsh = (n) => n >= 1e6 ? `Ksh ${(n / 1e6).toFixed(2).replace(/0$/, "")}M` : `Ksh ${Math.round(n / 1000)}K`;
 const reelPrice = (n) => `<span data-offer>From ${shortKsh(offerPrice(n))}</span><span data-no-offer hidden>From ${shortKsh(n)}</span>`;
+const PORTRAIT = /bahati-(field|sign-road|visit-sign)|photo-1[356]|titles-day-land/;
 const REEL = [
   { p: P.bahati, low: 1500000, src: "media/bahati-field-2.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
   { p: P.mwariki, low: 650000, src: "media/mwariki-hero.jpg", pos: "62% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · 50 × 100 ft", alt: "The Mwariki C plots from the air" },
@@ -389,9 +390,9 @@ const reelSection = `
     <div class="dv-reel__stage">
       <span class="dv-reel__glow" data-dv-glow style="--g:${REEL[2].glow}" aria-hidden="true"></span>
       <ul class="dv-reel__track" data-dv-track>${REEL.map((c, i) => `
-        <li class="dv-rcard" data-dv-rcard style="--glow:${c.glow}">
-          <a href="${c.p.page}" aria-label="${c.p.name}, ${c.meta}. See the project"${i === 2 || i === 3 ? "" : ' tabindex="-1"'}>
-            <img src="${c.src}" alt="${c.alt}" loading="lazy" decoding="async"${c.pos ? ` style="object-position:${c.pos}"` : ""}>
+        <li class="dv-rcard${PORTRAIT.test(c.src) ? "" : " dv-rcard--l"}" data-dv-rcard style="--glow:${c.glow}">
+          <a href="${c.p.page}" aria-label="${c.p.name}, ${c.meta}. See the project"${i === 2 || i === 3 ? "" : ' tabindex="-1"'}${PORTRAIT.test(c.src) ? "" : ` style="background-image:url(${c.src.replace(/\.jpg$/, "-blur.jpg")})"`}>
+            <img src="${c.src}" alt="${c.alt}" loading="lazy" decoding="async"${c.pos && PORTRAIT.test(c.src) ? ` style="object-position:${c.pos}"` : ""}>
             <span class="dv-rcard__price">${reelPrice(c.low)}</span>
             <span class="dv-rcard__txt"><span class="dv-rcard__badge">${c.p.badge}</span><strong>${c.p.name}</strong><span>${c.meta}</span></span>
             <span class="dv-rcard__veil" aria-hidden="true"></span>
@@ -491,7 +492,6 @@ ${offerSection}
 
 /* ---------- product pages: the full-screen card slider (owner's second reference, 15 Dec).
    The first card grows into the background; titles in Oswald. Stand-in photos until the owner's arrive. */
-const PORTRAIT = /bahati-(field|sign-road|visit-sign)|photo-1[356]|titles-day-land/;
 function psSlider({ p, crumbs, slides, acts }) {
   const img = (s, cls, extra = "") => `<img class="${cls}" src="${s.src}"${s.set ? ` srcset="${s.set}" sizes="100vw"` : ""} alt="${s.alt}"${s.pos ? ` style="object-position:${s.pos}"` : ""}${extra}>`;
   // full-screen picture: shown whole (not cropped in) when its shape differs from the screen, over a blurred copy of itself
