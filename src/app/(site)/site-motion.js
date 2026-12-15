@@ -81,9 +81,72 @@ export function initSite() {
       const ask = see === "Free site visit" ? "I'd like a free site visit. The day that suits me is: "
         : see === "Video call" ? "I'd like a video-call visit. My time zone is: " : "Please tell me the current price.";
       go.href = "https://wa.me/254705563546?text=" + encodeURIComponent(
-        `Hello Elevated Acres, I'm interested in a plot at Bahati Elevated Gardens.\nBudget: ${val("f-budget")}\nWhen: ${val("f-when")}\n${ask}`);
+        `Hello Elevated Acres, I'm interested in a plot.\nBudget: ${val("f-budget")}\nWhen: ${val("f-when")}\n${ask}`);
     };
     f.addEventListener("change", update); update();
+  });
+
+  /* ---------- Christmas offer: shown until the end of 31 Dec 2026 (Nairobi time), then the usual prices come back */
+  const OFFER_ON = Date.now() < Date.parse("2026-12-31T23:59:59+03:00");
+  if (!OFFER_ON) {
+    qa("[data-offer]").forEach((el) => (el.hidden = true));
+    qa("[data-no-offer]").forEach((el) => (el.hidden = false));
+    document.documentElement.classList.add("offer-over");
+  }
+
+  /* ---------- plot search: filters read from the address, so a filtered list can be shared */
+  qa("[data-filters]").forEach((form) => {
+    const list = q("[data-results]"), count = q("[data-count]"), empty = q("[data-empty]");
+    if (!list) return;
+    const cards = qa("[data-plot]", list);
+    const params = new URLSearchParams(location.search);
+    ["area", "budget", "sort"].forEach((n) => { const el = form.elements[n]; if (el && params.has(n)) el.value = params.get(n); });
+    const apply = () => {
+      const area = form.elements.area.value, budget = form.elements.budget.value, sort = form.elements.sort.value;
+      const [lo, hi] = budget ? budget.split("-").map((v) => (v ? Number(v) : NaN)) : [NaN, NaN];
+      const cost = (c) => Number(OFFER_ON ? c.dataset.price : c.dataset.priceFull);
+      let shown = 0;
+      cards.forEach((c) => {
+        const v = cost(c);
+        const ok = (!area || c.dataset.area === area) && (isNaN(lo) || v >= lo) && (isNaN(hi) || v < hi);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      cards.slice().sort((a, b) => (sort === "high" ? cost(b) - cost(a) : cost(a) - cost(b))).forEach((c) => list.appendChild(c));
+      if (count) count.textContent = shown === 1 ? "1 plot" : shown + " plots";
+      if (empty) empty.hidden = shown > 0;
+      list.hidden = shown === 0;
+    };
+    form.addEventListener("change", () => {
+      apply();
+      const p = new URLSearchParams();
+      ["area", "budget", "sort"].forEach((n) => form.elements[n].value && p.set(n, form.elements[n].value));
+      history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p : ""));
+    });
+    form.addEventListener("submit", (e) => { e.preventDefault(); form.dispatchEvent(new Event("change")); list.scrollIntoView({ behavior: RM ? "auto" : "smooth", block: "start" }); });
+    apply();
+  });
+
+  /* ---------- enquiry form: the answers become a WhatsApp or SMS message to that project's sales number */
+  qa("[data-enquiry]").forEach((f) => {
+    const num = f.dataset.num, project = f.dataset.project;
+    const wa = q("[data-send-wa]", f), sms = q("[data-send-sms]", f);
+    const val = (n) => { const el = f.elements[n]; if (!el) return ""; return (el.value || "").trim(); };
+    const update = () => {
+      const lines = [`Hello Elevated Acres, I'm interested in ${project}.`];
+      if (val("name")) lines.push("Name: " + val("name"));
+      lines.push("Plot: " + val("plot"));
+      lines.push("Paying: " + val("pay") + (val("pay") === "Cash" && OFFER_ON ? " (Christmas offer, 5% off)" : ""));
+      lines.push("Buying: " + val("when"));
+      if (val("day")) lines.push("Site visit: " + val("day"));
+      if (val("live")) lines.push("I live: " + val("live"));
+      lines.push("Please share more details.");
+      const msg = lines.join("\n");
+      if (wa) wa.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+      if (sms) sms.href = "sms:+" + num + "?body=" + encodeURIComponent(msg);
+    };
+    f.addEventListener("input", update); f.addEventListener("change", update);
+    f.addEventListener("submit", (e) => { e.preventDefault(); update(); wa && wa.click(); });
+    update();
   });
 
   /* ---------- tabs with a sliding pill */
@@ -164,10 +227,43 @@ export function initSite() {
   /* ---------- film: play in place */
   qa(".film__play").forEach((b) => b.addEventListener("click", () => {
     const film = b.closest(".film"), v = document.createElement("video");
-    Object.assign(v, { src: "/v2/media/hero.mp4", controls: true, autoplay: true, playsInline: true });
-    v.style.cssText = "width:100%;height:100%;object-fit:cover";
+    Object.assign(v, { src: film.dataset.src || "/v2/media/hero.mp4", controls: true, autoplay: true, playsInline: true });
+    v.style.cssText = "width:100%;height:100%;object-fit:" + (film.classList.contains("film--wide") ? "contain" : "cover");
     film.replaceChildren(v);
   }));
+
+  /* ---------- project gallery: full-screen photo viewer */
+  qa("[data-mg]").forEach((mg) => {
+    const dlg = q(".lb", mg), img = q(".lb__fig img", dlg), cap = q(".lb__cap", dlg);
+    let items = [];
+    try { items = JSON.parse(q(".lb__data", dlg).textContent); } catch { return; }
+    let i = 0, opener = null;
+    const show = (n) => {
+      i = (n + items.length) % items.length;
+      img.src = items[i].src; img.alt = items[i].alt;
+      cap.textContent = `${i + 1} / ${items.length} · ${items[i].alt}`;
+    };
+    qa("[data-lb]", mg).forEach((t) => t.addEventListener("click", () => {
+      opener = t; show(+t.dataset.lb); dlg.showModal();
+      if (lenis) lenis.stop();
+    }));
+    q(".lb__close", dlg).addEventListener("click", () => dlg.close());
+    q(".lb__prev", dlg).addEventListener("click", () => show(i - 1));
+    q(".lb__next", dlg).addEventListener("click", () => show(i + 1));
+    dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show(i + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(i - 1); }
+    });
+    let x0 = null;
+    dlg.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+    });
+    dlg.addEventListener("close", () => { if (lenis) lenis.start(); if (opener) opener.focus(); });
+  });
 
   /* ---------- home: opening, hero, highlights, steps */
   const hero = q("[data-hero]");
