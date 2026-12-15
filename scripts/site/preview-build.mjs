@@ -83,7 +83,7 @@ const PROJECTS = [P.bahati, P.mwariki];
 const lowOf = (p) => Math.min(...p.plots.map((x) => x.price));
 const waTo = (p, msg) => `https://wa.me/${p.num}?text=` + encodeURIComponent(msg);
 const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
-const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + plot.label.toLowerCase() + " at " : ""}${p.name}. Please share more details.`;
+const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + (plot.label.charAt(0).toLowerCase() + plot.label.slice(1)) + " at " : ""}${p.name}. Please share more details.`;
 // The price with the offer applied and the old price crossed out; after the offer, the plain price.
 /* a "From" price for the key-facts strip: the offer price with the usual one crossed out, until the offer ends */
 const proofPrice = (n) => ksh(n);
