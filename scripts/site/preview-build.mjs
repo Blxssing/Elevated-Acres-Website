@@ -419,7 +419,7 @@ page({
 <section class="section stone" id="film">
   <div class="wrap">
     <div class="head head--split" data-reveal><h2>See Bahati from the air</h2><p class="muted">31 seconds over the land, the highway and the neighbourhood.</p></div>
-    <div class="film" data-reveal><img src="media/v-1.5.jpg" srcset="media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w" sizes="(min-width: 1100px) 1100px, 100vw" loading="lazy" decoding="async" alt="Drone view over Bahati Elevated Gardens and the highway"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the film, 31 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Bahati Elevated Gardens</span><strong>The film · 31 s · sound on</strong></div></div>
+    <div class="film" data-reveal data-src="media/bahati-film.mp4"><img src="media/v-1.5.jpg" srcset="media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w" sizes="(min-width: 1100px) 1100px, 100vw" loading="lazy" decoding="async" alt="Drone view over Bahati Elevated Gardens and the highway"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the film, 31 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Bahati Elevated Gardens</span><strong>The film · 31 s · sound on</strong></div></div>
   </div>
 </section>
 
@@ -527,18 +527,16 @@ page({
   </div>
 </section>
 ${buySection(P.bahati)}
-<section class="section stone" id="film-b">
-  <div class="wrap" style="display:grid;gap:2rem">
-    <div class="head" data-reveal style="margin:0"><h2>The land, from the air and on foot</h2></div>
-    <div class="gallery" data-reveal-stagger>
-      <figure class="g-aerial"><img src="media/photo-14.jpg" alt="Aerial view of the land outlined in yellow beside the tarmac road" loading="lazy" decoding="async"></figure>
-      <figure class="g-road"><img src="media/v-8.5.jpg" alt="The Affordable Housing Project across the highway" loading="lazy" decoding="async"></figure>
-      <figure class="g-wide"><img src="media/land-people.jpg" srcset="media/land-people-sm.jpg 960w, media/land-people.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" width="1440" height="810" alt="People walking the open land at Bahati, with a house and hills behind" loading="lazy" decoding="async"></figure>
-      <figure class="g-wide"><img src="media/land-house.jpg" srcset="media/land-house-sm.jpg 960w, media/land-house.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" width="1440" height="810" alt="Open land at Bahati under a blue sky, with a house and hills on the horizon" loading="lazy" decoding="async"></figure>
-      <figure class="g-wide"><img src="media/land-block.jpg" srcset="media/land-block-sm.jpg 960w, media/land-block.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" width="1440" height="810" alt="Green grass at Bahati with a block building and hills behind" loading="lazy" decoding="async"></figure>
-    </div>
-  </div>
-</section>
+${mediaGallery({
+  id: "film-b", title: "See Bahati Elevated Gardens from the air", sub: "Drone footage and photos of the plots, the highway and the land on foot.",
+  film: { src: "media/bahati-film.mp4", poster: "media/v-1.5.jpg", posterSet: "media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w", alt: "Drone view over Bahati Elevated Gardens and the highway", name: "Bahati Elevated Gardens", secs: 31 },
+  photos: [
+    { src: "media/photo-14.jpg", srcset: "media/photo-14-sm.jpg 900w, media/photo-14.jpg 1808w", full: "media/photo-14.jpg", w: 1808, h: 1108, alt: "Aerial view of the land outlined in yellow beside the tarmac road" },
+    { src: "media/land-people.jpg", srcset: "media/land-people-sm.jpg 960w, media/land-people.jpg 1440w", full: "media/land-people.jpg", w: 1440, h: 810, alt: "People walking the open land at Bahati, with a house and hills behind" },
+    { src: "media/land-house.jpg", srcset: "media/land-house-sm.jpg 960w, media/land-house.jpg 1440w", full: "media/land-house.jpg", w: 1440, h: 810, alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
+    { src: "media/land-block.jpg", srcset: "media/land-block-sm.jpg 960w, media/land-block.jpg 1440w", full: "media/land-block.jpg", w: 1440, h: 810, alt: "Green grass at Bahati with a block building and hills behind" },
+  ],
+})}
 <section class="section" id="visit">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk the plots with us</h2><p>Visits run Monday to Saturday, and transport from our Nakuru office is free. Tell us the day that suits you on WhatsApp. Living far away? We can show you the land on a video call.</p><div class="btn-row">${btn(WA_VISIT, "Book a site visit", "", "wa")}${btn(wa("Hello Elevated Acres, I'd like a video-call visit of Bahati Elevated Gardens."), "Video-call visit", "btn--ghost", "")}</div></div>
