@@ -477,7 +477,7 @@ ${offerSection}
   </div>
 </section>
 <section class="dv-close" data-dv-close>
-  <div class="dv-close__media" data-dv-close-media><img src="media/land-house.jpg" srcset="media/land-house-sm.jpg 960w, media/land-house.jpg 1440w" sizes="100vw" width="1440" height="810" alt="" loading="lazy" decoding="async"></div>
+  <div class="dv-close__media" data-dv-close-media><img src="media/land-house.jpg" srcset="media/land-house-sm.jpg 960w, media/land-house.jpg 1920w" sizes="100vw" width="1440" height="810" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap dv-close__in">
     <p class="dv-cap dv-cap--light">Talk to us about<br>your next plot</p>
     <h2 class="dv-close__h"><span data-dv-in>Own land</span><span data-dv-in>you can</span><span data-dv-in>walk first</span></h2>
@@ -491,11 +491,14 @@ ${offerSection}
 
 /* ---------- product pages: the full-screen card slider (owner's second reference, 15 Dec).
    The first card grows into the background; titles in Oswald. Stand-in photos until the owner's arrive. */
+const PORTRAIT = /bahati-(field|sign-road|visit-sign)|photo-1[356]|titles-day-land/;
 function psSlider({ p, crumbs, slides, acts }) {
   const img = (s, cls, extra = "") => `<img class="${cls}" src="${s.src}"${s.set ? ` srcset="${s.set}" sizes="100vw"` : ""} alt="${s.alt}"${s.pos ? ` style="object-position:${s.pos}"` : ""}${extra}>`;
+  // full-screen picture: shown whole (not cropped in) when its shape differs from the screen, over a blurred copy of itself
+  const bg = (s, i) => `<div class="ps__bg ps__bg--${PORTRAIT.test(s.src) ? "p" : "l"}${i ? "" : " is-on"}" style="background-image:url(${s.src.replace(/\.jpg$/, "-blur.jpg")})${s.pos ? `;--pos:${s.pos}` : ""}"><img src="${s.src}"${s.set ? ` srcset="${s.set}" sizes="100vw"` : ""} alt="${s.alt}"${i ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"'}></div>`;
   return `
 <section class="ps" data-ps aria-roledescription="carousel" aria-label="${p.name} in pictures">
-  <div class="ps__bgs">${slides.map((s, i) => img(s, "ps__bg" + (i ? "" : " is-on"), i ? ' loading="lazy" decoding="async"' : ' fetchpriority="high"')).join("")}</div>
+  <div class="ps__bgs">${slides.map(bg).join("")}</div>
   <div class="ps__scrim"></div>
   <div class="wrap ps__ui">
     <nav class="crumbs" aria-label="Breadcrumb">${crumbs}</nav>
@@ -519,17 +522,17 @@ function psSlider({ p, crumbs, slides, acts }) {
 const PS_BAHATI = [
   { src: "media/bahati-sign-road.jpg", set: "media/bahati-sign-road-sm.jpg 720w, media/bahati-sign-road.jpg 1440w", pos: "50% 58%", alt: "The Bahati Elevated Gardens sign beside the highway, with the Affordable Housing Project behind", place: "Bahati, Nakuru", t1: "Bahati Elevated", t2: "Gardens", text: "Ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project." },
   { src: "media/v-8.5.jpg", alt: "The Affordable Housing Project across the highway from the plots", place: "Across the road", t1: "Opposite affordable", t2: "housing", text: "The Affordable Housing Project is directly across the highway from the plots." },
-  { src: "media/photo-14.jpg", set: "media/photo-14-sm.jpg 900w, media/photo-14.jpg 1808w", alt: "Aerial photo of the land outlined in yellow beside the tarmac road", place: "Title deeds", t1: "Ready", t2: "titles", text: "Every plot comes with a ready title. Ask to see the title for your exact plot before you pay anything." },
+  { src: "media/photo-14.jpg", set: "media/photo-14-sm.jpg 900w, media/photo-14.jpg 1920w", alt: "Aerial photo of the land outlined in yellow beside the tarmac road", place: "Title deeds", t1: "Ready", t2: "titles", text: "Every plot comes with a ready title. Ask to see the title for your exact plot before you pay anything." },
   { src: "media/v-15.5.jpg", alt: "The plots and the highway from the air", place: "On the tarmac", t1: "Touching", t2: "the tarmac", text: "The plots touch the highway tarmac, so you can drive right up to yours." },
   { src: "media/bahati-visit-sign.jpg", set: "media/bahati-visit-sign-sm.jpg 720w, media/bahati-visit-sign.jpg 1080w", pos: "50% 62%", alt: "Our sales team showing a buyer the land at Bahati Elevated Gardens, beside the project sign", place: "Site visits", t1: "Walk it", t2: "with us", text: "Free site visits Monday to Saturday, with free transport from our Nakuru office." },
   { src: "media/bahati-house.jpg", set: "media/bahati-house-sm.jpg 960w, media/bahati-house.jpg 1920w", alt: "A two-storey home on farmland at Bahati, with hills behind", place: "50 × 100 ft", t1: "Room to", t2: "build", text: "Every plot is 50 × 100 ft, with room for a house and a garden." },
 ];
 const PS_MWARIKI = [
   { src: "media/mwariki-hero.jpg", set: "media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w", alt: "Drone view of the Mwariki C plots in Nakuru, with new murram roads between them", place: "Mwariki, Nakuru", t1: "Mwariki", t2: "C", text: "Ready-title 50 × 100 ft plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac, past Mzee Wanyama." },
-  { src: "media/mwariki-aerial.jpg", set: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1440w", alt: MWARIKI_ALT, place: "11 acres", t1: "Plots marked", t2: "out", text: "The plots are marked out on the ground. Walk them with our team and see the beacons for yourself." },
-  { src: "media/mwariki-13.jpg", set: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1440w", alt: "Mwariki from the air, with homes, green fields and hills on the horizon", place: "Next door", t1: "Lake Nakuru", t2: "National Park", text: "Some plots touch the national park. Ask us which ones are still free." },
-  { src: "media/mwariki-21.jpg", set: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1440w", alt: "Homes and fenced plots around Mwariki C", place: "Getting there", t1: "2 km off", t2: "the tarmac", text: "Mwariki C is 2 km off the tarmac, past Mzee Wanyama, with homes already built around it." },
-  { src: "media/mwariki-31.jpg", set: "media/mwariki-31-sm.jpg 960w, media/mwariki-31.jpg 1440w", alt: "Plots at Mwariki C with a yellow field and homes behind", place: "Title deeds", t1: "Ready", t2: "titles", text: "Every plot comes with a ready title. Ask to see it before you pay anything." },
+  { src: "media/mwariki-aerial.jpg", set: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1920w", alt: MWARIKI_ALT, place: "11 acres", t1: "Plots marked", t2: "out", text: "The plots are marked out on the ground. Walk them with our team and see the beacons for yourself." },
+  { src: "media/mwariki-13.jpg", set: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1920w", alt: "Mwariki from the air, with homes, green fields and hills on the horizon", place: "Next door", t1: "Lake Nakuru", t2: "National Park", text: "Some plots touch the national park. Ask us which ones are still free." },
+  { src: "media/mwariki-21.jpg", set: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1920w", alt: "Homes and fenced plots around Mwariki C", place: "Getting there", t1: "2 km off", t2: "the tarmac", text: "Mwariki C is 2 km off the tarmac, past Mzee Wanyama, with homes already built around it." },
+  { src: "media/mwariki-31.jpg", set: "media/mwariki-31-sm.jpg 960w, media/mwariki-31.jpg 1920w", alt: "Plots at Mwariki C with a yellow field and homes behind", place: "Title deeds", t1: "Ready", t2: "titles", text: "Every plot comes with a ready title. Ask to see it before you pay anything." },
   { src: "media/mwariki-visit.jpg", set: "media/mwariki-visit-sm.jpg 960w, media/mwariki-visit.jpg 1920w", alt: "Buyers and our team talking on the land at Mwariki C, among young trees", place: "Site visits", t1: "Walk it", t2: "with us", text: "Visits run Monday to Saturday, 8am to 5pm. Tell us the day that suits you and we'll confirm where to meet." },
 ];
 
@@ -589,10 +592,10 @@ ${mediaGallery({
   id: "film-b", title: "See Bahati Elevated Gardens from the air", sub: "Drone footage and photos of the plots, the highway and the land on foot.",
   film: { src: "media/bahati-film.mp4", poster: "media/v-1.5.jpg", posterSet: "media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w", alt: "Drone view over Bahati Elevated Gardens and the highway", name: "Bahati Elevated Gardens", secs: 31 },
   photos: [
-    { src: "media/photo-14.jpg", srcset: "media/photo-14-sm.jpg 900w, media/photo-14.jpg 1808w", full: "media/photo-14.jpg", w: 1808, h: 1108, alt: "Aerial view of the land outlined in yellow beside the tarmac road" },
-    { src: "media/land-people.jpg", srcset: "media/land-people-sm.jpg 960w, media/land-people.jpg 1440w", full: "media/land-people.jpg", w: 1440, h: 810, alt: "People walking the open land at Bahati, with a house and hills behind" },
-    { src: "media/land-house.jpg", srcset: "media/land-house-sm.jpg 960w, media/land-house.jpg 1440w", full: "media/land-house.jpg", w: 1440, h: 810, alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
-    { src: "media/land-block.jpg", srcset: "media/land-block-sm.jpg 960w, media/land-block.jpg 1440w", full: "media/land-block.jpg", w: 1440, h: 810, alt: "Green grass at Bahati with a block building and hills behind" },
+    { src: "media/photo-14.jpg", srcset: "media/photo-14-sm.jpg 900w, media/photo-14.jpg 1920w", full: "media/photo-14.jpg", w: 1808, h: 1108, alt: "Aerial view of the land outlined in yellow beside the tarmac road" },
+    { src: "media/land-people.jpg", srcset: "media/land-people-sm.jpg 960w, media/land-people.jpg 1920w", full: "media/land-people.jpg", w: 1440, h: 810, alt: "People walking the open land at Bahati, with a house and hills behind" },
+    { src: "media/land-house.jpg", srcset: "media/land-house-sm.jpg 960w, media/land-house.jpg 1920w", full: "media/land-house.jpg", w: 1440, h: 810, alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
+    { src: "media/land-block.jpg", srcset: "media/land-block-sm.jpg 960w, media/land-block.jpg 1920w", full: "media/land-block.jpg", w: 1440, h: 810, alt: "Green grass at Bahati with a block building and hills behind" },
   ],
 })}
 <section class="section" id="visit">
@@ -679,10 +682,10 @@ ${mediaGallery({
   id: "film-m", title: "See Mwariki C from the air", sub: "Drone footage and photos of the plots, the roads and the neighbourhood.",
   film: { src: "media/mwariki-c-film.mp4", poster: "media/mwariki-hero.jpg", posterSet: "media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w", alt: "Drone view over the Mwariki C plots", name: "Mwariki C", secs: 42 },
   photos: [
-    { src: "media/mwariki-aerial.jpg", srcset: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1440w", full: "media/mwariki-aerial.jpg", w: 1440, h: 808, pos: "35% 50%", alt: MWARIKI_ALT },
-    { src: "media/mwariki-13.jpg", srcset: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1440w", full: "media/mwariki-13.jpg", w: 1440, h: 810, alt: "Mwariki from the air, with homes, green fields and hills on the horizon" },
-    { src: "media/mwariki-21.jpg", srcset: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1440w", full: "media/mwariki-21.jpg", w: 1440, h: 810, alt: "Homes and fenced plots around Mwariki C" },
-    { src: "media/mwariki-31.jpg", srcset: "media/mwariki-31-sm.jpg 960w, media/mwariki-31.jpg 1440w", full: "media/mwariki-31.jpg", w: 1440, h: 810, alt: "Plots at Mwariki C with a yellow field and homes behind" },
+    { src: "media/mwariki-aerial.jpg", srcset: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1920w", full: "media/mwariki-aerial.jpg", w: 1440, h: 808, pos: "35% 50%", alt: MWARIKI_ALT },
+    { src: "media/mwariki-13.jpg", srcset: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1920w", full: "media/mwariki-13.jpg", w: 1440, h: 810, alt: "Mwariki from the air, with homes, green fields and hills on the horizon" },
+    { src: "media/mwariki-21.jpg", srcset: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1920w", full: "media/mwariki-21.jpg", w: 1440, h: 810, alt: "Homes and fenced plots around Mwariki C" },
+    { src: "media/mwariki-31.jpg", srcset: "media/mwariki-31-sm.jpg 960w, media/mwariki-31.jpg 1920w", full: "media/mwariki-31.jpg", w: 1440, h: 810, alt: "Plots at Mwariki C with a yellow field and homes behind" },
   ],
 })}
 ${buySection(P.mwariki)}
@@ -706,7 +709,7 @@ page({
   file: "buy-safely.html", title: "Buy land safely | Elevated Acres", key: "safe",
   body: `
 <section class="page-hero">
-  <div class="page-hero__media"><img src="media/photo-14.jpg" srcset="media/photo-14-sm.jpg 900w, media/photo-14.jpg 1808w" sizes="100vw" fetchpriority="high" alt="Aerial view of Bahati Elevated Gardens, outlined in yellow beside the tarmac road"><div class="scrim"></div></div>
+  <div class="page-hero__media"><img src="media/photo-14.jpg" srcset="media/photo-14-sm.jpg 900w, media/photo-14.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Aerial view of Bahati Elevated Gardens, outlined in yellow beside the tarmac road"><div class="scrim"></div></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb" data-reveal><a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><span>Buy safely</span></nav>
     <h1 data-reveal>Buy land safely</h1>
@@ -787,9 +790,9 @@ page({
   <div class="wrap" style="display:grid;gap:2rem">
     <div class="head" data-reveal style="margin:0"><h2>The land your visitor will walk</h2></div>
     <div class="trio" data-reveal-stagger>
-      <figure><img src="media/land-people.jpg" srcset="media/land-people-sm.jpg 960w, media/land-people.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" alt="People walking the open land at Bahati, with a house and hills behind" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img src="media/land-house.jpg" srcset="media/land-house-sm.jpg 960w, media/land-house.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" alt="Open land at Bahati under a blue sky, with a house and hills on the horizon" width="1440" height="810" loading="lazy" decoding="async"></figure>
-      <figure><img src="media/land-block.jpg" srcset="media/land-block-sm.jpg 960w, media/land-block.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" alt="Green grass at Bahati with a block building and hills behind" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/land-people.jpg" srcset="media/land-people-sm.jpg 960w, media/land-people.jpg 1920w" sizes="(max-width: 760px) 100vw, 33vw" alt="People walking the open land at Bahati, with a house and hills behind" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/land-house.jpg" srcset="media/land-house-sm.jpg 960w, media/land-house.jpg 1920w" sizes="(max-width: 760px) 100vw, 33vw" alt="Open land at Bahati under a blue sky, with a house and hills on the horizon" width="1440" height="810" loading="lazy" decoding="async"></figure>
+      <figure><img src="media/land-block.jpg" srcset="media/land-block-sm.jpg 960w, media/land-block.jpg 1920w" sizes="(max-width: 760px) 100vw, 33vw" alt="Green grass at Bahati with a block building and hills behind" width="1440" height="810" loading="lazy" decoding="async"></figure>
     </div>
   </div>
 </section>
