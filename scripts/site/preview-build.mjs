@@ -291,7 +291,7 @@ function toLive(s) {
 }
 
 /* ---------- shared bits */
-const MWARIKI_ALT = "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road";
+const MWARIKI_ALT = "Aerial photo of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road. Plots shaded red are reserved";
 const notifyCard = `
 <a class="pcard" href="${wa("Hello Elevated Acres, please tell me first when your next project opens.")}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--night);color:#fff">
   <div class="pcard__body" style="height:100%;align-content:end;padding:2rem">
