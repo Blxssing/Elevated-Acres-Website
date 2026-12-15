@@ -629,7 +629,7 @@ ${mediaGallery({
   id: "film-m", title: "See Mwariki C from the air", sub: "Drone footage and photos of the plots, the roads and the neighbourhood.",
   film: { src: "media/mwariki-c-film.mp4", poster: "media/mwariki-hero.jpg", posterSet: "media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w", alt: "Drone view over the Mwariki C plots", name: "Mwariki C", secs: 42 },
   photos: [
-    { src: "media/mwariki-c-720.jpg", srcset: "media/mwariki-c-480.jpg 480w, media/mwariki-c-720.jpg 720w", full: "media/mwariki-c-720.jpg", w: 720, h: 404, pos: "35% 50%", alt: MWARIKI_ALT },
+    { src: "media/mwariki-aerial.jpg", srcset: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1440w", full: "media/mwariki-aerial.jpg", w: 1440, h: 808, pos: "35% 50%", alt: MWARIKI_ALT },
     { src: "media/mwariki-13.jpg", srcset: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1440w", full: "media/mwariki-13.jpg", w: 1440, h: 810, alt: "Mwariki from the air, with homes, green fields and hills on the horizon" },
     { src: "media/mwariki-21.jpg", srcset: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1440w", full: "media/mwariki-21.jpg", w: 1440, h: 810, alt: "Homes and fenced plots around Mwariki C" },
     { src: "media/mwariki-31.jpg", srcset: "media/mwariki-31-sm.jpg 960w, media/mwariki-31.jpg 1440w", full: "media/mwariki-31.jpg", w: 1440, h: 810, alt: "Plots at Mwariki C with a yellow field and homes behind" },
