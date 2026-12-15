@@ -513,7 +513,7 @@ writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
     facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots touching the national park", "Ksh 750,000"], ["Plots further from the park", "Ksh 650,000"]],
     cta: wa("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
-    call: "tel:+254710947092", callText: "Call 0710 947 092" },
+    call: "tel:+254710974092", callText: "Call 0710 974 092" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
 }) + ";\n");
 console.log("built");
