@@ -404,7 +404,7 @@ const reelSection = `
 </section>`;
 const FROM = ["l", "u", "r", "d", "l", "r"];
 page({
-  file: "index.html", title: "Elevated Acres | Your Reputable Land Partners", key: "home", home: true,
+  file: "index.html", title: "Plots for Sale in Nakuru with Ready Titles | Elevated Acres", key: "home", home: true,
   body: `
 <div class="dv" data-dv>
 <div class="dv-loader" data-dv-loader data-intro aria-hidden="true">
@@ -418,7 +418,7 @@ page({
   <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px)" srcset="media/photo-13.jpg" width="900" height="1600"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" width="1920" height="820" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens" fetchpriority="high"></picture></div>
   <div class="wrap dv-hero__ui">
     <ul class="dv-hero__cats" data-dv-fade><li>Ready-title plots</li><li>Bahati · Mwariki C</li><li>Nakuru County</li></ul>
-    <h1 class="dv-hero__mark"><span class="dv-hero__line" data-dv-mark>Elevated</span><span class="dv-hero__line" data-dv-mark>Acres</span><span class="sr-only">: ready-title plots for sale in Nakuru</span></h1>
+    <h1 class="dv-hero__mark"><span class="dv-hero__line" data-dv-mark>Elevated</span> <span class="dv-hero__line" data-dv-mark>Acres</span><span class="sr-only">: ready-title plots for sale in Nakuru</span></h1>
     <div class="dv-hero__foot">
       <p class="dv-hero__sub" data-dv-fade>Ready-title plots<br>you can walk first</p>
       <span class="dv-script" data-dv-fade>since 2013</span>
@@ -538,7 +538,7 @@ const PS_MWARIKI = [
 
 /* ---------- projects */
 page({
-  file: "projects.html", title: "Projects | Elevated Acres", key: "projects",
+  file: "projects.html", title: "Land Projects in Nakuru: Bahati, Mwariki C | Elevated Acres", key: "projects",
   body: `
 <section class="page-hero">
   <div class="page-hero__media"><img src="media/v-1.5.jpg" srcset="media/v-1.5-sm.jpg 960w, media/v-1.5.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Drone view over Bahati, Nakuru County"><div class="scrim"></div></div>
@@ -566,7 +566,7 @@ ${close}`,
 
 /* ---------- bahati */
 page({
-  file: "bahati.html", title: "Bahati Elevated Gardens | Elevated Acres", key: "bahati", project: P.bahati,
+  file: "bahati.html", title: "Bahati Elevated Gardens Plots for Sale | Elevated Acres", key: "bahati", project: P.bahati,
   body: `
 ${psSlider({ p: P.bahati, slides: PS_BAHATI,
   crumbs: `<a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Bahati Elevated Gardens</span>`,
@@ -706,7 +706,7 @@ ${closeFor(P.mwariki)}`,
 
 /* ---------- buy safely */
 page({
-  file: "buy-safely.html", title: "Buy land safely | Elevated Acres", key: "safe",
+  file: "buy-safely.html", title: "How to Buy Land Safely in Kenya | Elevated Acres", key: "safe",
   body: `
 <section class="page-hero">
   <div class="page-hero__media"><img src="media/photo-14.jpg" srcset="media/photo-14-sm.jpg 900w, media/photo-14.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Aerial view of Bahati Elevated Gardens, outlined in yellow beside the tarmac road"><div class="scrim"></div></div>
@@ -763,7 +763,7 @@ ${close}`,
 
 /* ---------- buying from abroad */
 page({
-  file: "abroad.html", title: "Buying land from abroad | Elevated Acres", key: "abroad",
+  file: "abroad.html", title: "Buy Land in Kenya from Abroad | Elevated Acres", key: "abroad",
   body: `
 <section class="page-hero">
   <div class="page-hero__media"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" fetchpriority="high" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens"><div class="scrim"></div></div>

@@ -1,10 +1,19 @@
 import type { Metadata } from "next";
 import { ComingSoon } from "@/components/ComingSoon";
+import { JsonLd } from "@/components/JsonLd";
 import { Icon } from "@/components/Icon";
 import { PageHero } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { SampleBadge, SampleBanner } from "@/components/Sample";
 import { formatKES, fromPrice, getLocations, getProjects } from "@/content/listings";
+import { pageJsonLd } from "@/content/seo";
+
+const jsonLd = pageJsonLd({
+  path: "/locations",
+  title: "Locations | Elevated Acres",
+  description: "The areas where Elevated Acres Housing Co-op Society sells plots, with the projects in each.",
+  crumbs: [{ name: "Home", path: "/" }, { name: "Locations", path: "/locations" }],
+});
 
 export const metadata: Metadata = {
   title: "Locations",
@@ -16,6 +25,7 @@ export default async function LocationsPage() {
   const [locations, projects] = await Promise.all([getLocations(), getProjects()]);
   return (
     <PageShell>
+      <JsonLd data={jsonLd} />
       {locations.some((l) => l.sample) && (
         <SampleBanner>Demo locations, on preview deployments only. The society&rsquo;s real locations will replace them.</SampleBanner>
       )}

@@ -1,0 +1,38 @@
+# Elevated Acres
+
+> Elevated Acres Housing Co-operative Society (Reg. No. CS/28660) sells ready-title land in Nakuru County, Kenya. It has two projects on sale: Bahati Elevated Gardens and Mwariki C. Both have 50 × 100 ft plots with ready titles.
+
+Website: https://elevated-acres.vercel.app
+
+## Who we are
+
+- Registered name: Elevated Acres Housing Co-operative Society, Reg. No. CS/28660.
+- In land since 2013.
+- Office: Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru, Kenya.
+- Office hours: Monday to Saturday, 8am to 5pm. Closed on Sundays.
+- Phone and WhatsApp (Bahati Elevated Gardens and general enquiries): 0705 563 546 (+254 705 563 546).
+- Mwariki C sales: 0710 974 092 (+254 710 974 092).
+- Email: elevatedacres123@gmail.com
+
+## Projects
+
+- Bahati Elevated Gardens, Bahati, Nakuru County: 50 × 100 ft plots with ready titles on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. The plots touch the tarmac. Cash price from Ksh 1,500,000.
+- Mwariki C, Mwariki, Nakuru: 50 × 100 ft plots with ready titles on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac, past Mzee Wanyama. Cash price Ksh 750,000 for a plot touching the national park and Ksh 650,000 for a plot further from the park.
+
+Prices are the usual cash prices shown on the website on 15 Dec 2026; the plots page has the current ones. Instalment prices and plans are agreed with the sales team.
+
+## Buying
+
+- Free site visits run Monday to Saturday, with free transport from the Nakuru office.
+- Buyers who live abroad can see a plot live on a WhatsApp video call.
+- Before paying, buyers can ask for the title for the exact plot, the survey plan, the society's certificate of registration, and the price and payment terms in writing, and should run their own official title search.
+
+## Pages
+
+- [Home](https://elevated-acres.vercel.app/)
+- [Plots for sale](https://elevated-acres.vercel.app/plots-for-sale): every plot on sale, with prices
+- [Projects](https://elevated-acres.vercel.app/projects)
+- [Bahati Elevated Gardens](https://elevated-acres.vercel.app/bahati-elevated-gardens)
+- [Mwariki C](https://elevated-acres.vercel.app/mwariki-c)
+- [Buy land safely](https://elevated-acres.vercel.app/buy-safely): what to ask for, how to check a title, and warning signs
+- [Buying from abroad](https://elevated-acres.vercel.app/buying-from-abroad)

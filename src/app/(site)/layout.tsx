@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Allura, Inter, Inter_Tight, Oswald, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
+import { businessId, homeDescription, ldJson, siteUrl } from "@/content/seo";
 import { SiteMotion } from "./SiteMotion";
 import "lenis/dist/lenis.css";
 import "./site.css";
@@ -17,12 +18,7 @@ const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600", "700"], displ
 const allura = Allura({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-script" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-inter" });
 
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-
-const description =
-  "Own your piece of Kenya: ready-title 50 × 100 ft plots at Bahati Elevated Gardens, on the Nakuru–Nyahururu Highway. Free inquiry and site visits on WhatsApp: 0705 563 546.";
+const description = homeDescription;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -46,7 +42,7 @@ export const metadata: Metadata = {
 const business = {
   "@context": "https://schema.org",
   "@type": "RealEstateAgent",
-  "@id": `${siteUrl}/#business`,
+  "@id": businessId,
   name: "Elevated Acres Housing Co-operative Society",
   alternateName: "Elevated Acres",
   slogan: "Your Reputable Land Partners",
@@ -85,7 +81,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* reveals and the opening only hide content once JavaScript is known to run */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eaInit)document.documentElement.classList.remove('js')},3000)" }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(business) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(business) }} />
       </head>
       <body>
         {children}

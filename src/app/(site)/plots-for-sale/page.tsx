@@ -1,13 +1,27 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import { pageJsonLd, pageMetadata } from "@/content/seo";
 import { SitePage } from "../SitePage";
 import { pages } from "../pages.generated";
 
-export const metadata: Metadata = {
-  title: { absolute: pages.plots.title },
+const page = {
+  path: "/plots-for-sale",
+  title: pages.plots.title,
   description: "Every plot Elevated Acres has for sale in Nakuru, with prices. Filter by area and budget, then enquire on WhatsApp or call.",
-  alternates: { canonical: "/plots-for-sale" },
 };
 
+export const metadata: Metadata = pageMetadata(page);
+
+const jsonLd = pageJsonLd({
+  ...page,
+  crumbs: [{ name: "Home", path: "/" }, { name: "Plots for sale", path: "/plots-for-sale" }],
+});
+
 export default function PlotsForSalePage() {
-  return <SitePage name="plots" />;
+  return (
+    <>
+      <JsonLd data={jsonLd} />
+      <SitePage name="plots" />
+    </>
+  );
 }

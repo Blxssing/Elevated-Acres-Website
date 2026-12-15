@@ -51,7 +51,7 @@ while (queue.length) {
       if (h.length > 1 && !info.ids.includes(h.slice(1))) problems.push(`${path}: missing anchor ${h}`);
       continue;
     }
-    if (/^(https?:|tel:|mailto:)/.test(h) && !h.startsWith(BASE)) {
+    if (/^(https?:|tel:|mailto:|sms:)/.test(h) && !h.startsWith(BASE)) {
       external.add(h);
       continue;
     }

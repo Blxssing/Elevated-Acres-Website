@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { showDemo } from "@/content/listings";
 import { Inter, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
+import { siteUrl } from "@/content/seo";
 import "../globals.css";
 
 // The site's type, decided by the owner (8 Dec): Playfair Display for headings h1–h3 (500, 600
@@ -21,15 +22,6 @@ const inter = Inter({
   display: "swap",
   variable: "--font-inter",
 });
-
-// The site's own address, for canonical links and share images. NEXT_PUBLIC_SITE_URL wins
-// if set; on Vercel, VERCEL_PROJECT_PRODUCTION_URL (the custom domain, or the vercel.app
-// one) is set automatically at build time; locally it falls back to localhost.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
 
 const description =
   "Elevated Acres Housing Co-op Society, your reputable land partners in Kenya. Ask about current projects and site visits on WhatsApp: 0705 563 546.";
