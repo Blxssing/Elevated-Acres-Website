@@ -12,6 +12,7 @@ const I = {
   phone: '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233a14 14 0 0 0 6.392 6.384"/>',
   pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
   x: '<path d="M18 6L6 18M6 6l12 12"/>',
+  expand: '<path d="M15 3h6v6m-11 5l-7 7m18-18l-7 7M3 15v6h6"/>',
   mail: '<path d="m22 7l-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect width="20" height="16" x="2" y="4" rx="2"/>',
   menu: '<path d="M4 5h16M4 12h16M4 19h16"/>',
   file: '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5M10 9H8m8 4H8m8 4H8"/>',
@@ -428,6 +429,27 @@ page({
 ${close}`,
 });
 
+/* ---------- project media: the film, large, then a photo gallery that opens full screen */
+function mediaGallery({ id, title, sub, film, photos }) {
+  const tiles = photos.map((ph, i) => `<button class="mg__tile mg__tile--${i}" type="button" data-lb="${i}" aria-label="Open photo ${i + 1} of ${photos.length}: ${ph.alt}"><img src="${ph.src}" srcset="${ph.srcset}" sizes="${i === 0 ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"}" width="${ph.w}" height="${ph.h}" alt="${ph.alt}" loading="lazy" decoding="async"${ph.pos ? ` style="object-position:${ph.pos}"` : ""}><span class="mg__zoom" aria-hidden="true">${icon("expand")}</span></button>`).join("");
+  return `
+<section class="section stone mg" id="${id}" data-mg>
+  <div class="wrap" style="display:grid;gap:clamp(1.5rem,3vw,2.25rem)">
+    <div class="head head--split" data-reveal style="margin:0"><div style="display:grid;gap:1rem"><p class="eyebrow label">Film and photos</p><h2>${title}</h2></div><p class="muted">${sub}</p></div>
+    <div class="film film--wide" data-reveal data-src="${film.src}"><img src="${film.poster}" srcset="${film.posterSet}" sizes="(min-width: 1320px) 1240px, 100vw" width="1920" height="1080" loading="lazy" decoding="async" alt="${film.alt}"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the ${film.name} film, ${film.secs} seconds">${icon("play")}</button><div class="film__meta"><span class="label">${film.name}</span><strong>The film · ${film.secs} s · sound on</strong></div></div>
+    <div class="mg__grid" data-reveal-stagger>${tiles}</div>
+    <p class="muted small" data-reveal>${photos.length} photos and a ${film.secs}-second film. Tap a photo to see it full screen.</p>
+  </div>
+  <dialog class="lb" aria-label="Photo viewer">
+    <figure class="lb__fig"><img alt=""><figcaption class="lb__cap"></figcaption></figure>
+    <button class="lb__btn lb__close" type="button" aria-label="Close">${icon("x")}</button>
+    <button class="lb__btn lb__prev" type="button" aria-label="Previous photo">${icon("arrow")}</button>
+    <button class="lb__btn lb__next" type="button" aria-label="Next photo">${icon("arrow")}</button>
+    <script type="application/json" class="lb__data">${JSON.stringify(photos.map((ph) => ({ src: ph.full, alt: ph.alt })))}</script>
+  </dialog>
+</section>`;
+}
+
 /* ---------- mwariki c */
 page({
   file: "mwariki-c.html", title: "Mwariki C, Nakuru | Elevated Acres", key: "mwariki",
@@ -450,24 +472,20 @@ page({
     <div class="item"><span class="label">Next to</span><strong>Lake Nakuru National Park</strong></div>
   </div>
 </section>
-<section class="section stone" id="film-m">
-  <div class="wrap" style="display:grid;gap:2rem">
-    <div class="head head--split" data-reveal style="margin:0"><h2>See Mwariki C from the air</h2><p class="muted">42 seconds over the plots, the roads and the neighbourhood.</p></div>
-    <div class="film" data-reveal data-src="media/mwariki-c-film.mp4"><img src="media/mwariki-hero.jpg" srcset="media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w" sizes="(min-width: 1100px) 1100px, 100vw" width="1920" height="818" loading="lazy" decoding="async" alt="Drone view over the Mwariki C plots"><div class="scrim"></div><button class="film__play" type="button" aria-label="Play the Mwariki C film, 42 seconds">${icon("play")}</button><div class="film__meta"><span class="label">Mwariki C</span><strong>The film · 42 s · sound on</strong></div></div>
-  </div>
-</section>
+${mediaGallery({
+  id: "film-m", title: "See Mwariki C from the air", sub: "Drone footage and photos of the plots, the roads and the neighbourhood.",
+  film: { src: "media/mwariki-c-film.mp4", poster: "media/mwariki-hero.jpg", posterSet: "media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w", alt: "Drone view over the Mwariki C plots", name: "Mwariki C", secs: 42 },
+  photos: [
+    { src: "media/mwariki-aerial.jpg", srcset: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1440w", full: "media/mwariki-aerial.jpg", w: 1440, h: 808, pos: "35% 50%", alt: "Aerial view of the Mwariki C land, with the plots marked out in yellow beside the access road" },
+    { src: "media/mwariki-13.jpg", srcset: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1440w", full: "media/mwariki-13.jpg", w: 1440, h: 810, alt: "Mwariki from the air, with homes, green fields and hills on the horizon" },
+    { src: "media/mwariki-21.jpg", srcset: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1440w", full: "media/mwariki-21.jpg", w: 1440, h: 810, alt: "Homes and fenced plots around Mwariki C" },
+    { src: "media/mwariki-31.jpg", srcset: "media/mwariki-31-sm.jpg 960w, media/mwariki-31.jpg 1440w", full: "media/mwariki-31.jpg", w: 1440, h: 810, alt: "Plots at Mwariki C with a yellow field and homes behind" },
+  ],
+})}
 <section class="section">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem;align-content:start" data-reveal><h2>Two prices, one quiet neighbourhood</h2><p>Mwariki C is 11 acres in Mwariki, past Mzee Wanyama, subdivided into 50 × 100 ft plots. The land sits next to Lake Nakuru National Park, 2 km off the tarmac.</p><p class="muted">Ask which plots are still available before you visit.</p><div class="btn-row">${btn(WA_MW_INQ, "Ask on WhatsApp", "", "wa")}<a class="btn btn--ghost" href="tel:+254710974092">${icon("phone")}<span>Call 0710 974 092</span></a></div></div>
     <div class="panel" data-reveal><dl class="facts"><dt>Plots touching the national park</dt><dd>Ksh 750,000</dd><dt>Plots further from the park</dt><dd>Ksh 650,000</dd><dt>Plot size</dt><dd>50 × 100 ft</dd><dt>Land</dt><dd>11 acres, subdivided into plots</dd><dt>Title</dt><dd><a class="textlink" href="${WA_MW_TITLE}" target="_blank" rel="noopener">Ask us on WhatsApp</a></dd></dl></div>
-  </div>
-</section>
-<section class="section stone">
-  <div class="wrap" style="display:grid;gap:2rem">
-    <div class="head" data-reveal style="margin:0"><h2>The land and its neighbours</h2></div>
-    <div class="trio" data-reveal-stagger>
-      ${[["13", "Mwariki from the air, with homes, green fields and hills on the horizon"], ["21", "Homes and fenced plots around Mwariki C"], ["31", "Plots at Mwariki C with a yellow field and homes behind"]].map(([n, a]) => `<figure><img src="media/mwariki-${n}.jpg" srcset="media/mwariki-${n}-sm.jpg 960w, media/mwariki-${n}.jpg 1440w" sizes="(max-width: 760px) 100vw, 33vw" width="1440" height="810" alt="${a}" loading="lazy" decoding="async"></figure>`).join("")}
-    </div>
   </div>
 </section>
 <section class="section" id="visit">
