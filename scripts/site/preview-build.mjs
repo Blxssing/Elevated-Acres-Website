@@ -73,7 +73,7 @@ const btn = (href, text, kind = "", ic = "arrow") =>
 /* ---------- facts confirmed by the owner (15 Dec 2026). Never add one he hasn't given. */
 // Office pin the owner sent on 15 Dec (resolves to Lydia Arcade, Kenyatta Ave, Nakuru).
 const MAPS = "https://maps.app.goo.gl/tp5fwcMZNdkmWXPe7";
-const UPDATED = "15 Dec 2026";
+const UPDATED = "16 Dec 2026";
 // Christmas offer: 5% off the cash price on every project, cash buyers only; a deposit by
 // 31 Dec 2026 locks it in and the balance is due within 90 days. site.js hides every
 // [data-offer] element and shows every [data-no-offer] one once this moment has passed.
@@ -90,8 +90,8 @@ const P = {
     img: "media/photo-14-sm.jpg", imgW: 900, imgH: 552, alt: "Aerial view of the Bahati Elevated Gardens land, outlined in yellow beside the tarmac road",
     facts: ["Ready titles", "50 × 100 ft", "On the highway"],
     plots: [
-      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", short: "On the highway", price: 1700000, jan: 1790000 },
-      { id: "bahati-far", label: "Plot further from the highway", short: "Further from the highway", price: 1500000, jan: 1580000 },
+      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", short: "On the highway", price: 1500000, jan: 1500000 },
+      { id: "bahati-far", label: "Plot further from the highway", short: "Further from the highway", price: 1200000, jan: 1200000 },
     ],
   },
   mwariki: {
@@ -100,8 +100,8 @@ const P = {
     img: "media/mwariki-c-720.jpg", imgW: 720, imgH: 404, alt: "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road",
     facts: ["Ready titles", "50 × 100 ft", "Next to the national park"],
     plots: [
-      { id: "mwariki-park", label: "Plot close to the national park", short: "Close to the national park", price: 950000, jan: 1000000 },
-      { id: "mwariki-far", label: "Plot further from the park", short: "Further from the park", price: 850000, jan: 895000 },
+      { id: "mwariki-park", label: "Plot close to the national park", short: "Close to the national park", price: 750000, jan: 750000 },
+      { id: "mwariki-far", label: "Plot further from the park", short: "Further from the park", price: 650000, jan: 650000 },
     ],
   },
 };
@@ -112,7 +112,8 @@ const lowOf = (p) => Math.min(...p.plots.map((x) => x.price));
 const ALL_PLOT_LIST = () => PROJECTS.flatMap((p) => p.plots);
 const janOf = (n) => { const x = ALL_PLOT_LIST().find((y) => y.price === n); if (!x) throw new Error("no January price for " + n); return x.jan; };
 const dual = (dec, jan) => dec === jan ? dec : `<span data-jan="${jan}">${dec}</span>`;
-const UPDATED_JAN = "1 Jan 2027";
+// owner's new prices (16 Dec): no January rise until he gives January prices
+const UPDATED_JAN = UPDATED;
 const waTo = (p, msg) => `https://wa.me/${p.num}?text=` + encodeURIComponent(msg);
 const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
 const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + (plot.label.charAt(0).toLowerCase() + plot.label.slice(1)) + " at " : ""}${p.name}. Please share more details.`;
@@ -859,12 +860,12 @@ ${close}`,
 
 writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify({
   bahati: { img: "media/photo-14.jpg", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
-    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(1700000)} cash`], ["Further from the highway", `${ksh(1500000)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
-    factsJan: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(1790000)} cash`], ["Further from the highway", `${ksh(1580000)} cash`]],
+    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(P.bahati.plots[0].price)} cash`], ["Further from the highway", `${ksh(P.bahati.plots[1].price)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
+    factsJan: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(P.bahati.plots[0].jan)} cash`], ["Further from the highway", `${ksh(P.bahati.plots[1].jan)} cash`]],
     cta: WA_VISIT, ctaText: "Book a site visit", more: "bahati.html" },
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
-    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(950000)} cash`], ["Plots further from the park", `${ksh(850000)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
-    factsJan: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(1000000)} cash`], ["Plots further from the park", `${ksh(895000)} cash`]],
+    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(P.mwariki.plots[0].price)} cash`], ["Plots further from the park", `${ksh(P.mwariki.plots[1].price)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
+    factsJan: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(P.mwariki.plots[0].jan)} cash`], ["Plots further from the park", `${ksh(P.mwariki.plots[1].jan)} cash`]],
     cta: "https://wa.me/254705563546?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
     call: "tel:+254705563546", callText: "Call 0705 563 546", more: "mwariki.html" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
