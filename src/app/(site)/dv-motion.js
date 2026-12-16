@@ -28,7 +28,7 @@ export function initDevun() {
       gsap.set(header, { autoAlpha: 0 });
       const wait = Math.max(0, 1.45 - performance.now() / 1000);
       const tl = gsap.timeline({ onComplete: done, delay: wait });
-      tl.to([q(".dv-loader__in", loader), q(".dv-loader__skip", loader)], { autoAlpha: 0, y: -24, duration: 0.3, ease: "power2.in" }, 0)
+      tl.to([q(".dv-loader__in", loader), q(".dv-loader__skip", loader)], { autoAlpha: 0, y: -16, duration: 0.25, ease: "power2.out" }, 0)
         .fromTo(loader, { clipPath: "ellipse(62% 190% at 50% 0%)" }, { clipPath: "ellipse(62% 0% at 50% 0%)", duration: 0.8, ease: "power3.inOut" }, 0.1)
         .to(marks, { xPercent: 0, autoAlpha: 1, duration: 1, stagger: 0.08, ease: "expo.out" }, 0.3)
         .to([header, ...fades], { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power2.out" }, 0.55);
