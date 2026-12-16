@@ -106,6 +106,16 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
   border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: transparent;
   color: inherit; font: 500 0.9375rem var(--font-body); cursor: pointer; transition: background-color 200ms var(--ease-out);
 }
+/* Tap sounds on/off (Kev, 16 Dec): a round speaker button beside Menu */
+.sound-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex: none; margin-left: -.75rem; padding: 0;
+  border-radius: 999px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); background: transparent;
+  color: inherit; cursor: pointer; transition: background-color 200ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.sound-btn:active { transform: scale(.95); }
+.sound-btn .icon { width: 20px; height: 20px; }
+.sound-btn .snd-off, .sound-btn[aria-pressed="false"] .snd-on { display: none; }
+.sound-btn[aria-pressed="false"] .snd-off { display: block; }
 .menu-btn[aria-expanded="true"] { background: color-mix(in srgb, currentColor 12%, transparent); }
 .menu {
   position: absolute; top: calc(100% - 8px); right: var(--pad); width: min(52rem, calc(100vw - 2 * var(--pad)));
@@ -136,6 +146,8 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
 @media (max-width: 1080px) {
   .nav, .header-cta { display: none; }
   .menu-btn { margin-left: auto; }
+  .sound-btn { margin-left: auto; }
+  .sound-btn + .menu-btn { margin-left: -1rem; }
   .logo-plate img { height: 54px; }
   :root { --header-h: 126px; }
 }
@@ -604,8 +616,8 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 .panel__head .icon { width: 24px; height: 24px; color: var(--ink-2); flex: none; }
 /* Phone menu button stays readable over hero photos */
 @media (max-width: 1080px) {
-  .site-header:not(.is-solid):not(.is-light) .menu-btn { background: rgb(0 0 0 / .6); border-color: rgb(255 255 255 / .55); }
-  @supports (backdrop-filter: blur(8px)) { .site-header:not(.is-solid):not(.is-light) .menu-btn { backdrop-filter: blur(8px); } }
+  .site-header:not(.is-solid):not(.is-light) :is(.menu-btn, .sound-btn) { background: rgb(0 0 0 / .6); border-color: rgb(255 255 255 / .55); }
+  @supports (backdrop-filter: blur(8px)) { .site-header:not(.is-solid):not(.is-light) :is(.menu-btn, .sound-btn) { backdrop-filter: blur(8px); } }
 }
 
 /* ------------------------------------------------------------------ sales: plot finder, guides */
