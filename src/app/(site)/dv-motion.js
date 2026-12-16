@@ -58,7 +58,7 @@ export function initDevun() {
         const state = { p: START };
         gsap.to(state, {
           p: START + STEPS, ease: "none", onUpdate: () => layout(state.p),
-          scrollTrigger: { trigger: reel, start: "top top", end: () => "+=" + innerHeight * 0.8 * STEPS, pin: q(".dv-reel__pin", reel), scrub: 0.5,
+          scrollTrigger: { trigger: reel, start: "top top", end: () => "+=" + innerHeight * 1.1 * STEPS, pin: q(".dv-reel__pin", reel), scrub: 0.8,
             snap: { snapTo: 1 / STEPS, duration: { min: 0.25, max: 0.6 }, ease: "power2.inOut" }, invalidateOnRefresh: true },
         });
       }

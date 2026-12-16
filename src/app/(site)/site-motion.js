@@ -15,7 +15,8 @@ export function initSite() {
   /* ---------- smooth scroll (desktop) synced with ScrollTrigger */
   let lenis = null;
   if (FINE && !RM && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    /* slower, calmer glide so people can take in the pictures and read (owner, 16 Dec); touch keeps the phone's own scroll */
+    lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.7, touchMultiplier: 1, smoothWheel: true });
     lenis.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
