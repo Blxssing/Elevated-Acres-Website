@@ -589,6 +589,27 @@ const PS_MWARIKI = [
   { src: "media/mwariki-visit.jpg", set: "media/mwariki-visit-sm.jpg 960w, media/mwariki-visit.jpg 1920w", alt: "Buyers and our team talking on the land at Mwariki C, among young trees", place: "Site visits", t1: "Walk it", t2: "with us", text: "Visits run Monday to Saturday, 8am to 5pm. Tell us the day that suits you and we'll confirm where to meet." },
 ];
 
+/* tablet "plot file" (768 to 1199px only, Kev's Estate pick, 16 Dec): a big photo beside a panel of
+   links to this page's parts, the project card, and three action tiles. Hidden on phones and laptops. */
+const pfile = (p, { src, alt, film, visit }) => `
+<section class="pfile tab-only" aria-label="${p.name} at a glance">
+  <div class="wrap pfile__in">
+    <figure class="pfile__photo"><img src="${src}" sizes="(max-width: 1199px) 62vw, 1px" alt="${alt}" loading="lazy" decoding="async"></figure>
+    <nav class="pfile__panel" aria-label="${p.name}: jump to">
+      <p class="pfile__label">Plot file</p>
+      <a href="#prices">${icon("wallet")}<span>Prices</span>${icon("arrow", "arrow")}</a>
+      <a href="#${film}">${icon("play")}<span>Film and photos</span>${icon("arrow", "arrow")}</a>
+      <a href="#visit">${icon("walk")}<span>Site visits</span>${icon("arrow", "arrow")}</a>
+      <a href="buy-safely.html">${icon("landmark")}<span>Check the title</span>${icon("arrow", "arrow")}</a>
+    </nav>
+    <div class="pfile__card"><h2>${p.name}</h2><p class="muted">${p.areaLine}</p><p class="pfile__facts">50 × 100 ft · Ready titles · From ${proofPrice(lowOf(p))}</p></div>
+    <div class="pfile__acts">
+      <a class="pfile__tile pfile__tile--wa" href="${waTo(p, enquireMsg(p))}" target="_blank" rel="noopener">${waIcon()}<span>WhatsApp</span></a>
+      <a class="pfile__tile" href="tel:+254705563546">${icon("phone")}<span>Call</span></a>
+      <a class="pfile__tile" href="${visit}" target="_blank" rel="noopener">${icon("cal")}<span>Book a visit</span></a>
+    </div>
+  </div>
+</section>`;
 /* ---------- projects */
 page({
   file: "projects.html", title: "Land Projects in Nakuru: Bahati, Mwariki C | Elevated Acres", key: "projects",
@@ -624,6 +645,7 @@ page({
 ${psSlider({ p: P.bahati, slides: PS_BAHATI,
   crumbs: `<a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Bahati Elevated Gardens</span>`,
   acts: `${btn(WA_VISIT, "Book my free site visit", "", "wa")}<a class="ps__pill" href="#prices">See prices</a><a class="ps__pill" href="#film-b">${icon("play")}Watch the film</a>` })}
+${pfile(P.bahati, { src: "media/photo-14.jpg", alt: "Bahati Elevated Gardens from the air, the land outlined in yellow beside the tarmac", film: "film-b", visit: WA_VISIT })}
 <section class="proof" aria-label="Key facts">
   <div class="wrap" data-reveal-stagger>
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>
@@ -723,6 +745,7 @@ page({
 ${psSlider({ p: P.mwariki, slides: PS_MWARIKI,
   crumbs: `<a href="index.html">${icon("home")}Home</a><span aria-hidden="true">/</span><a href="plots.html">Plots on sale</a><span aria-hidden="true">/</span><span>Mwariki C</span>`,
   acts: `<a class="btn btn--wa" href="${waTo(P.mwariki, enquireMsg(P.mwariki))}" target="_blank" rel="noopener">${waIcon()}<span>Enquire on WhatsApp</span></a><a class="ps__pill" href="#prices">From ${proofPrice(lowOf(P.mwariki))}</a><a class="ps__pill" href="#film-m">${icon("play")}Watch the film</a>` })}
+${pfile(P.mwariki, { src: "media/mwariki-aerial.jpg", alt: MWARIKI_ALT, film: "film-m", visit: MW_VISIT })}
 <section class="proof" aria-label="Key facts">
   <div class="wrap" data-reveal-stagger>
     <div class="item"><span class="label">Plot size</span><strong>50 × 100 ft</strong></div>

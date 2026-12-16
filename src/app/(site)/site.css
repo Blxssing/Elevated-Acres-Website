@@ -1205,3 +1205,52 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
 @media (max-width: 380px) { .tabbar a { font-size: .9375rem; } .tabbar a.tab-call span { font-size: .875rem; } }
 .ph-only { display: none; }
 @media (max-width: 767px) { .ph-only { display: inline; } .ph-hide { display: none; } }
+
+/* ============================================================
+   Tablet layout, 768 to 1199px (Kev's "Estate" pick, 16 Dec).
+   Layout and spacing only; our own photos and wording. Phone and laptop rules are untouched.
+   ============================================================ */
+:root { --tab-panel: #4f5b3b; --tab-stone: #ece5da; }
+.tab-only { display: none; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  .tab-only { display: block; }
+
+  /* plot file: photo beside a green panel of links, the project card, three action tiles */
+  .pfile { padding: 2rem 0; background: var(--tab-stone); }
+  .pfile__in { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); grid-template-areas: "photo panel" "card acts"; gap: 16px; }
+  .pfile__photo { grid-area: photo; margin: 0; border-radius: 28px; overflow: hidden; aspect-ratio: 4 / 3; background: #d9d1c4; }
+  .pfile__photo img { width: 100%; height: 100%; object-fit: cover; }
+  .pfile__panel { grid-area: panel; display: grid; align-content: start; gap: 10px; padding: 1.25rem; border-radius: 28px; background: var(--tab-panel); color: #fff; }
+  .pfile__label { margin: 0 0 .35rem; font-family: var(--font-heading); font-size: 1.375rem; font-weight: 500; }
+  .pfile__label::after { content: ""; display: block; width: 36px; height: 3px; margin-top: .55rem; border-radius: 2px; background: linear-gradient(90deg, #111 0 33%, #b00 33% 66%, #2e8b57 66%); }
+  .pfile__panel a { display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: 0 1rem; border-radius: 16px; color: #fff; text-decoration: none; font-weight: 500;
+    background: rgb(255 255 255 / .1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .18); transition: background-color 180ms var(--ease-out); }
+  .pfile__panel a .icon { width: 20px; height: 20px; flex: none; }
+  .pfile__panel a .arrow { margin-left: auto; width: 16px; height: 16px; opacity: .8; }
+  .pfile__panel a:active { background: rgb(255 255 255 / .2); }
+  .pfile__card { grid-area: card; display: grid; gap: .35rem; align-content: center; padding: 1.4rem 1.6rem; border-radius: 28px; background: #fff; }
+  .pfile__card h2 { font-size: clamp(1.75rem, 3.4vw, 2.25rem); }
+  .pfile__card p { margin: 0; }
+  .pfile__facts { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .pfile__acts { grid-area: acts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .pfile__tile { display: grid; place-items: center; align-content: center; gap: .45rem; min-height: 96px; border-radius: 22px; background: #fff; color: var(--ink);
+    text-decoration: none; font-size: .875rem; font-weight: 600; text-align: center; transition: transform 160ms var(--ease-out); }
+  .pfile__tile .icon, .pfile__tile svg { width: 24px; height: 24px; }
+  .pfile__tile--wa { background: var(--maroon); color: #fff; }
+  .pfile__tile:active { transform: scale(.96); }
+  @media (prefers-reduced-motion: no-preference) {
+    .pfile__panel a { animation: pfile-in 240ms var(--ease-out) both; }
+    .pfile__panel a:nth-of-type(2) { animation-delay: 40ms; } .pfile__panel a:nth-of-type(3) { animation-delay: 80ms; } .pfile__panel a:nth-of-type(4) { animation-delay: 120ms; }
+  }
+
+  /* section captions carry the same small flag rule as on phones */
+  .dv-cap::before { content: ""; display: block; width: 36px; height: 3px; margin-bottom: .65rem; border-radius: 2px;
+    background: linear-gradient(90deg, #111 0 33%, #b00 33% 66%, #063 66%); }
+}
+@keyframes pfile-in { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+
+/* tablet header: the centred page pill with the five main pages, menu kept for the rest */
+@media (min-width: 960px) and (max-width: 1200px) {
+  .hnav { display: flex; }
+  .hnav__pill a:nth-child(5), .hnav__pill a:nth-child(6), .hnav__pill a:nth-child(7) { display: none; }
+}
