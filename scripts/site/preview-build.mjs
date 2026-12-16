@@ -876,7 +876,7 @@ ${close}`,
 });
 
 writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify({
-  bahati: { img: "media/photo-14.jpg", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
+  bahati: { img: "media/photo-14-w1200.webp", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
     facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(P.bahati.plots[0].price)} cash`], ["Further from the highway", `${ksh(P.bahati.plots[1].price)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
     factsJan: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(P.bahati.plots[0].jan)} cash`], ["Further from the highway", `${ksh(P.bahati.plots[1].jan)} cash`]],
     cta: WA_VISIT, ctaText: "Book my free site visit", more: "bahati.html" },
