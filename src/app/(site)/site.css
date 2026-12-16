@@ -1234,7 +1234,7 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .pfile__facts { color: var(--ink-2); font-variant-numeric: tabular-nums; }
   .pfile__acts { grid-area: acts; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .pfile__tile { display: grid; place-items: center; align-content: center; gap: .45rem; min-height: 96px; border-radius: 22px; background: #fff; color: var(--ink);
-    text-decoration: none; font-size: .875rem; font-weight: 600; text-align: center; transition: transform 160ms var(--ease-out); }
+    text-decoration: none; font-size: .8125rem; font-weight: 600; line-height: 1.2; text-align: center; padding: 0 .25rem; transition: transform 160ms var(--ease-out); }
   .pfile__tile .icon, .pfile__tile svg { width: 24px; height: 24px; }
   .pfile__tile--wa { background: var(--maroon); color: #fff; }
   .pfile__tile:active { transform: scale(.96); }
