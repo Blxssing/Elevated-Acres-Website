@@ -1146,3 +1146,10 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
 .dv-hero .motto { padding: .5rem 1rem .5rem .6rem; border-radius: 999px; background: rgb(24 20 18 / .3); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28), inset 0 1px 0 rgb(255 255 255 / .22); }
 @supports (backdrop-filter: blur(8px)) { .dv-hero .motto { backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); } }
 .footer .motto { font-size: .9375rem; }
+
+/* sales copy (owner, 16 Dec): headline line under the big title, and two actions in the hero */
+.dv-hero__tagline { font-family: var(--font-heading); font-weight: 500; font-size: clamp(1.375rem, 3.2vw, 2.5rem); line-height: 1.15; letter-spacing: -.01em; margin: -.5rem 0 0; text-wrap: balance; text-shadow: 0 1px 18px rgb(0 0 0 / .35); }
+.dv-hero__acts { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.dv-hero__more { color: #fff; font-weight: 500; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; min-height: 44px; display: inline-flex; align-items: center; }
+.dv-hero__more:hover { text-decoration-thickness: 2px; }
+@media (max-width: 760px) { .dv-hero__ui { gap: 1.25rem; } .dv-hero__tagline { margin-top: -.25rem; } }
