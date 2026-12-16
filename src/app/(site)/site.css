@@ -662,8 +662,11 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 /* row of page links under the top bar, every page and every screen size (16 Dec). The header
    heights above and below include its 44px. On phones it scrolls sideways. */
 .pagenav { flex: none; height: 44px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
-.site-header:not(.is-solid):not(.is-light) .pagenav { background: rgb(0 0 0 / .35); }
-@supports (backdrop-filter: blur(8px)) { .site-header:not(.is-solid):not(.is-light) .pagenav { backdrop-filter: blur(10px); } }
+/* over a photo (header not yet solid) each link sits on its own dark pill so it reads on any image */
+.site-header:not(.is-solid):not(.is-light) .pagenav { border-top-color: transparent; }
+.site-header:not(.is-solid):not(.is-light) .pagenav a { background: rgb(0 0 0 / .38); }
+.site-header:not(.is-solid):not(.is-light) .pagenav a[aria-current="page"] { background: rgb(0 0 0 / .6); }
+@supports (backdrop-filter: blur(8px)) { .site-header:not(.is-solid):not(.is-light) .pagenav a { backdrop-filter: blur(8px); } }
 .pagenav__in {
   height: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad);
   display: flex; align-items: center; gap: .25rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
