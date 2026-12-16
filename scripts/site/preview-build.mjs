@@ -42,6 +42,9 @@ const WA_VISIT = wa("Hello Elevated Acres, I'd like to book a free site visit to
 const WA_ABROAD = wa("Hello Elevated Acres, I live abroad and I'd like a video-call visit of Bahati Elevated Gardens. My time zone is: ");
 const WA_DOCS = wa("Hello Elevated Acres, before I pay I'd like to see the title, survey plan and your certificate of registration for a plot at Bahati Elevated Gardens.");
 const EMAIL = "elevatedacres123@gmail.com";
+/* every email link opens a ready draft (owner, 16 Dec) */
+const mailTo = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+const MAIL_HELLO = mailTo("Plot enquiry", "Hello Elevated Acres,\n\nI'd like to know more about your plots for sale.\n\nMy name:\nMy phone number:\nThe project I'm interested in:\n\nThank you.");
 const WA_HELLO = wa("Hello Elevated Acres, I'd like to know more about your plots.");
 /* the society's motto with the Kenyan flag (owner, 16 Dec) */
 const FLAG_KE = `<svg class="flag-ke" viewBox="0 0 30 20" role="img" aria-label="Flag of Kenya"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6" fill="#000"/><rect y="7" width="30" height="6" fill="#b00"/><rect y="14" width="30" height="6" fill="#060"/><path d="M10.6 17.2L19.4 2.8M19.4 17.2L10.6 2.8" stroke="#fff" stroke-width=".7" stroke-linecap="round"/><path d="M15 2.6c2.7 1.7 3.7 4.6 3.7 7.4s-1 5.7-3.7 7.4c-2.7-1.7-3.7-4.6-3.7-7.4s1-5.7 3.7-7.4z" fill="#b00"/><path d="M15 2.6c-2.7 1.7-3.7 4.6-3.7 7.4s1 5.7 3.7 7.4c-1.3-1.9-1.8-4.6-1.8-7.4s.5-5.5 1.8-7.4zM15 2.6c2.7 1.7 3.7 4.6 3.7 7.4s-1 5.7-3.7 7.4c1.3-1.9 1.8-4.6 1.8-7.4s-.5-5.5-1.8-7.4z" fill="#000"/><ellipse cx="15" cy="10" rx=".8" ry="3" fill="#fff"/></svg>`;
@@ -61,7 +64,7 @@ const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const ksh = (n) => "Ksh " + fmt(n);
 /* the owner's prices (15 Dec, afternoon) already have the 5% Christmas offer taken off */
 const offerPrice = (n) => n;
-// Each project has its own salesperson's number (owner, 15 Dec): Call, WhatsApp, SMS and the form all use it.
+// One number for everything (owner, 16 Dec): every Call, WhatsApp, SMS and form on the site goes to 0705 563 546.
 const P = {
   bahati: {
     key: "bahati", name: "Bahati Elevated Gardens", area: "bahati", areaLine: "Bahati, Nakuru County", page: "bahati.html",
@@ -75,7 +78,7 @@ const P = {
   },
   mwariki: {
     key: "mwariki", name: "Mwariki C", area: "mwariki", areaLine: "Mwariki, Nakuru", page: "mwariki.html",
-    num: "254710974092", show: "0710 974 092", badge: "Selling fast",
+    num: "254705563546", show: "0705 563 546", badge: "Selling fast",
     img: "media/mwariki-c-720.jpg", imgW: 720, imgH: 404, alt: "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road",
     facts: ["Ready titles", "50 × 100 ft", "Next to the national park"],
     plots: [
@@ -175,7 +178,7 @@ const contactBand = (project) => `
       <p class="eyebrow label">Contact us</p>
       <h2>Talk to our sales team</h2>
       <p class="muted">These numbers are for enquiries. We reply Monday to Saturday, 8am to 5pm.</p>
-      <a class="btn btn--ghost" href="mailto:${EMAIL}">${icon("mail")}<span>Email ${EMAIL}</span></a>
+      <a class="btn btn--ghost" href="${project ? mailTo(project.name + " enquiry", "Hello Elevated Acres,\n\nI'm interested in a plot at " + project.name + ". Please share more details.\n\nMy name:\nMy phone number:\n\nThank you.") : MAIL_HELLO}">${icon("mail")}<span>Email ${EMAIL}</span></a>
     </div>
     <div class="panel contactband__rows" data-reveal>${(project ? [project] : PROJECTS).map(contactRow).join("")}</div>
   </div>
@@ -225,7 +228,6 @@ function page({ file, title, key, light = false, body, home = false, project = n
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
     <nav class="hnav" aria-label="Pages"><div class="hnav__pill">${nav}</div></nav>
     <div class="hdr-end">
-      <a class="hicon" href="plots.html" aria-label="Search plots for sale">${icon("search")}</a>
       <button class="sound-btn" type="button" aria-pressed="true" aria-label="Tap sounds on" title="Mute tap sounds" data-sound-btn>${icon("sndOn", "snd-on")}${icon("sndOff", "snd-off")}</button>
       <a class="hcta" href="${L.visit}" target="_blank" rel="noopener"><span>Book a visit</span><span class="hcta__dot">${icon("arrow")}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>${icon("menu")}<span>Menu</span></button>
@@ -247,7 +249,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
         <li><a href="plots.html">${icon("search")}See plot prices</a></li>
         <li><a href="${L.abroad}" target="_blank" rel="noopener">${waIcon()}Video-call visit</a></li>
         <li><a href="tel:+${pr.num}">${icon("phone")}Call ${pr.show}</a></li>
-        <li><a href="mailto:${EMAIL}">${icon("mail")}${EMAIL}</a></li>
+        <li><a href="${MAIL_HELLO}">${icon("mail")}${EMAIL}</a></li>
       </ul>
     </div>
     <div class="menu__col">
@@ -271,7 +273,7 @@ ${contactBand(project)}
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="plots.html">Plots for sale</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="mwariki.html">Mwariki C</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
     <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday, 8am to 5pm</p><p style="margin-top:.75rem"><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
-    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">Bahati: 0705 563 546</a></li><li><a href="tel:+254710974092">Mwariki C: 0710 974 092</a></li><li><a href="${L.hello}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
+    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">Call 0705 563 546</a></li><li><a href="${L.hello}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="${MAIL_HELLO}">${EMAIL}</a></li></ul></div>
     <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
 </footer>
@@ -520,7 +522,7 @@ ${offerSection}
     <p class="dv-cap dv-cap--light">Talk to us about<br>your next plot</p>
     <h2 class="dv-close__h"><span data-dv-in>Own land</span><span data-dv-in>you can</span><span data-dv-in>walk first</span></h2>
     <a class="dv-close__tel" href="tel:+254705563546" data-dv-in>0705 563 546</a>
-    <div class="dv-close__acts" data-dv-in>${dvBtn(WA_VISIT, "Book a site visit")}<a class="textlink" style="color:#fff" href="tel:+254710974092">${icon("phone")}Mwariki C: 0710 974 092</a></div>
+    <div class="dv-close__acts" data-dv-in>${dvBtn(WA_VISIT, "Book a site visit")}<a class="textlink" style="color:#fff" href="${WA_HELLO}" target="_blank" rel="noopener">${waIcon()}WhatsApp 0705 563 546</a></div>
     <p class="dv-close__note">Elevated Acres Housing Co-operative Society. Site visits Monday to Saturday, 8am to 5pm.</p>
   </div>
 </section>
@@ -844,8 +846,8 @@ writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
     facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(950000)} cash`], ["Plots further from the park", `${ksh(850000)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
     factsJan: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(1000000)} cash`], ["Plots further from the park", `${ksh(895000)} cash`]],
-    cta: "https://wa.me/254710974092?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
-    call: "tel:+254710974092", callText: "Call 0710 974 092", more: "mwariki.html" },
+    cta: "https://wa.me/254705563546?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
+    call: "tel:+254705563546", callText: "Call 0705 563 546", more: "mwariki.html" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
 }) + ";\n");
 console.log("built");
