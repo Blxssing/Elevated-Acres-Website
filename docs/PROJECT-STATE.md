@@ -1,0 +1,91 @@
+# Elevated Acres website: where things stand
+
+Shared memory for every Claude session that works on this site. Read it first, and update it when you change something that matters. Last updated 18 Dec 2026, from `main` at `ba5b637` (live).
+
+## Live now
+
+- Site: https://elevated-acres.vercel.app, deployed from `main`. A Vercel preview builds for every branch.
+- Eight pages, all returning 200 and all in the sitemap: Home, Projects, Plots on sale (`/plots-for-sale`), Bahati Elevated Gardens, Mwariki C, Buy safely, Buying from abroad, Locations.
+- How pages are built: `scripts/site/preview-build.mjs` generates `src/app/(site)/pages.generated.ts`, using the HTML and CSS look from the preview (`site.css`, `site-motion.js`, `dv-motion.js`, `site-sound.js`). Edit the build script, never the generated file.
+- Checked 16 Dec: no sideways scroll at 390 or 1440, no script errors.
+
+## Facts from the owner (the only facts the site may use)
+
+- **Society:** Elevated Acres Housing Co-operative Society, Reg. CS/28660. "Transforming lives since 2023". It is 2023, not 2013 (the owner corrected this).
+- **Motto:** "Purchase a piece of Kenya", shown with the Kenyan flag.
+- **Tagline:** "Your title. Your land. Your Kenya."
+- **Wording:** "Plots on sale", not "Plots for sale".
+- **One phone number for the whole site:** 0705 563 546, for WhatsApp, calls and SMS.
+- **Email:** elevatedacres123@gmail.com. Every email link opens a ready-made draft.
+- **Office:** Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru. Open Monday to Saturday, 8am to 5pm; closed Sunday.
+- **Bahati Elevated Gardens:**
+  - 50 × 100 ft plots with ready titles.
+  - On the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project.
+  - Prices: Ksh 1,500,000 on the highway, Ksh 1,200,000 further from it.
+- **Mwariki C:**
+  - 50 × 100 ft plots with ready titles, on 11 acres.
+  - 2 km off the tarmac, past Mzee Wanyama.
+  - Prices: Ksh 750,000 close to Lake Nakuru National Park, Ksh 650,000 further from it.
+  - On the aerial photo, the red plots are reserved.
+- **Christmas offer:**
+  - The cash prices shown already include 5% off.
+  - The buyer pays a deposit by Thu 31 Dec 2026 and the balance within 90 days.
+  - The offer strip and banner hide themselves after that date.
+- **January prices** (approved 16 Dec; they switch in automatically at 00:00 on 1 Jan 2027, Nairobi time, and the offer and Christmas tags switch off):
+  - Bahati: Ksh 1,580,000 on the highway, Ksh 1,260,000 further from it.
+  - Mwariki C: Ksh 790,000 close to the park, Ksh 685,000 further from it.
+- **Payment:** cash, or instalments agreed with the sales team. No paybill or bank details on the site; WhatsApp is the sales channel.
+- **Visits:** free site visits Monday to Saturday, with free transport from the office. Buyers abroad get a WhatsApp video call.
+
+## How the design got here (main, oldest first)
+
+1. **5 Dec, Phase 0 to 2.** Design system, components, media pipeline, homepage with one screen per section. Merged the listings PR.
+2. **6 Dec.** Scroll-scrubbed land scene, reference card styles, the Lumora-style homepage with the owner's plot photo and site video.
+3. **8 Dec, redesign v2.** Playfair Display and Inter, the approved Home, Projects and Bahati pages, unconfirmed facts left out, fallbacks for slow phones.
+4. **9–10 Dec.** Plainer copy, the Buy safely and Buying from abroad pages, the WhatsApp playbook, office photos, Google Business Profile kit and local search data, a polish pass, the dropdown menu. The office went to Nairobi and back again: it is in Nakuru.
+5. **15 Dec.**
+   - Mwariki C card, page, drone film and gallery.
+   - Plot search, trust band, Christmas offer, Contact.
+   - New prices (later replaced).
+   - The DEV.UN-style homepage: loader, curtain, split headings, framed cards, project reel, mosaics, and a card slider on the project pages.
+   - The owner's photos, AI-upscaled; rounded corners on pictures.
+   - SEO: sitemap, llms.txt, titles, structured data.
+6. **16 Dec.**
+   - Mwariki C film cut so it no longer shows the Bahati number.
+   - "Since 2023".
+   - Welcome intro (once per visit, tap to skip).
+   - Tap sounds, on by default, with a mute button.
+   - Key-handover photo as a full-screen hero. This replaced the rounded inset hero.
+   - Motto and flag; one phone number.
+   - Speed pass: WebP photos in four widths, home page about 1.3 MB on phones.
+   - Final prices; "Plots on sale"; sales copy.
+   - Phone layout: WhatsApp and Call bar at the bottom, swipe row of plots.
+   - Tablet layout.
+   - January prices from 1 Jan 2027; a sitemap with last-changed dates; a lighter header logo.
+
+## Open branches worth knowing
+
+- **`feat/devun-style` (`2418aff`):** iOS-style menu dropdown. Waiting for the owner's approval. It is now about 30 commits behind `main` and was built on the old header, so it must be rebuilt on current `main` before it can go live.
+- **`claude/seo-share-tags-analytics` (`a74b6bf`):** share tags and analytics from another session. Not merged; check it against `main` before using it.
+- **About 40 other branches.** Most are already in `main`. `fix/office-nairobi` was reverted on purpose.
+
+## Waiting on the owner
+
+- Approval for the iOS menu.
+- Title handover details.
+- Search Console verification code.
+- Google Business Profile link.
+- Team photos.
+- Real testimonials, with consent.
+- The original drone files without the burned-in words.
+
+## Rules that keep being asked for
+
+See `CLAUDE.md`. In short:
+- Never invent facts.
+- Label AI media.
+- WhatsApp only, no fake forms.
+- Branch first; nothing goes to `main` without the owner's yes.
+- No secrets in chat or in git.
+- Agents one at a time or in small groups.
+- The owner is often near their usage limit, so keep the work lean.

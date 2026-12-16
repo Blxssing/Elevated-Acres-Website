@@ -2,6 +2,8 @@
 
 @AGENTS.md
 
+Before any work, read `docs/PROJECT-STATE.md`: what is live, the owner's current facts and prices, open branches and what is waiting on the owner. Update it when that changes.
+
 ## The product
 
 Elevated Acres Housing Co-op Society is a Kenyan real estate developer. The site shows only developments it owns, manages, or is officially authorised to market. It is not an open marketplace.
