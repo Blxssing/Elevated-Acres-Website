@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMetadata(page);
 
 const jsonLd = pageJsonLd({
   ...page,
-  crumbs: [{ name: "Home", path: "/" }, { name: "Plots for sale", path: "/plots-for-sale" }, { name: "Mwariki C", path: "/mwariki-c" }],
+  crumbs: [{ name: "Home", path: "/" }, { name: "Plots on sale", path: "/plots-for-sale" }, { name: "Mwariki C", path: "/mwariki-c" }],
   place: {
     name: "Mwariki C",
     locality: "Mwariki",

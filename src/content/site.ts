@@ -30,7 +30,7 @@ export function whatsappLink(message?: string) {
 }
 
 export const nav = [
-  { href: "/plots-for-sale", label: "Plots for sale" },
+  { href: "/plots-for-sale", label: "Plots on sale" },
   { href: "/locations", label: "Locations" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#visit", label: "Visit us" },
