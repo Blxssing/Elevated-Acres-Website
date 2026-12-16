@@ -49,6 +49,24 @@ const WA_HELLO = wa("Hello Elevated Acres, I'd like to know more about your plot
 /* the society's motto with the Kenyan flag (owner, 16 Dec) */
 const FLAG_KE = `<svg class="flag-ke" viewBox="0 0 30 20" role="img" aria-label="Flag of Kenya"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6" fill="#000"/><rect y="7" width="30" height="6" fill="#b00"/><rect y="14" width="30" height="6" fill="#060"/><path d="M10.6 17.2L19.4 2.8M19.4 17.2L10.6 2.8" stroke="#fff" stroke-width=".7" stroke-linecap="round"/><path d="M15 2.6c2.7 1.7 3.7 4.6 3.7 7.4s-1 5.7-3.7 7.4c-2.7-1.7-3.7-4.6-3.7-7.4s1-5.7 3.7-7.4z" fill="#b00"/><path d="M15 2.6c-2.7 1.7-3.7 4.6-3.7 7.4s1 5.7 3.7 7.4c-1.3-1.9-1.8-4.6-1.8-7.4s.5-5.5 1.8-7.4zM15 2.6c2.7 1.7 3.7 4.6 3.7 7.4s-1 5.7-3.7 7.4c1.3-1.9 1.8-4.6 1.8-7.4s-.5-5.5-1.8-7.4z" fill="#000"/><ellipse cx="15" cy="10" rx=".8" ry="3" fill="#fff"/></svg>`;
 const MOTTO = `<p class="motto">${FLAG_KE}<span>Purchase a piece of Kenya</span></p>`;
+/* Speed pass (16 Dec): every photo is served as WebP in four widths (scripts/site/make-webp.py),
+   so a phone on mobile data takes a ~480-800 px copy instead of the 1-2 MB original. */
+const WEBP = JSON.parse(readFileSync(new URL("./webp-sizes.json", import.meta.url), "utf8"));
+const webpSet = (name) => WEBP[name].map((w) => `media/${name}-w${w}.webp ${w}w`).join(", ");
+const webpMid = (name) => WEBP[name].find((w) => w >= 800) || WEBP[name][WEBP[name].length - 1];
+function respImgs(html) {
+  return html
+    .replace(/<img\b[^>]*>/g, (tag) => {
+      const m = tag.match(/\ssrc="media\/([A-Za-z0-9_.-]+?)(?:-sm)?\.jpg"/);
+      if (!m || !WEBP[m[1]]) return tag;
+      const name = m[1];
+      let t = tag.replace(/\ssrcset="[^"]*"/, "").replace(/\ssrc="[^"]*"/, ` src="media/${name}-w${webpMid(name)}.webp" srcset="${webpSet(name)}"`);
+      if (!/\ssizes=/.test(t)) t = t.replace(/^<img/, '<img sizes="(max-width: 760px) 100vw, 50vw"');
+      return t;
+    })
+    // the full-screen photo viewer opens the largest WebP, not the original JPG
+    .replace(/"src":"media\/([A-Za-z0-9_.-]+?)\.jpg"/g, (all, name) => WEBP[name] ? `"src":"media/${name}-w${WEBP[name][WEBP[name].length - 1]}.webp"` : all);
+}
 const btn = (href, text, kind = "", ic = "arrow") =>
   `<a class="btn ${kind}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic === "wa" ? waIcon() : ""}<span>${text}</span>${ic === "arrow" ? icon("arrow", "arrow") : ""}</a>`;
 
@@ -110,7 +128,7 @@ const lcard = (p, plot = null) => {
   const data = plot ? ` data-plot data-area="${p.area}" data-price="${offerPrice(plot.price)}" data-price-full="${plot.jan}"` : "";
   return `
 <article class="lcard"${data}>
-  <a class="lcard__photo" href="${p.page}" tabindex="-1" aria-hidden="true"><img src="${p.img}" width="${p.imgW}" height="${p.imgH}" alt="" loading="lazy" decoding="async"><span class="pcard__tag">${p.badge}</span><span class="lcard__deal" data-offer>5% off cash</span></a>
+  <a class="lcard__photo" href="${p.page}" tabindex="-1" aria-hidden="true"><img sizes="(max-width: 760px) 92vw, 400px" src="${p.img}" width="${p.imgW}" height="${p.imgH}" alt="" loading="lazy" decoding="async"><span class="pcard__tag">${p.badge}</span><span class="lcard__deal" data-offer>5% off cash</span></a>
   <div class="lcard__body">
     <p class="lcard__area">${p.areaLine}</p>
     <h3><a href="${p.page}">${p.name}</a></h3>
@@ -210,7 +228,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
       : `<a href="${h}"${key === k ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const tab = (h, t, k, ic, cls = "") =>
     `<a class="${cls}" href="${h}"${key === k ? ' aria-current="page"' : ""}${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${t}</span></a>`;
-  const html = `<!DOCTYPE html>
+  let html = `<!DOCTYPE html>
 <html lang="en-KE">
 <head>
 <meta charset="utf-8">
@@ -296,6 +314,7 @@ ${contactBand(project)}
 <script src="js/site.js"></script>
 </body>
 </html>`;
+  html = respImgs(html);
   writeFileSync(new URL(file, out), html);
   // the live site (Next.js): the same markup, links and media paths rewritten
   const live = html.slice(html.indexOf(">", html.indexOf("<body")) + 1, html.indexOf('<script src="js/gsap.min.js">'))
@@ -423,7 +442,7 @@ const reelSection = `
       <ul class="dv-reel__track" data-dv-track>${REEL.map((c, i) => `
         <li class="dv-rcard${PORTRAIT.test(c.src) ? "" : " dv-rcard--l"}" data-dv-rcard style="--glow:${c.glow}">
           <a href="${c.p.page}" aria-label="${c.p.name}, ${c.meta}. See the project"${i === 2 || i === 3 ? "" : ' tabindex="-1"'}${PORTRAIT.test(c.src) ? "" : ` style="background-image:url(${c.src.replace(/\.jpg$/, "-blur.jpg")})"`}>
-            <img src="${c.src}" alt="${c.alt}" loading="lazy" decoding="async"${c.pos && PORTRAIT.test(c.src) ? ` style="object-position:${c.pos}"` : ""}>
+            <img src="${c.src}" sizes="(max-width: 760px) 80vw, 400px" alt="${c.alt}" loading="lazy" decoding="async"${c.pos && PORTRAIT.test(c.src) ? ` style="object-position:${c.pos}"` : ""}>
             <span class="dv-rcard__price"><strong>${dual(ksh(c.x.price), ksh(c.x.jan))}</strong><span class="dv-rcard__tag" data-offer>Christmas price</span></span>
             <span class="dv-rcard__txt"><span class="dv-rcard__badge">${c.p.badge}</span><strong>${c.p.name}</strong><span>${c.meta}</span></span>
             <span class="dv-rcard__veil" aria-hidden="true"></span>
@@ -503,7 +522,7 @@ ${reelSection}
           <dl class="dv-proj__facts"><dt>location</dt><dd>${p.areaLine}</dd><dt>plot size</dt><dd>${size}</dd><dt>cash price from</dt><dd>${proofPrice(low)}</dd></dl>
           <span class="dv-num" aria-hidden="true">0${i + 1}</span>
         </div>
-        ${tiles.map(([src, alt], k) => `<figure class="dv-tile dv-tile--${k}" data-dv-tile="${FROM[k]}"><img src="${src}" alt="${alt}" loading="lazy" decoding="async"></figure>`).join("")}
+        ${tiles.map(([src, alt], k) => `<figure class="dv-tile dv-tile--${k}" data-dv-tile="${FROM[k]}"><img src="${src}" sizes="(max-width: 760px) 60vw, 34vw" alt="${alt}" loading="lazy" decoding="async"></figure>`).join("")}
         <span class="dv-frame dv-frame--proj" aria-hidden="true"></span>
       </div>
     </article>`).join("")}

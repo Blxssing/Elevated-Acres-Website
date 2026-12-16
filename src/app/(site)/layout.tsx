@@ -10,11 +10,11 @@ import "./site.css";
 // the owner on 8 Dec. It is separate from the older pages' layout in (legacy), so the two
 // stylesheets never meet; moving between the two is a full page load. Type: Playfair Display
 // (headings, 500/600) and Inter (body, 400/500/600), self-hosted by next/font.
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], display: "swap", variable: "--font-playfair" });
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["500", "600"], display: "swap", preload: false, variable: "--font-playfair" });
 // Owner's references (15 Dec): a Helvetica-style grotesk and a script on the homepage,
 // Oswald on the product pages' slider.
 const interTight = Inter_Tight({ subsets: ["latin"], weight: ["300", "400", "500"], display: "swap", variable: "--font-grotesk" });
-const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600", "700"], display: "swap", variable: "--font-oswald" });
+const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600", "700"], display: "swap", preload: false, variable: "--font-oswald" });
 const allura = Allura({ subsets: ["latin"], weight: "400", display: "swap", variable: "--font-script" });
 const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-inter" });
 
