@@ -67,7 +67,7 @@ export function initDevun() {
     if (!RM) {
       const st = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 });
       // hero: the photo drifts, the wordmark lifts away
-      gsap.to(q("img", q("[data-dv-media]")), { yPercent: 12, scale: 1.08, ease: "none", scrollTrigger: st(q("[data-dv-hero]"), "top top", "bottom top") });
+      // the hero photo stays still and unzoomed (owner, 16 Dec: no zooming, keep it sharp)
       // split headings: line one from the left, line two from the right, meeting as you scroll in
       qa(".dv-split").forEach((h) => {
         const t = st(h, "top bottom", "top 40%");

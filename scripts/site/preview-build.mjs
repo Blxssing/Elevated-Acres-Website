@@ -178,16 +178,16 @@ const contactBand = (project) => `
   </div>
 </section>`;
 
-/* the row of page links under the top bar, on every page and every screen size (owner, 16 Dec) */
+/* page links in the centred glass pill of the header (owner, 16 Dec: header layout after his reference) */
 const NAV = [
   ["index.html", "Home", "home"],
   ["plots.html", "Plots for sale", "plots"],
-  ["bahati.html", "Bahati Elevated Gardens", "bahati"],
+  ["bahati.html", "Bahati", "bahati"],
   ["mwariki.html", "Mwariki C", "mwariki"],
   ["projects.html", "Projects", "projects"],
   ["buy-safely.html", "Buy safely", "safe"],
   ["abroad.html", "From abroad", "abroad"],
-  ["#contact-us", "Contact us", "contact"],
+  ["#contact-us", "Contact", "contact"],
 ];
 
 function page({ file, title, key, light = false, body, home = false, project = null }) {
@@ -200,7 +200,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
   } : { visit: WA_VISIT, inq: WA_INQ, abroad: WA_ABROAD, hello: WA_HELLO };
   const nav = NAV.map(([h, t, k]) =>
     k === "home"
-      ? `<a class="pagenav__home" href="${h}"${key === k ? ' aria-current="page"' : ""}>${icon("home")}<span>Home</span></a>`
+      ? `<a href="${h}"${key === k ? ' aria-current="page"' : ""}>${icon("home")}<span>Home</span></a>`
       : `<a href="${h}"${key === k ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const tab = (h, t, k, ic, cls = "") =>
     `<a class="${cls}" href="${h}"${key === k ? ' aria-current="page"' : ""}${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${t}</span></a>`;
@@ -220,11 +220,14 @@ function page({ file, title, key, light = false, body, home = false, project = n
   <a class="offer-strip" href="index.html#offer" data-offer><strong>Christmas offer:</strong> <span class="offer-strip__long">5% off the cash price on every project.</span><span class="offer-strip__short">5% off cash prices.</span> <span class="offer-strip__end">Ends Thu 31 Dec</span>${icon("arrow")}</a>
   <div class="wrap">
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
-    <span class="header-cta">${btn(L.visit, "Book a site visit", "", "wa")}</span>
-    <button class="sound-btn" type="button" aria-pressed="true" aria-label="Tap sounds on" title="Mute tap sounds" data-sound-btn>${icon("sndOn", "snd-on")}${icon("sndOff", "snd-off")}</button>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>${icon("menu")}<span>Menu</span></button>
+    <nav class="hnav" aria-label="Pages"><div class="hnav__pill">${nav}</div></nav>
+    <div class="hdr-end">
+      <a class="hicon" href="plots.html" aria-label="Search plots for sale">${icon("search")}</a>
+      <button class="sound-btn" type="button" aria-pressed="true" aria-label="Tap sounds on" title="Mute tap sounds" data-sound-btn>${icon("sndOn", "snd-on")}${icon("sndOff", "snd-off")}</button>
+      <a class="hcta" href="${L.visit}" target="_blank" rel="noopener"><span>Book a visit</span><span class="hcta__dot">${icon("arrow")}</span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>${icon("menu")}<span>Menu</span></button>
+    </div>
   </div>
-  <nav class="pagenav" aria-label="Pages"><div class="pagenav__in">${nav}</div></nav>
   <div class="menu" id="site-menu" data-menu data-lenis-prevent hidden>
     <div class="menu__col">
       <p class="label muted">Pages</p>
@@ -444,7 +447,7 @@ page({
   <span class="dv-loader__skip"><span class="dv-loader__touch">Tap</span><span class="dv-loader__mouse">Click</span> to skip</span>
 </div>
 <section class="dv-hero" data-dv-hero>
-  <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px)" srcset="media/photo-13.jpg" width="900" height="1600"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" width="1920" height="820" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens" fetchpriority="high"></picture></div>
+  <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="media/home-keys-portrait-720.webp 720w, media/home-keys-portrait-1080.webp 1080w" sizes="100vw" width="1080" height="1921"><source type="image/webp" srcset="media/home-keys-1280.webp 1280w, media/home-keys-1920.webp 1920w, media/home-keys-2560.webp 2560w" sizes="100vw"><img class="dv-hero__keys" src="media/home-keys-1920.jpg" width="1920" height="1280" alt="One person handing house keys to another at sunset" fetchpriority="high"></picture></div>
   <div class="wrap dv-hero__ui">
     <ul class="dv-hero__cats" data-dv-fade><li>Ready-title plots</li><li>Bahati · Mwariki C</li><li>Nakuru County</li></ul>
     <h1 class="dv-hero__mark"><span class="dv-hero__line" data-dv-mark>Elevated</span> <span class="dv-hero__line" data-dv-mark>Acres</span><span class="sr-only">: ready-title plots for sale in Nakuru</span></h1>
