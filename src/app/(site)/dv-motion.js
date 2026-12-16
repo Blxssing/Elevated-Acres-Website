@@ -15,27 +15,25 @@ export function initDevun() {
     const loader = q("[data-dv-loader]"), header = q("[data-header]");
     const marks = qa("[data-dv-mark]"), fades = qa("[data-dv-fade]");
     const done = () => { loader.style.visibility = "hidden"; root.style.overflow = ""; lenis && lenis.start(); };
-    if (RM || location.search.includes("nointro") || scrollY > 0) done();
+    const seen = root.classList.contains("intro-seen");
+    if (RM || seen || location.search.includes("nointro") || scrollY > 0) done();
     else {
-      // Every homepage load (owner, 15 Dec): 000 to 100, then the white sheet lifts on a curve.
+      // Welcome intro (Kev, 16 Dec), once per visit. The words already move in CSS from the first
+      // paint; here the sheet lifts on a curve about 1.45 s after the page started, or at once
+      // if the scripts arrived later than that, and the hero comes in behind it.
+      try { sessionStorage.setItem("ea-intro", "1"); } catch (e) {}
       root.style.overflow = "hidden"; lenis && lenis.stop();
-      const digits = qa(".dv-digit > span", loader), bar = q("[data-dv-bar]");
-      const n = { v: 0 };
-      const paint = () => {
-        const s = String(Math.round(n.v)).padStart(3, "0");
-        digits.forEach((d, i) => (d.style.transform = `translateY(${-Number(s[i]) * 10}%)`));
-      };
       gsap.set(marks, { xPercent: -30, autoAlpha: 0 });
       gsap.set(fades, { autoAlpha: 0, y: 16 });
       gsap.set(header, { autoAlpha: 0 });
-      const tl = gsap.timeline({ onComplete: done });
-      tl.to(n, { v: 100, duration: 1.1, ease: "power2.inOut", onUpdate: paint }, 0)
-        .fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0)
-        .to(q(".dv-loader__in", loader), { autoAlpha: 0, y: -20, duration: 0.25, ease: "power2.in" }, 1.2)
-        .fromTo(loader, { clipPath: "ellipse(62% 190% at 50% 0%)" }, { clipPath: "ellipse(62% 0% at 50% 0%)", duration: 0.85, ease: "power3.inOut" }, 1.3)
-        .to(marks, { xPercent: 0, autoAlpha: 1, duration: 1, stagger: 0.08, ease: "expo.out" }, 1.5)
-        .to([header, ...fades], { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power2.out" }, 1.75);
-      const skip = () => tl.progress() < 1 && tl.progress(1);
+      const wait = Math.max(0, 1.45 - performance.now() / 1000);
+      const tl = gsap.timeline({ onComplete: done, delay: wait });
+      tl.to([q(".dv-loader__in", loader), q(".dv-loader__skip", loader)], { autoAlpha: 0, y: -24, duration: 0.3, ease: "power2.in" }, 0)
+        .fromTo(loader, { clipPath: "ellipse(62% 190% at 50% 0%)" }, { clipPath: "ellipse(62% 0% at 50% 0%)", duration: 0.8, ease: "power3.inOut" }, 0.1)
+        .to(marks, { xPercent: 0, autoAlpha: 1, duration: 1, stagger: 0.08, ease: "expo.out" }, 0.3)
+        .to([header, ...fades], { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.06, ease: "power2.out" }, 0.55);
+      // a tap, key or scroll lifts the sheet straight away, twice as fast
+      const skip = () => { if (tl.progress() === 0) tl.restart(false); tl.timeScale(2); };
       loader.addEventListener("click", skip);
       ["keydown", "wheel", "touchstart"].forEach((ev) => addEventListener(ev, skip, { once: true, passive: true }));
     }

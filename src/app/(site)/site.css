@@ -876,17 +876,31 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 .dv-btn:active { transform: scale(.97); }
 .dv-script { font-family: var(--font-script), cursive; font-size: clamp(1.75rem, 2.6vw, 2.5rem); line-height: 1; text-transform: none; letter-spacing: 0; }
 
-/* loader and curtain */
+/* welcome intro and curtain (Kev, 16 Dec): a warm sheet, the logo, "Welcome to" in the script,
+   ELEVATED ACRES rising letter by letter, a gold rule, then the sheet lifts on a curve.
+   Once per visit (html.intro-seen after the first), never with reduced motion, tap to skip. */
 .dv-loader { display: none; }
-.js .dv-loader { display: grid; position: fixed; inset: 0; z-index: 200; background: #fff; place-items: center; cursor: pointer; }
-.dv-loader__in { display: grid; justify-items: center; gap: 1.25rem; }
-.dv-loader__logo { width: min(280px, 60vw); height: auto; }
-.dv-loader__bar { width: min(220px, 50vw); height: 3px; background: rgb(20 20 20 / .08); overflow: hidden; }
-.dv-loader__bar i { display: block; height: 100%; background: var(--dv-sand); transform-origin: left; transform: scaleX(0); }
-.dv-loader__count { display: flex; font-size: clamp(2rem, 4vw, 3rem); font-weight: 400; line-height: 1; height: 1em; overflow: hidden; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
-.dv-digit { display: block; height: 1em; overflow: hidden; }
-.dv-digit > span { display: block; transition: transform 180ms var(--ease-out); }
-.dv-digit i { display: block; height: 1em; font-style: normal; }
+.js:not(.intro-seen) .dv-loader { display: grid; position: fixed; inset: 0; z-index: 200; place-items: center; cursor: pointer; overflow: hidden;
+  background: radial-gradient(120% 85% at 50% 42%, #fffdf8 0%, #f8f1e3 58%, #efe3cb 100%); }
+@media (prefers-reduced-motion: reduce) { .js .dv-loader { display: none !important; } }
+.dv-loader__in { display: grid; justify-items: center; text-align: center; padding-inline: var(--pad); }
+.dv-loader__logo { width: min(150px, 36vw); height: auto; margin-bottom: clamp(1rem, 3vh, 1.75rem); animation: dvl-logo .8s var(--ease-out) both; }
+.dv-loader__hello { font-family: var(--font-script), cursive; color: #9a7630; font-size: clamp(2rem, 6vw, 3.25rem); line-height: 1; animation: dvl-up .7s .28s var(--ease-out) both; }
+.dv-loader__name { display: flex; flex-wrap: wrap; justify-content: center; column-gap: .26em; margin-top: .12em;
+  font-size: clamp(2.6rem, 10vw, 7rem); font-weight: 300; line-height: .95; letter-spacing: -.045em; text-transform: uppercase; color: var(--dv-ink); }
+.dv-loader__word { display: inline-flex; overflow: hidden; padding-bottom: .08em; }
+.dv-loader__word + .dv-loader__word { color: var(--dv-brown); }
+.dv-loader__ch { display: inline-block; animation: dvl-rise .8s calc(.4s + var(--i) * 32ms) cubic-bezier(.16, 1, .3, 1) both; }
+.dv-loader__rule { display: block; width: min(240px, 52vw); height: 1px; margin-top: clamp(1.1rem, 3vh, 1.6rem); background: rgb(20 20 20 / .12); overflow: hidden; }
+.dv-loader__rule i { display: block; height: 100%; background: var(--dv-sand); transform-origin: center; animation: dvl-draw .8s .75s cubic-bezier(.65, 0, .35, 1) both; }
+.dv-loader__tag { margin-top: .9rem; font-size: .8125rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dv-muted); animation: dvl-up .6s .95s var(--ease-out) both; }
+.dv-loader__skip { position: absolute; left: 0; right: 0; bottom: calc(1.25rem + env(safe-area-inset-bottom)); text-align: center;
+  font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dv-muted); animation: dvl-fade .5s .9s both; }
+@keyframes dvl-logo { from { opacity: 0; transform: translateY(10px) scale(.94); } }
+@keyframes dvl-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes dvl-rise { from { transform: translateY(110%); } }
+@keyframes dvl-draw { from { transform: scaleX(0); } }
+@keyframes dvl-fade { from { opacity: 0; } }
 
 /* hero */
 .dv-hero { position: relative; min-height: 100svh; color: #fff; display: grid; isolation: isolate; }
