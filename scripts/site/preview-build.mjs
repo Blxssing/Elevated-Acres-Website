@@ -298,15 +298,9 @@ ${contactBand(project)}
   </div>
 </footer>
 <a class="wa-fab" href="${project ? waTo(project, enquireMsg(project)) : WA_HELLO}" target="_blank" rel="noopener">${waIcon()}<span>WhatsApp us</span></a>
-<nav class="tabbar" aria-label="Quick links">${project ? `
-  ${tab("index.html", "Home", "home", icon("home"))}
-  ${tab("#visit", "Visit", "visit", icon("cal"))}
-  ${tab("#contact-us", "Contact", "contact", icon("chat"))}
-  ${tab(waTo(project, enquireMsg(project)), "WhatsApp", "wa", waIcon(), "tab-wa")}` : `
-  ${tab("index.html", "Home", "home", icon("home"))}
-  ${tab("plots.html", "Plots", "plots", icon("grid"))}
-  ${tab("#contact-us", "Contact", "contact", icon("chat"))}
-  ${tab(WA_HELLO, "WhatsApp", "wa", waIcon(), "tab-wa")}`}
+<nav class="tabbar" aria-label="Talk to us">
+  <a class="tab-wa" href="${project ? waTo(project, enquireMsg(project)) : WA_HELLO}" target="_blank" rel="noopener">${waIcon()}<span>WhatsApp</span></a>
+  <a class="tab-call" href="tel:+254705563546">${icon("phone")}<span>Call 0705 563 546</span></a>
 </nav>
 <div class="sheet" data-sheet aria-hidden="true"><div class="sheet__backdrop" data-close></div><div class="sheet__card" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1"></div></div>
 <script src="js/gsap.min.js"></script>

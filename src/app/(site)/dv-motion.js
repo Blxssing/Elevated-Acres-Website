@@ -40,7 +40,10 @@ export function initDevun() {
 
     // project reel: one card per scroll step, the centre card large, the rest smaller and veiled
     const reel = q("[data-dv-reel]");
-    if (reel) {
+    // phones (under 768px): the cards sit in a plain swipe row in CSS, so no pin and no scroll steps
+    const PHONE = matchMedia("(max-width: 767px)").matches;
+    if (reel && PHONE) qa("[data-dv-rcard] a", reel).forEach((a) => (a.tabIndex = 0));
+    if (reel && !PHONE) {
       const cards = qa("[data-dv-rcard]", reel), glow = q("[data-dv-glow]", reel), START = 2, STEPS = 3;
       const layout = (p) => {
         const step = cards[0].offsetWidth * 0.84;
