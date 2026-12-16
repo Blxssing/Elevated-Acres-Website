@@ -80,7 +80,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-KE" suppressHydrationWarning className={`${playfair.variable} ${inter.variable} ${interTight.variable} ${oswald.variable} ${allura.variable}`}>
       <head>
         {/* reveals and the opening only hide content once JavaScript is known to run; the welcome intro shows once per visit */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ea-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__eaInit)document.documentElement.classList.remove('js')},3000)" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__eaInit)document.documentElement.classList.remove('js')},3000)" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(business) }} />
       </head>
       <body>

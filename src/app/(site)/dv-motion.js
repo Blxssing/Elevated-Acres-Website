@@ -15,7 +15,7 @@ export function initDevun() {
     const loader = q("[data-dv-loader]"), header = q("[data-header]");
     const marks = qa("[data-dv-mark]"), fades = qa("[data-dv-fade]");
     const done = () => { loader.style.visibility = "hidden"; root.style.overflow = ""; lenis && lenis.start(); };
-    const seen = root.classList.contains("intro-seen");
+    const seen = false;
     if (RM || seen || location.search.includes("nointro") || scrollY > 0) done();
     else {
       // Welcome intro (Kev, 16 Dec), once per visit. The words already move in CSS from the first
@@ -26,7 +26,7 @@ export function initDevun() {
       gsap.set(marks, { xPercent: -30, autoAlpha: 0 });
       gsap.set(fades, { autoAlpha: 0, y: 16 });
       gsap.set(header, { autoAlpha: 0 });
-      const wait = Math.max(0, 1.45 - performance.now() / 1000);
+      const wait = 600; // TEST ONLY: hold the intro
       const tl = gsap.timeline({ onComplete: done, delay: wait });
       tl.to([q(".dv-loader__in", loader), q(".dv-loader__skip", loader)], { autoAlpha: 0, y: -24, duration: 0.3, ease: "power2.in" }, 0)
         .fromTo(loader, { clipPath: "ellipse(62% 190% at 50% 0%)" }, { clipPath: "ellipse(62% 0% at 50% 0%)", duration: 0.8, ease: "power3.inOut" }, 0.1)
