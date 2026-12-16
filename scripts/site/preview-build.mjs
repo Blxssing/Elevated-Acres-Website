@@ -428,7 +428,7 @@ const reelSection = `
 <section class="dv-reel" data-dv-reel aria-label="Our projects">
   <div class="dv-reel__pin">
     <div class="wrap dv-reel__head">
-      <p class="dv-cap">Two projects in Nakuru.<br>Scroll to choose yours.</p>
+      <p class="dv-cap">Two projects in Nakuru.<br><span class="ph-only">Swipe</span><span class="ph-hide">Scroll</span> to choose yours.</p>
       <h2 class="dv-reel__h"><span>Plots</span><span>on sale</span></h2>
     </div>
     <div class="dv-reel__stage">

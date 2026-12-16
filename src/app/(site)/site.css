@@ -1203,3 +1203,5 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .tabbar a .icon { width: 20px; height: 20px; }
 }
 @media (max-width: 380px) { .tabbar a { font-size: .9375rem; } .tabbar a.tab-call span { font-size: .875rem; } }
+.ph-only { display: none; }
+@media (max-width: 767px) { .ph-only { display: inline; } .ph-hide { display: none; } }
