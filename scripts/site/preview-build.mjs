@@ -90,8 +90,8 @@ const P = {
     img: "media/photo-14-sm.jpg", imgW: 900, imgH: 552, alt: "Aerial view of the Bahati Elevated Gardens land, outlined in yellow beside the tarmac road",
     facts: ["Ready titles", "50 × 100 ft", "On the highway"],
     plots: [
-      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", short: "On the highway", price: 1500000, jan: 1500000 },
-      { id: "bahati-far", label: "Plot further from the highway", short: "Further from the highway", price: 1200000, jan: 1200000 },
+      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", short: "On the highway", price: 1500000, jan: 1580000 },
+      { id: "bahati-far", label: "Plot further from the highway", short: "Further from the highway", price: 1200000, jan: 1260000 },
     ],
   },
   mwariki: {
@@ -100,8 +100,8 @@ const P = {
     img: "media/mwariki-c-720.jpg", imgW: 720, imgH: 404, alt: "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road",
     facts: ["Ready titles", "50 × 100 ft", "Next to the national park"],
     plots: [
-      { id: "mwariki-park", label: "Plot close to the national park", short: "Close to the national park", price: 750000, jan: 750000 },
-      { id: "mwariki-far", label: "Plot further from the park", short: "Further from the park", price: 650000, jan: 650000 },
+      { id: "mwariki-park", label: "Plot close to the national park", short: "Close to the national park", price: 750000, jan: 790000 },
+      { id: "mwariki-far", label: "Plot further from the park", short: "Further from the park", price: 650000, jan: 685000 },
     ],
   },
 };
@@ -112,8 +112,8 @@ const lowOf = (p) => Math.min(...p.plots.map((x) => x.price));
 const ALL_PLOT_LIST = () => PROJECTS.flatMap((p) => p.plots);
 const janOf = (n) => { const x = ALL_PLOT_LIST().find((y) => y.price === n); if (!x) throw new Error("no January price for " + n); return x.jan; };
 const dual = (dec, jan) => dec === jan ? dec : `<span data-jan="${jan}">${dec}</span>`;
-// owner's new prices (16 Dec): no January rise until he gives January prices
-const UPDATED_JAN = UPDATED;
+// January prices approved by the owner (16 Dec): full prices without the 5%
+const UPDATED_JAN = "1 Jan 2027";
 const waTo = (p, msg) => `https://wa.me/${p.num}?text=` + encodeURIComponent(msg);
 const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
 const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + (plot.label.charAt(0).toLowerCase() + plot.label.slice(1)) + " at " : ""}${p.name}. Please share more details.`;
