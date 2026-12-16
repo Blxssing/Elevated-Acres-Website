@@ -180,6 +180,13 @@ const NAV = [
 ];
 
 function page({ file, title, key, light = false, body, home = false, project = null }) {
+  const pr = project || P.bahati;
+  const L = project ? {
+    visit: waTo(project, `Hello Elevated Acres, I'd like to book a site visit to ${project.name}. The day that suits me is: `),
+    inq: waTo(project, enquireMsg(project)),
+    abroad: waTo(project, `Hello Elevated Acres, I live abroad and I'd like a video-call visit of ${project.name}. My time zone is: `),
+    hello: waTo(project, enquireMsg(project)),
+  } : { visit: WA_VISIT, inq: WA_INQ, abroad: WA_ABROAD, hello: WA_HELLO };
   const nav = NAV.map(([h, t, k]) =>
     k === "home"
       ? `<a class="nav-home" href="${h}"${key === k ? ' aria-current="page"' : ""}>${icon("home")}<span>Home</span></a>`
@@ -203,7 +210,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
   <div class="wrap">
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
     <nav class="nav" aria-label="Main">${nav}</nav>
-    <span class="header-cta">${btn(WA_VISIT, "Book a site visit", "", "wa")}</span>
+    <span class="header-cta">${btn(L.visit, "Book a site visit", "", "wa")}</span>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>${icon("menu")}<span>Menu</span></button>
   </div>
   <div class="menu" id="site-menu" data-menu data-lenis-prevent hidden>
@@ -216,12 +223,12 @@ function page({ file, title, key, light = false, body, home = false, project = n
     </div>
     <div class="menu__col">
       <p class="label muted">Talk to us</p>
-      <a class="btn" href="${WA_INQ}" target="_blank" rel="noopener">${waIcon()}<span>Inquire now</span></a>
+      <a class="btn" href="${L.inq}" target="_blank" rel="noopener">${waIcon()}<span>Inquire now</span></a>
       <ul class="menu__acts">
-        <li><a href="${WA_VISIT}" target="_blank" rel="noopener">${icon("cal")}Book a site visit</a></li>
+        <li><a href="${L.visit}" target="_blank" rel="noopener">${icon("cal")}Book a site visit</a></li>
         <li><a href="plots.html">${icon("search")}See plot prices</a></li>
-        <li><a href="${WA_ABROAD}" target="_blank" rel="noopener">${waIcon()}Video-call visit</a></li>
-        <li><a href="tel:+254705563546">${icon("phone")}Call 0705 563 546</a></li>
+        <li><a href="${L.abroad}" target="_blank" rel="noopener">${waIcon()}Video-call visit</a></li>
+        <li><a href="tel:+${pr.num}">${icon("phone")}Call ${pr.show}</a></li>
         <li><a href="mailto:${EMAIL}">${icon("mail")}${EMAIL}</a></li>
       </ul>
     </div>
@@ -245,7 +252,7 @@ ${contactBand(project)}
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="plots.html">Plots for sale</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="mwariki.html">Mwariki C</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
     <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday, 8am to 5pm</p><p style="margin-top:.75rem"><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
-    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">Bahati: 0705 563 546</a></li><li><a href="tel:+254710974092">Mwariki C: 0710 974 092</a></li><li><a href="${WA_HELLO}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
+    <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">Bahati: 0705 563 546</a></li><li><a href="tel:+254710974092">Mwariki C: 0710 974 092</a></li><li><a href="${L.hello}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="mailto:${EMAIL}">${EMAIL}</a></li></ul></div>
     <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
 </footer>
