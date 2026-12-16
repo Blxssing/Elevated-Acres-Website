@@ -415,16 +415,23 @@ const reelSection = `
   </div>
 </section>`;
 const FROM = ["l", "u", "r", "d", "l", "r"];
+/* welcome intro (Kev, 16 Dec): "Welcome to Elevated Acres", each letter rising out of a mask.
+   The letters move in CSS, so they play as soon as the page paints, before the scripts arrive. */
+let introI = 0;
+const introWords = ["Elevated", "Acres"].map((w) => `<span class="dv-loader__word">${[...w].map((c) => `<span class="dv-loader__ch" style="--i:${introI++}">${c}</span>`).join("")}</span>`).join("");
 page({
   file: "index.html", title: "Plots for Sale in Nakuru with Ready Titles | Elevated Acres", key: "home", home: true,
   body: `
 <div class="dv" data-dv>
 <div class="dv-loader" data-dv-loader data-intro aria-hidden="true">
   <div class="dv-loader__in">
-    <img class="dv-loader__logo" src="media/logo.png" width="970" height="653" alt="">
-    <span class="dv-loader__bar"><i data-dv-bar></i></span>
-    <span class="dv-loader__count" data-dv-count>${[0, 1, 2].map(() => `<span class="dv-digit"><span>${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((d) => `<i>${d}</i>`).join("")}</span></span>`).join("")}</span>
+    <img class="dv-loader__logo" src="media/logo-sm.png" width="485" height="326" alt="">
+    <p class="dv-loader__hello">Welcome to</p>
+    <p class="dv-loader__name">${introWords}</p>
+    <span class="dv-loader__rule"><i></i></span>
+    <p class="dv-loader__tag">Transforming lives since 2023</p>
   </div>
+  <span class="dv-loader__skip">Tap to skip</span>
 </div>
 <section class="dv-hero" data-dv-hero>
   <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px)" srcset="media/photo-13.jpg" width="900" height="1600"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" width="1920" height="820" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens" fetchpriority="high"></picture></div>
