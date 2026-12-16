@@ -453,7 +453,7 @@ page({
   <span class="dv-loader__skip"><span class="dv-loader__touch">Tap</span><span class="dv-loader__mouse">Click</span> to skip</span>
 </div>
 <section class="dv-hero" data-dv-hero>
-  <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="media/home-keys-portrait-720.webp 720w, media/home-keys-portrait-1080.webp 1080w" sizes="100vw" width="1080" height="1921"><source type="image/webp" srcset="media/home-keys-1280.webp 1280w, media/home-keys-1920.webp 1920w, media/home-keys-2560.webp 2560w" sizes="100vw"><img class="dv-hero__keys" src="media/home-keys-1920.jpg" width="1920" height="1280" alt="One person handing house keys to another at sunset" fetchpriority="high"></picture></div>
+  <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px) and (orientation: portrait)" type="image/webp" srcset="media/home-keys-portrait-720.webp 720w, media/home-keys-portrait-1080.webp 1080w" sizes="100vw" width="1080" height="1921"><source type="image/webp" srcset="media/home-keys-1280.webp 1280w, media/home-keys-1920.webp 1920w, media/home-keys-2560.webp 2560w, media/home-keys-2880.webp 2880w" sizes="100vw"><img class="dv-hero__keys" src="media/home-keys-1920.jpg" width="1920" height="1280" alt="One person handing house keys to another at sunset" fetchpriority="high"></picture></div>
   <div class="wrap dv-hero__ui">
     <ul class="dv-hero__cats" data-dv-fade><li>Ready-title plots</li><li>Bahati · Mwariki C</li><li>Nakuru County</li></ul>
     <h1 class="dv-hero__mark"><span class="dv-hero__line" data-dv-mark>Elevated</span> <span class="dv-hero__line" data-dv-mark>Acres</span><span class="sr-only">: ready-title plots for sale in Nakuru</span></h1>
