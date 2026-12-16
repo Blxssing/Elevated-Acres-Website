@@ -438,7 +438,7 @@ page({
     <span class="dv-loader__rule"><i></i></span>
     <p class="dv-loader__tag">Transforming lives since 2023</p>
   </div>
-  <span class="dv-loader__skip">Tap to skip</span>
+  <span class="dv-loader__skip"><span class="dv-loader__touch">Tap</span><span class="dv-loader__mouse">Click</span> to skip</span>
 </div>
 <section class="dv-hero" data-dv-hero>
   <div class="dv-hero__media" data-dv-media><picture><source media="(max-width: 760px)" srcset="media/photo-13.jpg" width="900" height="1600"><img src="media/v-27.0.jpg" srcset="media/v-27.0-sm.jpg 960w, media/v-27.0.jpg 1920w" sizes="100vw" width="1920" height="820" alt="Drone view of the Nakuru–Nyahururu Highway beside Bahati Elevated Gardens" fetchpriority="high"></picture></div>

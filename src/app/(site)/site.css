@@ -896,6 +896,8 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 .dv-loader__tag { margin-top: .9rem; font-size: .8125rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dv-muted); animation: dvl-up .6s .95s var(--ease-out) both; }
 .dv-loader__skip { position: absolute; left: 0; right: 0; bottom: calc(1.25rem + env(safe-area-inset-bottom)); text-align: center;
   font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dv-muted); animation: dvl-fade .5s .9s both; }
+.dv-loader__mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .dv-loader__touch { display: none; } .dv-loader__mouse { display: inline; } }
 @keyframes dvl-logo { from { opacity: 0; transform: translateY(10px) scale(.94); } }
 @keyframes dvl-up { from { opacity: 0; transform: translateY(14px); } }
 @keyframes dvl-rise { from { transform: translateY(110%); } }
