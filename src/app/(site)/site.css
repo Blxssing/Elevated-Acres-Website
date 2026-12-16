@@ -113,6 +113,7 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
   color: inherit; cursor: pointer; transition: background-color 200ms var(--ease-out), transform 160ms var(--ease-out);
 }
 .sound-btn:active { transform: scale(.95); }
+.sound-btn + .menu-btn { margin-left: -.75rem; }
 .sound-btn .icon { width: 20px; height: 20px; }
 .sound-btn .snd-off, .sound-btn[aria-pressed="false"] .snd-on { display: none; }
 .sound-btn[aria-pressed="false"] .snd-off { display: block; }
