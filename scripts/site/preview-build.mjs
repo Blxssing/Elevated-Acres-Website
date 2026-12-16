@@ -366,7 +366,7 @@ const DV_HELP = [
   ["media/titles-day-tent.jpg", 1280, 575, "Members seated under a tent on the land at a title handover", "Title and transfer", "Both projects have ready titles. We guide you through the transfer, and you do your own official title search too.", SV[3][3]],
 ];
 const DV_ABOUT = [
-  ["media/titles-day-land.jpg", 720, 1280, "Our team and members on the land on title handover day", "2023", "In land since", "Helping families in Nakuru buy land they can walk before they pay, since 2023."],
+  ["media/titles-day-land.jpg", 720, 1280, "Our team and members on the land on title handover day", "2023", "Transforming lives since", "Helping families in Nakuru buy land they can walk before they pay, since 2023."],
   ["media/office-front.jpg", 1440, 1080, "Lydia Arcade on Kenyatta Avenue, Nakuru", "50+", "Plots sold", "Members who bought with us and now hold their plots."],
   ["media/titles-day-tent.jpg", 1280, 575, "Members at the title handover event on the land", "CS/28660", "Registered co-operative", "Elevated Acres Housing Co-operative Society, with an office you can walk into: Lydia Arcade, 3rd Floor, Room 306."],
 ];
@@ -619,7 +619,7 @@ ${mediaGallery({
 <section class="section stone">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><h2>Buy from a registered co-operative</h2><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660, with an office in Nakuru you can walk into.</p></div>
-    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>In land since</dt><dd>2023, with 50+ plots sold</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd><dt>Open</dt><dd>Monday to Saturday, 8am to 5pm. Closed on Sundays.</dd></dl><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></div>
+    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Transforming lives since</dt><dd>2023, with 50+ plots sold</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd><dt>Open</dt><dd>Monday to Saturday, 8am to 5pm. Closed on Sundays.</dd></dl><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></div>
   </div>
 </section>
 ${closeFor(P.bahati)}`,
@@ -710,7 +710,7 @@ ${buySection(P.mwariki)}
 <section class="section">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><h2>Buy from a registered co-operative</h2><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660, with an office in Nakuru you can walk into.</p>${shareBtn(P.mwariki, "/mwariki-c")}</div>
-    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>In land since</dt><dd>2023, with 50+ plots sold</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd><dt>Open</dt><dd>Monday to Saturday, 8am to 5pm. Closed on Sundays.</dd><dt>Mwariki C sales</dt><dd><a class="textlink" href="tel:+${P.mwariki.num}">${P.mwariki.show}</a></dd></dl><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></div>
+    <div class="panel" data-reveal><dl class="facts"><dt>Registered</dt><dd>Reg. No. CS/28660</dd><dt>Transforming lives since</dt><dd>2023, with 50+ plots sold</dd><dt>Office</dt><dd>Lydia Arcade, Kenyatta Ave, 3rd Floor, Room 306, Nakuru</dd><dt>Open</dt><dd>Monday to Saturday, 8am to 5pm. Closed on Sundays.</dd><dt>Mwariki C sales</dt><dd><a class="textlink" href="tel:+${P.mwariki.num}">${P.mwariki.show}</a></dd></dl><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></div>
   </div>
 </section>
 ${closeFor(P.mwariki)}`,
