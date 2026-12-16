@@ -228,8 +228,6 @@ function page({ file, title, key, light = false, body, home = false, project = n
     k === "home"
       ? `<a href="${h}"${key === k ? ' aria-current="page"' : ""}>${icon("home")}<span>Home</span></a>`
       : `<a href="${h}"${key === k ? ' aria-current="page"' : ""}>${t}</a>`).join("");
-  const tab = (h, t, k, ic, cls = "") =>
-    `<a class="${cls}" href="${h}"${key === k ? ' aria-current="page"' : ""}${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${t}</span></a>`;
   let html = `<!DOCTYPE html>
 <html lang="en-KE">
 <head>
