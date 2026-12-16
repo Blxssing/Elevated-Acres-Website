@@ -43,6 +43,9 @@ const WA_ABROAD = wa("Hello Elevated Acres, I live abroad and I'd like a video-c
 const WA_DOCS = wa("Hello Elevated Acres, before I pay I'd like to see the title, survey plan and your certificate of registration for a plot at Bahati Elevated Gardens.");
 const EMAIL = "elevatedacres123@gmail.com";
 const WA_HELLO = wa("Hello Elevated Acres, I'd like to know more about your plots.");
+/* the society's motto with the Kenyan flag (owner, 16 Dec) */
+const FLAG_KE = `<svg class="flag-ke" viewBox="0 0 30 20" role="img" aria-label="Flag of Kenya"><rect width="30" height="20" fill="#fff"/><rect width="30" height="6" fill="#000"/><rect y="7" width="30" height="6" fill="#b00"/><rect y="14" width="30" height="6" fill="#060"/><path d="M10.6 17.2L19.4 2.8M19.4 17.2L10.6 2.8" stroke="#fff" stroke-width=".7" stroke-linecap="round"/><path d="M15 2.6c2.7 1.7 3.7 4.6 3.7 7.4s-1 5.7-3.7 7.4c-2.7-1.7-3.7-4.6-3.7-7.4s1-5.7 3.7-7.4z" fill="#b00"/><path d="M15 2.6c-2.7 1.7-3.7 4.6-3.7 7.4s1 5.7 3.7 7.4c-1.3-1.9-1.8-4.6-1.8-7.4s.5-5.5 1.8-7.4zM15 2.6c2.7 1.7 3.7 4.6 3.7 7.4s-1 5.7-3.7 7.4c1.3-1.9 1.8-4.6 1.8-7.4s-.5-5.5-1.8-7.4z" fill="#000"/><ellipse cx="15" cy="10" rx=".8" ry="3" fill="#fff"/></svg>`;
+const MOTTO = `<p class="motto">${FLAG_KE}<span>Purchase a piece of Kenya</span></p>`;
 const btn = (href, text, kind = "", ic = "arrow") =>
   `<a class="btn ${kind}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic === "wa" ? waIcon() : ""}<span>${text}</span>${ic === "arrow" ? icon("arrow", "arrow") : ""}</a>`;
 
@@ -264,6 +267,7 @@ ${contactBand(project)}
     <div class="brand" style="display:grid;gap:1.1rem;align-content:start">
       <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
       <p class="lead" style="font-family:var(--font-heading)">Your Reputable Land Partners</p>
+      ${MOTTO}
     </div>
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="plots.html">Plots for sale</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="mwariki.html">Mwariki C</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
     <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday, 8am to 5pm</p><p style="margin-top:.75rem"><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
@@ -451,6 +455,7 @@ page({
   <div class="wrap dv-hero__ui">
     <ul class="dv-hero__cats" data-dv-fade><li>Ready-title plots</li><li>Bahati · Mwariki C</li><li>Nakuru County</li></ul>
     <h1 class="dv-hero__mark"><span class="dv-hero__line" data-dv-mark>Elevated</span> <span class="dv-hero__line" data-dv-mark>Acres</span><span class="sr-only">: ready-title plots for sale in Nakuru</span></h1>
+    <div data-dv-fade>${MOTTO}</div>
     <div class="dv-hero__foot">
       <p class="dv-hero__sub" data-dv-fade>Ready-title plots<br>you can walk first</p>
       <span class="dv-script" data-dv-fade>since 2023</span>
