@@ -26,7 +26,7 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --wrap: 82rem;
   --pad: clamp(1.25rem, 4vw, 3.5rem);
-  --header-h: 96px;
+  --header-h: 140px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -96,7 +96,7 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
 .site-header.is-solid .nav a.nav-home[aria-current="page"], .site-header.is-light .nav a.nav-home[aria-current="page"] { background: var(--ink); }
 .site-header.is-solid .nav a.nav-home[aria-current="page"] span, .site-header.is-solid .nav a.nav-home[aria-current="page"] svg,
 .site-header.is-light .nav a.nav-home[aria-current="page"] span, .site-header.is-light .nav a.nav-home[aria-current="page"] svg { color: #fff; }
-.header-cta { margin-left: .5rem; }
+.header-cta { margin-left: auto; }
 /* Header labels stay on one line; below 1320px the dropdown carries the page links */
 .nav a, .header-cta .btn { white-space: nowrap; }
 @media (max-width: 1320px) { .nav { display: none; } .header-cta { margin-left: auto; } }
@@ -137,7 +137,7 @@ p { margin: 0; max-width: 68ch; text-wrap: pretty; }
   .nav, .header-cta { display: none; }
   .menu-btn { margin-left: auto; }
   .logo-plate img { height: 54px; }
-  :root { --header-h: 82px; }
+  :root { --header-h: 126px; }
 }
 
 /* Phone bottom bar: the Home button is always one tap away. */
@@ -656,8 +656,29 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 @media (max-width: 600px) { .offer-strip__long { display: none; } .offer-strip__short { display: inline; } }
 @media (max-width: 380px) { .offer-strip__end { display: none; } }
 @media (hover: hover) and (pointer: fine) { .offer-strip:hover { background: var(--maroon-deep); } }
-:root:has(.offer-strip:not([hidden])) { --header-h: 132px; }
-@media (max-width: 1080px) { :root:has(.offer-strip:not([hidden])) { --header-h: 118px; } }
+:root:has(.offer-strip:not([hidden])) { --header-h: 176px; }
+@media (max-width: 1080px) { :root:has(.offer-strip:not([hidden])) { --header-h: 162px; } }
+
+/* row of page links under the top bar, every page and every screen size (16 Dec). The header
+   heights above and below include its 44px. On phones it scrolls sideways. */
+.pagenav { flex: none; height: 44px; border-top: 1px solid color-mix(in srgb, currentColor 16%, transparent); }
+.site-header:not(.is-solid):not(.is-light) .pagenav { background: rgb(0 0 0 / .35); }
+@supports (backdrop-filter: blur(8px)) { .site-header:not(.is-solid):not(.is-light) .pagenav { backdrop-filter: blur(10px); } }
+.pagenav__in {
+  height: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad);
+  display: flex; align-items: center; gap: .25rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.pagenav__in::-webkit-scrollbar { display: none; }
+.pagenav a {
+  flex: none; display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; padding: 0 .8rem;
+  border-radius: 999px; color: inherit; font-size: .875rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+  transition: background-color 160ms var(--ease-out);
+}
+.pagenav a .icon { width: 16px; height: 16px; }
+.pagenav a.pagenav__home { border: 1px solid color-mix(in srgb, currentColor 40%, transparent); }
+.pagenav a[aria-current="page"] { background: color-mix(in srgb, currentColor 16%, transparent); }
+@media (hover: hover) and (pointer: fine) { .pagenav a:hover { background: color-mix(in srgb, currentColor 10%, transparent); } }
+@media (max-width: 760px) { .pagenav__in { padding-inline: 12px; mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); } }
 
 /* trust numbers band */
 .trustband { border-bottom: 1px solid var(--line); }
@@ -1048,7 +1069,10 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
 .dv-rcard a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / .72), transparent 55%), linear-gradient(to bottom, rgb(0 0 0 / .35), transparent 30%); }
 .dv-rcard__price, .dv-rcard__txt { position: absolute; z-index: 1; }
 .dv-rcard__badge { justify-self: start; margin-bottom: .2rem; padding: .3rem .65rem; border-radius: 999px; background: var(--dv-sand); color: var(--dv-sand-ink); font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.dv-rcard__price { top: .75rem; right: .85rem; font-size: 1rem; font-weight: 500; text-align: right; }
+.dv-rcard__price { top: .75rem; right: .85rem; display: grid; justify-items: end; gap: .3rem; font-size: 1rem; font-weight: 500; text-align: right; }
+.dv-rcard__price strong { font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgb(0 0 0 / .45); }
+.dv-rcard__tag { padding: .2rem .55rem; border-radius: 999px; background: var(--maroon); color: #fff; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.dv-rcard__tag[hidden] { display: none; }
 .dv-rcard__txt { left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: .3rem; }
 .dv-rcard__txt strong { font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
 .dv-rcard__txt > span:last-child { font-size: .8125rem; opacity: .92; }

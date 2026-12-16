@@ -64,8 +64,8 @@ const P = {
     img: "media/photo-14-sm.jpg", imgW: 900, imgH: 552, alt: "Aerial view of the Bahati Elevated Gardens land, outlined in yellow beside the tarmac road",
     facts: ["Ready titles", "50 × 100 ft", "On the highway"],
     plots: [
-      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", price: 1700000 },
-      { id: "bahati-far", label: "Plot further from the highway", price: 1500000 },
+      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", short: "On the highway", price: 1700000, jan: 1790000 },
+      { id: "bahati-far", label: "Plot further from the highway", short: "Further from the highway", price: 1500000, jan: 1580000 },
     ],
   },
   mwariki: {
@@ -74,26 +74,32 @@ const P = {
     img: "media/mwariki-c-720.jpg", imgW: 720, imgH: 404, alt: "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road",
     facts: ["Ready titles", "50 × 100 ft", "Next to the national park"],
     plots: [
-      { id: "mwariki-park", label: "Plot close to the national park", price: 950000 },
-      { id: "mwariki-far", label: "Plot further from the park", price: 850000 },
+      { id: "mwariki-park", label: "Plot close to the national park", short: "Close to the national park", price: 950000, jan: 1000000 },
+      { id: "mwariki-far", label: "Plot further from the park", short: "Further from the park", price: 850000, jan: 895000 },
     ],
   },
 };
 const PROJECTS = [P.bahati, P.mwariki];
 const lowOf = (p) => Math.min(...p.plots.map((x) => x.price));
+/* January prices (owner, 16 Dec: the December prices with the 5% put back, rounded). From
+   00:00 on 1 Jan 2027, Nairobi time, site-motion.js swaps every [data-jan] text for its January one. */
+const ALL_PLOT_LIST = () => PROJECTS.flatMap((p) => p.plots);
+const janOf = (n) => { const x = ALL_PLOT_LIST().find((y) => y.price === n); if (!x) throw new Error("no January price for " + n); return x.jan; };
+const dual = (dec, jan) => dec === jan ? dec : `<span data-jan="${jan}">${dec}</span>`;
+const UPDATED_JAN = "1 Jan 2027";
 const waTo = (p, msg) => `https://wa.me/${p.num}?text=` + encodeURIComponent(msg);
 const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
 const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + (plot.label.charAt(0).toLowerCase() + plot.label.slice(1)) + " at " : ""}${p.name}. Please share more details.`;
 // The price with the offer applied and the old price crossed out; after the offer, the plain price.
 /* a "From" price for the key-facts strip: the offer price with the usual one crossed out, until the offer ends */
-const proofPrice = (n) => ksh(n);
+const proofPrice = (n) => dual(ksh(n), ksh(janOf(n)));
 const price = (n) =>
-  `<span class="price"><strong>${ksh(n)}</strong><span class="price__tag" data-offer>Christmas price</span></span>`;
+  `<span class="price"><strong>${dual(ksh(n), ksh(janOf(n)))}</strong><span class="price__tag" data-offer>Christmas price</span></span>`;
 
 /* listing card: photo, badge, area, name, price, Enquire on WhatsApp and View plot */
 const lcard = (p, plot = null) => {
   const plots = plot ? [plot] : p.plots, low = Math.min(...plots.map((x) => x.price));
-  const data = plot ? ` data-plot data-area="${p.area}" data-price="${offerPrice(plot.price)}" data-price-full="${plot.price}"` : "";
+  const data = plot ? ` data-plot data-area="${p.area}" data-price="${offerPrice(plot.price)}" data-price-full="${plot.jan}"` : "";
   return `
 <article class="lcard"${data}>
   <a class="lcard__photo" href="${p.page}" tabindex="-1" aria-hidden="true"><img src="${p.img}" width="${p.imgW}" height="${p.imgH}" alt="" loading="lazy" decoding="async"><span class="pcard__tag">${p.badge}</span><span class="lcard__deal" data-offer>5% off cash</span></a>
@@ -103,7 +109,7 @@ const lcard = (p, plot = null) => {
     ${plot ? `<p class="lcard__plot">${plot.label}</p>` : ""}
     <p class="lcard__price">${plot ? "" : `<span class="muted">From </span>`}${price(low)}</p>
     <div class="pcard__meta">${p.facts.map((f) => `<span class="chip">${f}</span>`).join("")}</div>
-    <p class="lcard__updated small muted">Prices updated ${UPDATED}</p>
+    <p class="lcard__updated small muted">Prices updated ${dual(UPDATED, UPDATED_JAN)}</p>
     <div class="lcard__acts"><a class="btn btn--wa" href="${waTo(p, enquireMsg(p, plot))}" target="_blank" rel="noopener">${waIcon()}<span>Enquire</span></a><a class="lcard__call" href="tel:+${p.num}" aria-label="Call ${p.show} about ${p.name}">${icon("phone")}</a><a class="textlink" href="${p.page}">View plot ${icon("arrow", "arrow")}</a></div>
   </div>
 </article>`;
@@ -112,7 +118,7 @@ const lcard = (p, plot = null) => {
 /* price box on a project page */
 const priceBox = (p) => `
 <div class="panel pricebox" id="prices">
-  <p class="label muted">Prices · updated ${UPDATED}</p>
+  <p class="label muted">Prices · updated ${dual(UPDATED, UPDATED_JAN)}</p>
   <div class="pricebox__rows">${p.plots.map((x) => `<div class="pricebox__row"><span>${x.label}, cash</span>${price(x.price)}</div>`).join("")}</div>
   <p class="pricebox__offer" data-offer><strong>Christmas offer, ends Thu 31 Dec.</strong> ${OFFER_TERMS}</p>
   <p class="muted">Paying in instalments? The instalment price and plan are agreed with our sales team.</p>
@@ -170,9 +176,12 @@ const contactBand = (project) => `
   </div>
 </section>`;
 
+/* the row of page links under the top bar, on every page and every screen size (owner, 16 Dec) */
 const NAV = [
   ["index.html", "Home", "home"],
   ["plots.html", "Plots for sale", "plots"],
+  ["bahati.html", "Bahati Elevated Gardens", "bahati"],
+  ["mwariki.html", "Mwariki C", "mwariki"],
   ["projects.html", "Projects", "projects"],
   ["buy-safely.html", "Buy safely", "safe"],
   ["abroad.html", "From abroad", "abroad"],
@@ -189,7 +198,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
   } : { visit: WA_VISIT, inq: WA_INQ, abroad: WA_ABROAD, hello: WA_HELLO };
   const nav = NAV.map(([h, t, k]) =>
     k === "home"
-      ? `<a class="nav-home" href="${h}"${key === k ? ' aria-current="page"' : ""}>${icon("home")}<span>Home</span></a>`
+      ? `<a class="pagenav__home" href="${h}"${key === k ? ' aria-current="page"' : ""}>${icon("home")}<span>Home</span></a>`
       : `<a href="${h}"${key === k ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   const tab = (h, t, k, ic, cls = "") =>
     `<a class="${cls}" href="${h}"${key === k ? ' aria-current="page"' : ""}${h.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic}<span>${t}</span></a>`;
@@ -209,10 +218,10 @@ function page({ file, title, key, light = false, body, home = false, project = n
   <a class="offer-strip" href="index.html#offer" data-offer><strong>Christmas offer:</strong> <span class="offer-strip__long">5% off the cash price on every project.</span><span class="offer-strip__short">5% off cash prices.</span> <span class="offer-strip__end">Ends Thu 31 Dec</span>${icon("arrow")}</a>
   <div class="wrap">
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
-    <nav class="nav" aria-label="Main">${nav}</nav>
     <span class="header-cta">${btn(L.visit, "Book a site visit", "", "wa")}</span>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>${icon("menu")}<span>Menu</span></button>
   </div>
+  <nav class="pagenav" aria-label="Pages"><div class="pagenav__in">${nav}</div></nav>
   <div class="menu" id="site-menu" data-menu data-lenis-prevent hidden>
     <div class="menu__col">
       <p class="label muted">Pages</p>
@@ -377,20 +386,18 @@ const DV_PROJ = [
     tiles: [["media/mwariki-aerial.jpg", MWARIKI_ALT], ["media/mwariki-hero.jpg", "Drone view of the Mwariki C plots and the murram roads"], ["media/mwariki-13.jpg", "Mwariki from the air, with homes, fields and hills"], ["media/mwariki-21.jpg", "Homes and fenced plots around Mwariki C"], ["media/mwariki-31.jpg", "Plots at Mwariki C with a yellow field and homes behind"], ["media/mwariki-hero.jpg", "The Mwariki C land from above"]] },
 ];
 
-/* the project reel, second on the homepage (owner's third reference, 15 Dec): the centre card large,
+/* the project reel, second on the homepage. Each card shows one of the four plots and its price (owner's third reference, 15 Dec): the centre card large,
    the others smaller and veiled, a soft glow behind, one card per scroll step. White ground. */
-const shortKsh = (n) => n >= 1e6 ? `Ksh ${(n / 1e6).toFixed(3).replace(/\.?0+$/, "")}M` : `Ksh ${(n / 1000).toFixed(1).replace(/\.0$/, "")}K`;
-const reelPrice = (n) => `From ${shortKsh(n)}`;
 const PORTRAIT = /bahati-(field|sign-road|visit-sign)|photo-1[356]|titles-day-land/;
 const REEL = [
-  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-field-2.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
-  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-hero.jpg", pos: "62% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · 50 × 100 ft", alt: "The Mwariki C plots from the air" },
-  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-sign-road.jpg", pos: "70% 50%", glow: "#8fb069", meta: "Bahati, Nakuru · Ready titles", alt: "The Bahati Elevated Gardens sign beside the highway" },
-  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-13.jpg", pos: "40% 50%", glow: "#d6b25e", meta: "Next to Lake Nakuru National Park", alt: "Mwariki from the air, with fields and hills" },
-  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-field-3.jpg", glow: "#8fb069", meta: "On the Nakuru–Nyahururu Highway", alt: "Buyers walking across the land at Bahati toward the hills" },
-  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-31.jpg", pos: "55% 50%", glow: "#d6b25e", meta: "Mwariki, Nakuru · Ready titles", alt: "Plots at Mwariki C with homes behind" },
-  { p: P.bahati, low: lowOf(P.bahati), src: "media/bahati-field-1.jpg", glow: "#8fb069", meta: "Bahati, Nakuru · 50 × 100 ft", alt: "Buyers on the open land at Bahati, with a house and hills behind" },
-  { p: P.mwariki, low: lowOf(P.mwariki), src: "media/mwariki-visit.jpg", pos: "45% 50%", glow: "#d6b25e", meta: "Site visits Monday to Saturday", alt: "Buyers and our team on the land at Mwariki C" },
+  { p: P.bahati, x: P.bahati.plots[1], src: "media/bahati-field-2.jpg", glow: "#8fb069", meta: P.bahati.plots[1].short + " · 50 × 100 ft", alt: "Open land at Bahati under a blue sky, with a house and hills on the horizon" },
+  { p: P.mwariki, x: P.mwariki.plots[1], src: "media/mwariki-hero.jpg", pos: "62% 50%", glow: "#d6b25e", meta: P.mwariki.plots[1].short + " · 50 × 100 ft", alt: "The Mwariki C plots from the air" },
+  { p: P.bahati, x: P.bahati.plots[0], src: "media/bahati-sign-road.jpg", pos: "70% 50%", glow: "#8fb069", meta: P.bahati.plots[0].short + " · 50 × 100 ft", alt: "The Bahati Elevated Gardens sign beside the highway" },
+  { p: P.mwariki, x: P.mwariki.plots[0], src: "media/mwariki-13.jpg", pos: "40% 50%", glow: "#d6b25e", meta: P.mwariki.plots[0].short + " · 50 × 100 ft", alt: "Mwariki from the air, with fields and hills" },
+  { p: P.bahati, x: P.bahati.plots[0], src: "media/bahati-field-3.jpg", glow: "#8fb069", meta: P.bahati.plots[0].short + " · 50 × 100 ft", alt: "Buyers walking across the land at Bahati toward the hills" },
+  { p: P.mwariki, x: P.mwariki.plots[1], src: "media/mwariki-31.jpg", pos: "55% 50%", glow: "#d6b25e", meta: P.mwariki.plots[1].short + " · 50 × 100 ft", alt: "Plots at Mwariki C with homes behind" },
+  { p: P.bahati, x: P.bahati.plots[1], src: "media/bahati-field-1.jpg", glow: "#8fb069", meta: P.bahati.plots[1].short + " · 50 × 100 ft", alt: "Buyers on the open land at Bahati, with a house and hills behind" },
+  { p: P.mwariki, x: P.mwariki.plots[0], src: "media/mwariki-visit.jpg", pos: "45% 50%", glow: "#d6b25e", meta: P.mwariki.plots[0].short + " · 50 × 100 ft", alt: "Buyers and our team on the land at Mwariki C" },
 ];
 const reelSection = `
 <section class="dv-reel" data-dv-reel aria-label="Our projects">
@@ -405,7 +412,7 @@ const reelSection = `
         <li class="dv-rcard${PORTRAIT.test(c.src) ? "" : " dv-rcard--l"}" data-dv-rcard style="--glow:${c.glow}">
           <a href="${c.p.page}" aria-label="${c.p.name}, ${c.meta}. See the project"${i === 2 || i === 3 ? "" : ' tabindex="-1"'}${PORTRAIT.test(c.src) ? "" : ` style="background-image:url(${c.src.replace(/\.jpg$/, "-blur.jpg")})"`}>
             <img src="${c.src}" alt="${c.alt}" loading="lazy" decoding="async"${c.pos && PORTRAIT.test(c.src) ? ` style="object-position:${c.pos}"` : ""}>
-            <span class="dv-rcard__price">${reelPrice(c.low)}</span>
+            <span class="dv-rcard__price"><strong>${dual(ksh(c.x.price), ksh(c.x.jan))}</strong><span class="dv-rcard__tag" data-offer>Christmas price</span></span>
             <span class="dv-rcard__txt"><span class="dv-rcard__badge">${c.p.badge}</span><strong>${c.p.name}</strong><span>${c.meta}</span></span>
             <span class="dv-rcard__veil" aria-hidden="true"></span>
           </a>
@@ -667,7 +674,7 @@ page({
     <p class="results__count" data-count aria-live="polite">${ALL_PLOTS.length} plots</p>
     <div class="rail rail--grid results" data-results>${ALL_PLOTS.sort((a, b) => a.x.price - b.x.price).map(({ p, x }) => lcard(p, x)).join("")}</div>
     <div class="panel empty" data-empty hidden><h2>No plots match those filters</h2><p class="muted">Tell us your budget and area, and our sales team will tell you what's coming up.</p><div class="btn-row">${btn(wa("Hello Elevated Acres, I'm looking for a plot. My budget is ... and the area I want is ..."), "Ask on WhatsApp", "", "wa")}<a class="textlink" href="plots.html">Show all plots</a></div></div>
-    <p class="small muted">Prices updated ${UPDATED}. Cash prices include the 5% Christmas offer, for cash buyers who pay a deposit by 31 December 2026.</p>
+    <p class="small muted"><span data-offer>Prices updated ${UPDATED}. Cash prices include the 5% Christmas offer, for cash buyers who pay a deposit by 31 December 2026.</span><span data-no-offer hidden>Prices updated ${UPDATED_JAN}.</span></p>
   </div>
 </section>
 ${offerSection}
@@ -814,9 +821,11 @@ ${close}`,
 writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify({
   bahati: { img: "media/photo-14.jpg", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
     facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(1700000)} cash`], ["Further from the highway", `${ksh(1500000)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
+    factsJan: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(1790000)} cash`], ["Further from the highway", `${ksh(1580000)} cash`]],
     cta: WA_VISIT, ctaText: "Book a site visit", more: "bahati.html" },
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
     facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(950000)} cash`], ["Plots further from the park", `${ksh(850000)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
+    factsJan: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(1000000)} cash`], ["Plots further from the park", `${ksh(895000)} cash`]],
     cta: "https://wa.me/254710974092?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
     call: "tel:+254710974092", callText: "Call 0710 974 092", more: "mwariki.html" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),

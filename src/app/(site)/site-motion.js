@@ -86,11 +86,15 @@ export function initSite() {
     f.addEventListener("change", update); update();
   });
 
-  /* ---------- Christmas offer: shown until the end of 31 Dec 2026 (Nairobi time), then the usual prices come back */
-  const OFFER_ON = Date.now() < Date.parse("2026-12-31T23:59:59+03:00");
+  /* ---------- Christmas offer: shown until midnight at the end of 31 Dec 2026 (Nairobi time). From
+     00:00 on 1 Jan 2027 the offer comes off and every [data-jan] text shows its January price.
+     Off the live address, ?prices=jan previews January and ?prices=dec previews December. */
+  const PRICE_VIEW = location.hostname === "elevated-acres.vercel.app" ? "" : new URLSearchParams(location.search).get("prices");
+  const OFFER_ON = PRICE_VIEW === "jan" ? false : PRICE_VIEW === "dec" ? true : Date.now() < Date.parse("2027-01-01T00:00:00+03:00");
   if (!OFFER_ON) {
     qa("[data-offer]").forEach((el) => (el.hidden = true));
     qa("[data-no-offer]").forEach((el) => (el.hidden = false));
+    qa("[data-jan]").forEach((el) => (el.textContent = el.dataset.jan));
     document.documentElement.classList.add("offer-over");
   }
 
@@ -174,7 +178,7 @@ export function initSite() {
     card.innerHTML = `<button class="sheet__close" type="button" data-close aria-label="Close">${x}</button>` +
       (d.img ? `<div class="sheet__media"><img src="${d.img}" alt="${esc(d.alt)}"></div>` : "") +
       `<div class="sheet__body"><p class="label" style="color:var(--maroon)">${esc(d.label)}</p><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">${esc(d.title)}</h2>` +
-      (d.facts ? `<dl class="facts">${d.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "") +
+      ((OFFER_ON ? d.facts : d.factsJan || d.facts) ? `<dl class="facts">${(OFFER_ON ? d.facts : d.factsJan || d.facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "") +
       (d.text ? `<p>${esc(d.text)}</p>` : "") +
       `<div class="btn-row"><a class="btn" href="${d.cta}" target="_blank" rel="noopener"><span>${esc(d.ctaText)}</span></a>` +
       (d.call ? `<a class="btn btn--ghost" href="${d.call}"><span>${esc(d.callText)}</span></a>` : "") +
