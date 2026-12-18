@@ -123,7 +123,8 @@ const proofPrice = (n) => dual(ksh(n), ksh(janOf(n)));
 const price = (n) =>
   `<span class="price"><strong>${dual(ksh(n), ksh(janOf(n)))}</strong><span class="price__tag" data-offer>Christmas price</span></span>`;
 
-/* listing card: photo, badge, area, name, price, Enquire on WhatsApp and View plot */
+/* listing card: photo, badge, area, name, price, Enquire on WhatsApp and View plot. A card for one plot
+   shows that plot's own location chip, so a plot further away never says "On the highway". */
 const lcard = (p, plot = null) => {
   const plots = plot ? [plot] : p.plots, low = Math.min(...plots.map((x) => x.price));
   const data = plot ? ` data-plot data-area="${p.area}" data-price="${offerPrice(plot.price)}" data-price-full="${plot.jan}"` : "";
@@ -135,7 +136,7 @@ const lcard = (p, plot = null) => {
     <h3><a href="${p.page}">${p.name}</a></h3>
     ${plot ? `<p class="lcard__plot">${plot.label}</p>` : ""}
     <p class="lcard__price">${plot ? "" : `<span class="muted">From </span>`}${price(low)}</p>
-    <div class="pcard__meta">${p.facts.map((f) => `<span class="chip">${f}</span>`).join("")}</div>
+    <div class="pcard__meta">${(plot ? [...p.facts.slice(0, 2), plot.short] : p.facts).map((f) => `<span class="chip">${f}</span>`).join("")}</div>
     <p class="lcard__updated small muted">Prices updated ${dual(UPDATED, UPDATED_JAN)}</p>
     <div class="lcard__acts"><a class="btn btn--wa" href="${waTo(p, enquireMsg(p, plot))}" target="_blank" rel="noopener">${waIcon()}<span>Ask about this plot</span></a><a class="lcard__call" href="tel:+${p.num}" aria-label="Call ${p.show} about ${p.name}">${icon("phone")}</a><a class="textlink" href="${p.page}">See the plot ${icon("arrow", "arrow")}</a></div>
   </div>
