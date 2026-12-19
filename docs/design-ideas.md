@@ -1,6 +1,6 @@
 # Design ideas saved by the owner
 
-Tips the owner saved for future builds (from David Feldman's posts, December 2026). None of these is approved to build yet. Ask the owner before adding any of them, and add motion only where it helps a buyer, following the `animate` and `animation-performance` skills.
+Tips the owner saved for future builds, four lists so far (from David Feldman's posts, December 2026). None of these is approved to build yet. Ask the owner before adding any of them, and add motion only where it helps a buyer, following the `animate` and `animation-performance` skills.
 
 Fit is marked as:
 - **Have:** the site already does this.
@@ -52,6 +52,21 @@ Fit is marked as:
 | OTP auto-advance | Doesn't fit. There's no login. |
 | Underline sweep between tabs | **Could add** to the laptop page bar: the white "current page" pill slides between links. |
 
+## 4. Feedback and spatial continuity
+
+| Transition | Fit |
+|---|---|
+| Toggle squash | **Could add** to the sound on/off button in the header, the site's only toggle. |
+| Hold to confirm | Doesn't fit. Nothing on the site is deleted. |
+| Magnetic button | Possible on the laptop "Book a visit" button only, kept very subtle. Low priority; skip on touch screens. |
+| Tab pill glide (front edge first) | **Could add** to the laptop page bar, together with the underline sweep in list 3. |
+| Skeleton handoff | Doesn't fit. Pages are static and arrive complete. |
+| Button to progress | Doesn't fit. The site has no uploads. |
+| Origin-aware menu | **Could add.** The iOS menu fades in from its own centre. It should grow out of the menu button (top right). This is a one-line change. |
+| Search expand | Doesn't fit. There is no search box in the header. |
+| Velocity tilt on a slider tooltip | Doesn't fit. The plot search uses dropdowns, not sliders. |
+| Liquid heart | Doesn't fit yet. Revisit if a "save this plot" feature is built. |
+
 ## The shortlist (highest value first)
 
 1. Total price upfront, once the owner gives the fees.
@@ -59,3 +74,4 @@ Fit is marked as:
 3. Inline validation and floating labels on the enquiry forms.
 4. Filter reflow on the plot search.
 5. Price odometer on 1 January.
+6. Menu grows out of the menu button (origin-aware).

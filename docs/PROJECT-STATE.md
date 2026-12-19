@@ -81,7 +81,7 @@ Shared memory for every Claude session that works on this site. Read it first, a
 
 ## Ideas the owner saved
 
-`docs/design-ideas.md`: three lists of UX tips and micro-interactions, each marked have, could add or doesn't fit, with a shortlist. Nothing there is approved to build yet.
+`docs/design-ideas.md`: four lists of UX tips and micro-interactions, each marked have, could add or doesn't fit, with a shortlist. Nothing there is approved to build yet.
 
 ## Rules that keep being asked for
 
