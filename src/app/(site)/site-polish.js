@@ -6,6 +6,31 @@ export function initPolish() {
   const FINE = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const q = (s, r = document) => r.querySelector(s);
   const qa = (s, r = document) => [...r.querySelectorAll(s)];
+  const EASE = "cubic-bezier(.23,1,.32,1)";
+  // text swaps: the old words blur out, the new ones blur in (owner's video list, 19 Dec)
+  const swapText = (el, text) => {
+    if (!el) return;
+    if (RM || !el.animate) { el.textContent = text; return; }
+    el.animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(4px)" }], { duration: 110, easing: "ease-out", fill: "forwards" }).finished.then(() => {
+      el.textContent = text;
+      el.getAnimations().forEach((a) => a.cancel());
+      el.animate([{ opacity: 0, filter: "blur(4px)" }, { opacity: 1, filter: "blur(0)" }], { duration: 240, easing: EASE });
+    }).catch(() => (el.textContent = text));
+  };
+  // confetti: a small burst in the flag's colours, thrown from the button (only on a successful send)
+  const confetti = (btn) => {
+    if (RM || !btn.animate) return;
+    const r = btn.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const cols = ["#990100", "#f1b51c", "#1e6600", "#111", "#fff"];
+    for (let i = 0; i < 14; i++) {
+      const d = document.createElement("i"), a = (Math.PI * 2 * i) / 14 + Math.random() * .5, dist = 46 + Math.random() * 46;
+      d.setAttribute("aria-hidden", "true");
+      d.style.cssText = `position:fixed;z-index:80;left:${cx}px;top:${cy}px;width:${5 + Math.random() * 4}px;height:${5 + Math.random() * 4}px;border-radius:${i % 3 ? "2px" : "50%"};background:${cols[i % 5]};box-shadow:0 0 0 1px rgb(0 0 0 / .12);pointer-events:none`;
+      document.body.appendChild(d);
+      const x = Math.cos(a) * dist, y = Math.sin(a) * dist - 18;
+      d.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: 1 }, { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${Math.random() * 260}deg) scale(1)`, opacity: 1, offset: .55 }, { transform: `translate(calc(-50% + ${x * 1.1}px), calc(-50% + ${y + 26}px)) rotate(${Math.random() * 360}deg) scale(.9)`, opacity: 0 }], { duration: 760 + Math.random() * 200, easing: EASE }).finished.then(() => d.remove()).catch(() => d.remove());
+    }
+  };
 
   /* ---------- plot search: cards glide to their new places (FLIP) and the count rolls like an odometer */
   const list = q("[data-results]"), count = q("[data-count]");
@@ -72,6 +97,8 @@ export function initPolish() {
         warned = true; e.preventDefault(); check(false);
         msg.textContent = "Add your name so our team knows who to greet, or tap Send again to send without it.";
         name.focus();
+        // a shake that gets smaller each time, like something settling
+        if (!RM) name.closest(".field").animate([{ translate: "0" }, { translate: "-9px" }, { translate: "7px" }, { translate: "-5px" }, { translate: "3px" }, { translate: "-1px" }, { translate: "0" }], { duration: 460, easing: "ease-out" });
         return;
       }
       if (btn.classList.contains("is-sent")) return;
@@ -79,8 +106,9 @@ export function initPolish() {
       btn.insertAdjacentHTML("afterbegin", `<svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>`);
       btn.classList.add("is-sent");
       if (!RM) btn.animate([{ transform: "scale(1)" }, { transform: "scale(1.05)", offset: .4 }, { transform: "scale(1)" }], { duration: 420, easing: "cubic-bezier(.23,1,.32,1)" });
-      if (label) label.textContent = btn.matches("[data-send-sms]") ? "Opening messages" : "Opening WhatsApp";
-      setTimeout(() => { btn.classList.remove("is-sent"); q(".tick", btn)?.remove(); if (label) label.textContent = was; }, 2600);
+      swapText(label, btn.matches("[data-send-sms]") ? "Opening messages" : "Opening WhatsApp");
+      confetti(btn);
+      setTimeout(() => { btn.classList.remove("is-sent"); q(".tick", btn)?.remove(); swapText(label, was); }, 2600);
     }));
   });
 
@@ -90,7 +118,37 @@ export function initPolish() {
       { duration: 380, easing: "cubic-bezier(.23,1,.32,1)" });
   }));
 
+  /* ---------- prices: each digit pops in a beat after the last when the figure scrolls into view */
+  if (!RM && "IntersectionObserver" in window) {
+    const els = qa(".pricebox .price strong, .lcard__price strong, .dv-stat__n").flatMap((e) => (e.children.length ? qa(":scope > span[data-jan]", e) : [e])).filter((e) => !e.children.length && e.textContent.trim());
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      qa(".pop-d", en.target).forEach((d, i) => d.animate([{ opacity: 0, transform: "translateY(.45em)", filter: "blur(4px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 520, delay: i * 45, easing: EASE, fill: "backwards" }));
+    }), { threshold: 0.6 });
+    els.forEach((e) => {
+      const t = e.textContent;
+      e.innerHTML = [...t].map((c) => (c === " " ? " " : `<span class="pop-d">${c}</span>`)).join("");
+      io.observe(e);
+    });
+  }
+
   if (!FINE || RM) return;
+
+  /* ---------- project and plot cards: a gentle 3D tilt with a soft glare under the pointer */
+  qa(".pcard, .lcard").forEach((c) => {
+    const glare = document.createElement("span");
+    glare.className = "tilt-glare"; glare.setAttribute("aria-hidden", "true");
+    c.appendChild(glare);
+    const lift = c.classList.contains("pcard") ? -6 : -2;
+    c.addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.transition = "transform 140ms " + EASE + ", box-shadow 300ms";
+      c.style.transform = `perspective(900px) translateY(${lift}px) rotateX(${((.5 - y) * 6).toFixed(2)}deg) rotateY(${((x - .5) * 7).toFixed(2)}deg)`;
+      c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%");
+    });
+    c.addEventListener("pointerleave", () => { c.style.transition = ""; c.style.transform = ""; });
+  });
 
   /* ---------- laptop page bar: a highlight glides between links, front edge first */
   qa(".hnav__pill").forEach((pill) => {
@@ -125,4 +183,16 @@ export function initPolish() {
     const r = c.getBoundingClientRect();
     c.style.setProperty("--mx", e.clientX - r.left + "px"); c.style.setProperty("--my", e.clientY - r.top + "px");
   }));
+
+  /* ---------- hero: the wordmark and the lines under it drift a few pixels against each other with the pointer (laptops only; the photo stays still and sharp) */
+  const hero = q(".dv-hero");
+  if (hero && FINE && !RM) {
+    const mark = q(".dv-hero__mark", hero), rest = qa(".dv-hero__cats, .dv-hero__tagline, .dv-hero__foot, .dv-hero__acts", hero);
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      if (mark) mark.style.translate = `${x * -14}px ${y * -8}px`;
+      rest.forEach((el) => (el.style.translate = `${x * 7}px ${y * 4}px`));
+    });
+    hero.addEventListener("pointerleave", () => { if (mark) mark.style.translate = ""; rest.forEach((el) => (el.style.translate = "")); });
+  }
 }

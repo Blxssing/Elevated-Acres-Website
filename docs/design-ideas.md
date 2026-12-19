@@ -1,6 +1,6 @@
 # Design ideas saved by the owner
 
-Tips the owner saved for future builds, ten lists so far (from David Feldman's posts, December 2026). On 19 Dec the owner asked for every tip that fits to be built; anything still marked "could add" waits on facts or photos from the owner. Ask before adding new ones, and add motion only where it helps a buyer, following the `animate` and `animation-performance` skills.
+Tips the owner saved for future builds, eighteen lists so far (from David Feldman's posts, December 2026). On 19 Dec the owner asked for every tip that fits to be built; anything still marked "could add" waits on facts or photos from the owner. Ask before adding new ones, and add motion only where it helps a buyer, following the `animate` and `animation-performance` skills.
 
 Fit is marked as:
 - **Have:** the site already does this.
@@ -137,7 +137,7 @@ Fit is marked as:
 | Popovers start at 0.95 scale | **Have** (19 Dec). The menu used to start at 0.86. |
 | Squash and stretch | **Have.** The sound button squashes when tapped. |
 | Anticipation | Doesn't fit. Nothing flies across the screen. |
-| Follow-through | **Have** (19 Dec). The menu panel opens first, then its rows settle. |
+| Follow-through | Tried and removed on 19 Dec: the owner's taste test says that when a whole panel slides in, its links should not also animate. |
 | Move in arcs | Doesn't fit. No travelling objects. |
 | Ease in-out for moves | **Have** (19 Dec). Plot cards glide to new places with ease in-out. |
 | No bounce on everyday UI | **Have** (19 Dec). The menu's spring bounce was removed. |
@@ -156,6 +156,106 @@ Fit is marked as:
 | Strong ease-out | **Have.** One shared ease-out curve. |
 | Masked scroll edges | **Have** (19 Dec). The phone reel fades at its right edge. |
 | Tactile buttons | **Have** (19 Dec). Buttons shrink on press and carry a light top edge. |
+
+## 11. Polish before publishing (17 tips, Charles Liu)
+
+| Tip | Fit |
+|---|---|
+| Fewer alignment lines | Could review page by page. |
+| Meta tags and preview image | **Have.** Every page has a title, description and a 1200 × 630 preview image. |
+| 24+ fps animations | **Have.** Only transform, opacity and clip-path move. |
+| All shades, same hue | Kept. The owner set the text colour (#1a1a1a on white); the page greys are warm. |
+| Buttons on one line | **Have** (19 Dec). Buttons do not wrap; below 340px they may. |
+| Eased gradients | **Have** (19 Dec). The photo scrims fade in smooth steps, not one straight ramp. |
+| Slashed zeros | **Have** (19 Dec) on the registration number line. |
+| Fade overlaps as a group | Doesn't fit. No stacked avatars. |
+| Highlights stick out | **Have.** The page bar highlight is larger than its text. |
+| Use a design system | **Have.** One set of tokens and button styles. |
+| Keep the focus ring | **Have.** No focus outline is removed. |
+| Nothing scrolls sideways | **Have.** Checked at 320, 360, 390, 768 and 1440 on every page. |
+| No thin small text | **Have.** Light weights only on very large display words. |
+| Urgency in words | **Have.** "Christmas price" and "Ends Thu 31 Dec" are words. |
+| Full screens in svh | **Have** (19 Dec). Every vh became svh. |
+| Tint shadows | **Have** (19 Dec). Shadows on light surfaces are warm brown, not grey. |
+| Hang the quote marks | Waits on testimonials. |
+
+## 12. Dark mode layers
+
+**Have** (19 Dec) on the dark bands: page #111, cards a step lighter, hovered or pressed cards lightest. The site has no dark theme.
+
+## 13. Orphans and text wrap
+
+**Have** (19 Dec). Headlines use `text-wrap: balance` and paragraphs and lists use `pretty`.
+
+## 14. Unslop (10 tips, Charles Liu)
+
+| Tip | Fit |
+|---|---|
+| Remove redundant eyebrows | Could review. |
+| Remove unnecessary borders | Could review. |
+| Ditch pulsing green dots | **Have.** The site has none. |
+| Enlarge the main CTA | Could review. |
+| More leading and spacing | Could review. |
+| Gradients, not glows | The reel glow is the owner's reference look. |
+| Grain on gradients | **Have** (19 Dec) on the dark bands. |
+| Animate dashboard data | Doesn't fit. No charts. |
+| Stagger loading | **Have.** The welcome intro staggers. |
+| Hero parallax | **Have** (19 Dec). On laptops the wordmark and lines drift a few pixels against each other; the photo stays still. |
+
+## 15. Twenty high-craft transitions (video)
+
+| Effect | Fit |
+|---|---|
+| 3D tilt with glare | **Have** (19 Dec) on project and plot cards, laptops only. |
+| Number pop-in | **Have** (19 Dec). Price digits stagger in when scrolled into view. |
+| Text state swaps | **Have** (19 Dec). The Send label blurs between states. |
+| Confetti burst | **Have** (19 Dec) when a message is sent. |
+| Gooey plus reveal | Doesn't fit. |
+| Icon swap | **Have.** The sound icons blur into each other. |
+| Success check | **Have** (19 Dec). The tick comes out of a blur. |
+| Avatar group hover, card stack hover | Wait on team photos. |
+| Error shake, getting smaller | **Have** (19 Dec). |
+| Input clear, skeleton, text reveal, organic shimmer | Don't fit a static site. |
+| Shimmer text | **Have** (19 Dec). A soft sweep crosses the offer tags. |
+| Dropdown morph | **Have.** The menu grows from its button. |
+| Toast, like button | Wait on a saved-plots feature. |
+| Learn more hover | Could add. |
+| Checkbox check draws | **Have** (19 Dec) on filter pills. |
+
+## 16. Paywall ladder (0 to 10, Charles Liu)
+
+For a land site the ladder is the enquiry path.
+
+| Step | Fit |
+|---|---|
+| Outcome messaging | **Have.** "Your title. Your land. Your Kenya." Could sharpen per page. |
+| Price anchoring | **Partly.** Prices already show the 5% Christmas discount against the January price. Per-day comparisons would be invented. |
+| Social proof | **Waiting on the owner.** Needs real testimonials or numbers. |
+| Objection handling | **Waiting on the owner.** An FAQ needs real answers (reservation, refund, payment plan, title timing). |
+| Fitts's law, repeated CTA | **Have** on phones (WhatsApp and Call bar) and laptops (WhatsApp button). |
+
+## 17. Taste test (timing, stagger, hover)
+
+| Rule | Fit |
+|---|---|
+| Ease-out for entering and leaving | **Have** (19 Dec). The text swap now leaves on an ease-out too. |
+| Don't also animate links inside a sliding panel | **Have** (19 Dec). The menu rows no longer animate on their own. |
+| Hover: 2% over about 150ms | **Have** (19 Dec). Photo zooms were 3 to 5% over up to 1.2s; now 2% over 200ms. |
+
+## 18. Twenty animation tips (video, 19 Dec)
+
+| Tip | Fit |
+|---|---|
+| Press scale 0.97 | **Have** on buttons; cards 0.985. |
+| Never scale from 0 | **Have.** Nothing starts below 0.95. |
+| Origin-aware popovers | **Have.** The menu grows from its button. |
+| Under 300ms for UI | **Have.** Longer motion is only the welcome, the reel and delight moments. |
+| Don't animate keyboard actions | **Have.** Escape and Tab act at once. |
+| 44px tap targets | **Have** (19 Dec). Header buttons are 44px; small links and breadcrumbs have a larger invisible hit area. |
+| Hover only on hover devices | **Have.** Hover styles sit inside `(hover: hover)`. |
+| Blur between icons | **Have.** The sound icons. |
+| Odometer numbers | **Have.** The plot count rolls and prices pop in digit by digit. |
+| Arcs, mid-air scale, tooltips, AnimatePresence | Don't fit. |
 
 ## The shortlist (highest value first)
 
