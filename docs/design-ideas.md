@@ -45,7 +45,7 @@ Fit is marked as:
 | Spotlight border following the cursor | **Have** (19 Dec), on laptop project cards only: a maroon light traces the edge under the pointer. |
 | Bottom sheet spring | **Have** (19 Dec). The menu overshoots slightly as it grows out of its button, then settles. |
 | Floating label | **Have** (19 Dec) on the enquiry form's name field. The label stays visible above the text, so it never disappears like a placeholder. |
-| Sticky header shrink | **Have** (19 Dec). On laptops the header turns solid and compacts by 12px, with a slightly smaller logo. Phones and tablets keep their height: the button labels need the room. |
+| Sticky header shrink | Removed on 19 Dec at the owner's request: the header keeps one size while you scroll, as before. |
 | Accordion glide | Not yet: the site has no accordions. Use it if the FAQ page is built. |
 | Badge pop | Doesn't fit. |
 | Scroll reveal stagger | **Have.** Sections and cards fade up in turn. |

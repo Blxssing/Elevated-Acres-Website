@@ -1368,13 +1368,6 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   }
   .pcard:hover .pcard__body::after { opacity: 1; }
 }
-/* header compacts a little once you scroll (laptops, where it has room to spare) */
-@media (min-width: 1081px) {
-  .site-header { transition: height 320ms cubic-bezier(.23, 1, .32, 1), background-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), color 300ms var(--ease-out); }
-  .site-header.is-solid { height: calc(var(--header-h) - 12px); }
-  .logo-plate img { transition: transform 320ms cubic-bezier(.23, 1, .32, 1); transform-origin: left center; }
-  .site-header.is-solid .logo-plate img { transform: scale(.88); }
-}
 /* menu sheet: a small spring overshoot as it opens */
 @media (prefers-reduced-motion: no-preference) {
   .menu { transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out); }
