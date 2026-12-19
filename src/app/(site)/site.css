@@ -1468,3 +1468,7 @@ li, dd, figcaption, .lead, .muted, .dv-cap, .ps__text, .lcard__area, .pcard p { 
 .textlink::after { content: ""; position: absolute; inset: -9px -4px; }
 .crumbs a::after { content: ""; position: absolute; inset: -11px -6px; }
 @media (max-width: 340px) { .hcta { padding: 0 .55rem; } .site-header .sound-btn, .site-header .menu-btn { min-width: 42px; } }
+
+/* niche details (owner's list of 20, 19 Dec): a calm colour behind photos while they load; continuous corners where the browser has them; drag-to-close photo on phones */
+.pcard__photo, .lcard__photo, .gallery figure, .sheet__media, .film { background: var(--stone-2); }
+@supports (corner-shape: squircle) { .pcard, .lcard, .sheet__card, .dv-rcard a, .panel, .dv-tile, .gallery figure { corner-shape: squircle; } }

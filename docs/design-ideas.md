@@ -1,6 +1,6 @@
 # Design ideas saved by the owner
 
-Tips the owner saved for future builds, eighteen lists so far (from David Feldman's posts, December 2026). On 19 Dec the owner asked for every tip that fits to be built; anything still marked "could add" waits on facts or photos from the owner. Ask before adding new ones, and add motion only where it helps a buyer, following the `animate` and `animation-performance` skills.
+Tips the owner saved for future builds, nineteen lists so far (from David Feldman's posts, December 2026). On 19 Dec the owner asked for every tip that fits to be built; anything still marked "could add" waits on facts or photos from the owner. Ask before adding new ones, and add motion only where it helps a buyer, following the `animate` and `animation-performance` skills.
 
 Fit is marked as:
 - **Have:** the site already does this.
@@ -256,6 +256,26 @@ For a land site the ladder is the enquiry path.
 | Blur between icons | **Have.** The sound icons. |
 | Odometer numbers | **Have.** The plot count rolls and prices pop in digit by digit. |
 | Arcs, mid-air scale, tooltips, AnimatePresence | Don't fit. |
+
+## 19. Twenty niche UI/UX details (Aidan Murphy, 19 Dec)
+
+| Tip | Fit |
+| --- | --- |
+| Prefetch / pre-render the next page | **Have** (new). Speculation rules prefetch internal links on hover or tap (moderate eagerness). |
+| Placeholder colour while images load (BlurHash idea) | **Have** (new). Photo frames carry a stone colour until the image arrives. BlurHash itself is not worth it on a static site. |
+| Continuous (squircle) corners | **Have** (new, progressive). Used where the browser supports `corner-shape`; others keep round corners. |
+| View transitions between pages | **Have.** Page change is a soft fade and rise. |
+| Tabular numbers | **Have.** Prices and counts use fixed-width digits. |
+| Balanced headlines | **Have.** `text-wrap: balance` on headings and card titles. |
+| Hit slop (bigger invisible tap area) | **Have.** Small links and breadcrumbs have an invisible 44px area. |
+| Safe-area inset for bottom bar | **Have** for the bottom bar. Top inset not handled; would need `viewport-fit=cover`. |
+| Swipe-to-dismiss sheets | Not built. The details sheet has no trigger on any live page, so there is nothing to test it on. Revisit if the sheet comes back. |
+| Skeleton loaders, optimistic updates, SWR | Don't fit. Static pages with no data fetching. |
+| Cmd+K palette, shortcut hints | Don't fit. Buyers are on phones; the site is small. |
+| Undo toasts | Don't fit. Nothing is deleted. |
+| OTP autofill, predictive back, idempotency keys | Don't fit. No login, no forms that submit. The Send button already ignores a second tap. |
+| Safe triangle for submenus | Don't fit. No submenus. |
+| Interruptible animations | **Have.** Hover and menu motion use CSS transitions that retarget. |
 
 ## The shortlist (highest value first)
 

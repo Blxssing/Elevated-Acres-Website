@@ -82,6 +82,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
         {/* reveals and the opening only hide content once JavaScript is known to run; the welcome intro shows once per visit */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ea-intro'))document.documentElement.classList.add('intro-seen')}catch(e){}setTimeout(function(){if(!window.__eaInit)document.documentElement.classList.remove('js')},3000)" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(business) }} />
+        {/* the next page is fetched ahead when someone hovers or pauses on a link, so moving between pages feels instant (Chromium browsers; others ignore it) */}
+        <script type="speculationrules" dangerouslySetInnerHTML={{ __html: JSON.stringify({ prefetch: [{ where: { href_matches: "/*" }, eagerness: "moderate" }] }) }} />
       </head>
       <body>
         {children}
