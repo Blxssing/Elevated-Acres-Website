@@ -64,6 +64,7 @@ Shared memory for every Claude session that works on this site. Read it first, a
    - January prices from 1 Jan 2027; a sitemap with last-changed dates; a lighter header logo.
 7. **19 Dec.** iOS-style menu dropdown (frosted sheet, grouped lists, chevrons, coloured icon tiles). It shows on every device. Screens 1300px and wider also show the page bar; narrower screens use the menu alone.
    - Same day: visible "Sound" and "Menu" labels under the round header buttons; the menu grows out of its button.
+   - Same day, from the owner's saved lists: plot cards glide when filtered and the count rolls; enquiry form with a floating name label, a gentle name check and a drawn tick on send; ticks on selected pills; a gliding highlight on the laptop page bar; a slightly magnetic "Book a visit"; a light tracing project cards; the header compacts on laptops; the sound button squashes and its icons blur into each other; the Send button pulses; the page dims behind the menu; the menu opens from 95% in about 220ms with no bounce; fixed-width price digits; light top edge on buttons; the phone reel fades at its edge. Script: `src/app/(site)/site-polish.js`.
 
 ## Open branches worth knowing
 
@@ -82,7 +83,7 @@ Shared memory for every Claude session that works on this site. Read it first, a
 
 ## Ideas the owner saved
 
-`docs/design-ideas.md`: four lists of UX tips and micro-interactions, each marked have, could add or doesn't fit, with a shortlist. Nothing there is approved to build yet.
+`docs/design-ideas.md`: ten lists of UX tips and micro-interactions, each marked have, could add or doesn't fit, with a shortlist. Everything that fits was built on 19 Dec; the rest waits on the owner's facts or photos.
 
 ## Rules that keep being asked for
 

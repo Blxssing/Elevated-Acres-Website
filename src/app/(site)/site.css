@@ -1267,7 +1267,7 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   transition: opacity 260ms cubic-bezier(.32, .72, 0, 1), transform 380ms cubic-bezier(.32, .72, 0, 1);
 }
 @supports (backdrop-filter: blur(20px)) { .menu { backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); } }
-.menu.is-entering { opacity: 0; transform: scale(.86); }
+.menu.is-entering { opacity: 0; transform: scale(.95); }
 .menu__col { gap: .5rem; }
 .menu .label { margin: 0 0 0 1rem; color: var(--ios-label); font-size: .8125rem; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
 .menu ul { background: var(--ios-row); border-radius: 14px; overflow: hidden; }
@@ -1318,3 +1318,89 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
 /* the menu button on every device (owner, 19 Dec): laptops keep the page bar and also get the menu */
 @media (min-width: 1201px) { .site-header .menu-btn { display: inline-grid; } }
 @media (max-width: 1299px) { .hnav { display: none; } }
+
+/* ---------- micro-interactions (owner's saved list, 19 Dec; script: site-polish.js) */
+/* plot count rolls like an odometer */
+.odo { display: inline-flex; }
+.odo__win { display: inline-block; height: 1em; line-height: 1em; overflow: hidden; vertical-align: -0.12em; }
+.odo__col { display: block; transition: transform 520ms cubic-bezier(.23, 1, .32, 1); }
+/* floating label on the enquiry form's name field */
+.enquiry .field--float { position: relative; }
+.enquiry .field--float input { padding-top: 1.35rem; padding-bottom: .35rem; min-height: 56px; }
+.enquiry .field--float > span {
+  position: absolute; left: .9rem; top: 0; height: 56px; display: flex; align-items: center; pointer-events: none;
+  font-weight: 500; font-size: 1rem; color: var(--ink-2); transform-origin: left center;
+  transition: transform 200ms cubic-bezier(.23, 1, .32, 1), color 200ms;
+}
+.enquiry .field--float input:focus + span, .enquiry .field--float input:not(:placeholder-shown) + span { transform: translateY(-12px) scale(.875); color: var(--ink); font-weight: 600; }
+.enquiry .field--float.is-ok input { box-shadow: inset 0 0 0 1.5px #2e7d32; }
+.enquiry .field--float.is-ok::after {
+  content: ""; position: absolute; right: .95rem; top: 19px; width: 18px; height: 18px; border-radius: 50%;
+  background: #2e7d32 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.enquiry .field--float input[aria-invalid="true"] { box-shadow: inset 0 0 0 1.5px var(--maroon); }
+.field__msg { color: var(--maroon); font-size: .875rem; font-weight: 500; }
+/* send buttons: a circle draws itself, then the tick */
+.btn .tick { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.btn .tick circle { stroke-dasharray: 63; stroke-dashoffset: 63; animation: tick-draw 420ms cubic-bezier(.65, 0, .35, 1) forwards; transform: rotate(-90deg); transform-origin: center; }
+.btn .tick path { stroke-dasharray: 16; stroke-dashoffset: 16; animation: tick-draw 260ms cubic-bezier(.65, 0, .35, 1) 380ms forwards; }
+.btn.is-sent > svg:not(.tick) { display: none; }
+@keyframes tick-draw { to { stroke-dashoffset: 0; } }
+/* laptop page bar: the gliding highlight */
+.hnav__pill { position: relative; }
+.hnav__glide {
+  position: absolute; top: 4px; bottom: 4px; left: 0; right: 100%; z-index: 0; border-radius: 999px; opacity: 0; pointer-events: none;
+  background: rgb(255 255 255 / .22); transition-property: left, right, opacity; transition-timing-function: cubic-bezier(.23, 1, .32, 1);
+}
+.site-header.is-solid .hnav__glide, .site-header.is-light .hnav__glide { background: rgb(20 20 20 / .07); }
+.hnav a { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) { .hnav__pill:has(.hnav__glide) a:not([aria-current="page"]):hover { background: transparent; } }
+/* magnetic "Book a visit" */
+.hcta, .hcta > span { transition: translate 260ms cubic-bezier(.23, 1, .32, 1), background-color 180ms var(--ease-out), transform 160ms var(--ease-out); }
+/* project cards: a light traces the edge under the pointer (laptops only) */
+@media (hover: hover) and (pointer: fine) {
+  .pcard { --mx: 50%; --my: 50%; }
+  .pcard .pcard__body::after {
+    content: ""; position: absolute; inset: 0; border-radius: 22px; padding: 1.5px; pointer-events: none; opacity: 0;
+    background: radial-gradient(260px circle at var(--mx) var(--my), rgb(153 1 0 / .75), transparent 70%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .pcard:hover .pcard__body::after { opacity: 1; }
+}
+/* header compacts a little once you scroll (laptops, where it has room to spare) */
+@media (min-width: 1081px) {
+  .site-header { transition: height 320ms cubic-bezier(.23, 1, .32, 1), background-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), color 300ms var(--ease-out); }
+  .site-header.is-solid { height: calc(var(--header-h) - 12px); }
+  .logo-plate img { transition: transform 320ms cubic-bezier(.23, 1, .32, 1); transform-origin: left center; }
+  .site-header.is-solid .logo-plate img { transform: scale(.88); }
+}
+/* menu sheet: a small spring overshoot as it opens */
+@media (prefers-reduced-motion: no-preference) {
+  .menu { transition: opacity 180ms var(--ease-out), transform 220ms var(--ease-out); }
+  .menu > * { transition: opacity 220ms var(--ease-out) 50ms, transform 260ms var(--ease-out) 50ms; }
+  .menu.is-entering > * { opacity: 0; transform: translateY(6px); }
+}
+/* the floating label must not pick up the pill radios' focus ring */
+.enquiry .field--float input:focus-visible + span { outline: none; }
+/* selected pills show a tick as well as the dark fill, so the choice is clear without relying on colour */
+.finder input:checked + span::before {
+  content: ""; display: inline-block; width: 16px; height: 16px; margin-right: .4rem; vertical-align: -2px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* sound icon: on and off morph into each other (blur + crossfade) instead of a hard swap */
+.site-header .sound-btn .snd-on, .site-header .sound-btn .snd-off { display: block; grid-area: 1 / 1; transition: opacity 220ms var(--ease-out), filter 220ms var(--ease-out), transform 220ms var(--ease-out); }
+.site-header .sound-btn[aria-pressed="false"] .snd-on, .site-header .sound-btn[aria-pressed="true"] .snd-off { opacity: 0; filter: blur(4px); transform: scale(.7); }
+/* stage the focus: the page dims behind the open menu; the header and menu stay bright */
+body::after { content: ""; position: fixed; inset: 0; z-index: 39; background: rgb(0 0 0 / .32); opacity: 0; pointer-events: none; transition: opacity 260ms var(--ease-out); }
+body:has(#site-menu:not([hidden]))::after { opacity: 1; }
+
+/* Motion and CSS tips, lists 9 and 10 (19 Dec) */
+.odo, .price strong, .pcard__price strong { font-variant-numeric: tabular-nums; }
+.btn:not(.btn--ghost):not(.btn--glass) { box-shadow: inset 0 1px 0 rgb(255 255 255 / .18); }
+.btn--light { box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(0 0 0 / .08); }
+@media (max-width: 767px) {
+  .dv-reel__track { -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--pad), #000 calc(100% - var(--pad)), transparent); }
+}

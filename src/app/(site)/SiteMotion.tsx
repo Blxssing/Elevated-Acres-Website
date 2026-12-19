@@ -8,6 +8,7 @@ import { sheets } from "./pages.generated";
 import { initSite } from "./site-motion";
 import { initDevun } from "./dv-motion";
 import { initSound } from "./site-sound";
+import { initPolish } from "./site-polish";
 
 // Starts the approved motion layer once per page load. Pages are plain links (full loads, with
 // the cross-document fade), so there is nothing to tear down between routes.
@@ -21,6 +22,12 @@ export function SiteMotion() {
     // tap sounds stand apart from the motion layer, so neither can stop the other
     try {
       initSound();
+    } catch (err) {
+      console.error(err);
+    }
+    // micro-interactions are extras: if one fails, the rest of the page carries on
+    try {
+      initPolish();
     } catch (err) {
       console.error(err);
     }

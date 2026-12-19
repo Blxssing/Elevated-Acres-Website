@@ -161,7 +161,7 @@ const enquiryForm = (p) => {
   return `
 <form class="panel finder enquiry" data-enquiry data-num="${p.num}" data-project="${p.name}" action="#" novalidate>
   <div style="display:grid;gap:.5rem"><h3>Enquire about ${p.name}</h3><p class="small muted">Your answers go to our sales team on ${p.show}. Nothing is sent until you press a button.</p></div>
-  <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name"></label>
+  <label class="field field--float"><input name="name" type="text" autocomplete="name" placeholder=" " aria-describedby="name-msg-${p.key}"><span>Your name</span><small class="field__msg" id="name-msg-${p.key}" data-msg hidden>Please add your name, at least two letters.</small></label>
   <label class="field"><span>Plot</span><select name="plot">${p.plots.map((x) => `<option>${x.label}</option>`).join("")}</select></label>
   ${radios("pay", [["Cash", 'Cash<span data-offer>&nbsp;(5% off)</span>'], ["Instalments", "Instalments"]], "How you'd like to pay")}
   ${radios("when", [["This month", "This month"], ["In 1 to 3 months", "In 1 to 3 months"], ["Just looking", "Just looking"]], "When you plan to buy")}
