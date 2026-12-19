@@ -28,7 +28,12 @@ export function initSite() {
   if (menuBtn && menu) {
     const isOpen = () => !menu.hidden;
     const openMenu = () => {
-      menu.hidden = false; menu.classList.add("is-entering"); menuBtn.setAttribute("aria-expanded", "true");
+      /* grow out of the menu button: measure the open sheet, put its transform origin on the button's centre */
+      menu.style.transition = "none"; menu.hidden = false;
+      const bb = menuBtn.getBoundingClientRect(), mb = menu.getBoundingClientRect();
+      menu.style.transformOrigin = `${bb.left + bb.width / 2 - mb.left}px ${bb.top + bb.height / 2 - mb.top}px`;
+      menu.classList.add("is-entering"); void menu.offsetWidth; menu.style.transition = "";
+      menuBtn.setAttribute("aria-expanded", "true");
       requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.remove("is-entering")));
       const first = q("a", menu); first && first.focus({ preventScroll: true });
     };

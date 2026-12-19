@@ -246,7 +246,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
     <nav class="hnav" aria-label="Pages"><div class="hnav__pill">${nav}</div></nav>
     <div class="hdr-end">
-      <button class="sound-btn" type="button" aria-pressed="true" aria-label="Tap sounds on" title="Mute tap sounds" data-sound-btn>${icon("sndOn", "snd-on")}${icon("sndOff", "snd-off")}</button>
+      <button class="sound-btn" type="button" aria-pressed="true" aria-label="Tap sounds on" title="Mute tap sounds" data-sound-btn>${icon("sndOn", "snd-on")}${icon("sndOff", "snd-off")}<span class="hbtn__cap" aria-hidden="true">Sound</span></button>
       <a class="hcta" href="${L.visit}" target="_blank" rel="noopener"><span>Book a visit</span><span class="hcta__dot">${icon("arrow")}</span></a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-btn>${icon("menu")}<span>Menu</span></button>
     </div>

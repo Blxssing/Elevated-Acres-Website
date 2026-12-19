@@ -16,7 +16,7 @@ Fit is marked as:
 | Total price upfront | **Could add.** Show the full cost of a plot, including title transfer, survey and legal fees. This needs the owner's real figures; never estimate them. |
 | Live preview while editing | Doesn't fit. |
 | Forgiving search | Doesn't fit for now. The plot search uses filters, not typed words. |
-| Icons need labels | **Could add.** The sound button and the menu button on phones and tablets show only an icon. A small visible label ("Sound", "Menu") would help. |
+| Icons need labels | **Have** (19 Dec). "Sound" and "Menu" sit under the round header buttons. |
 | Inline validation | **Could add** to the enquiry and site-visit forms that open WhatsApp: check the name and day as they are filled in. |
 | Address autocomplete | Doesn't fit. Buyers don't type addresses. |
 | Smart defaults | **Have, partly.** Forms on a project page pick that project. Could also preselect the next open visit day. |
@@ -62,7 +62,7 @@ Fit is marked as:
 | Tab pill glide (front edge first) | **Could add** to the laptop page bar, together with the underline sweep in list 3. |
 | Skeleton handoff | Doesn't fit. Pages are static and arrive complete. |
 | Button to progress | Doesn't fit. The site has no uploads. |
-| Origin-aware menu | **Could add.** The iOS menu fades in from its own centre. It should grow out of the menu button (top right). This is a one-line change. |
+| Origin-aware menu | **Have** (19 Dec). The iOS menu grows out of the menu button. |
 | Search expand | Doesn't fit. There is no search box in the header. |
 | Velocity tilt on a slider tooltip | Doesn't fit. The plot search uses dropdowns, not sliders. |
 | Liquid heart | Doesn't fit yet. Revisit if a "save this plot" feature is built. |
@@ -70,8 +70,8 @@ Fit is marked as:
 ## The shortlist (highest value first)
 
 1. Total price upfront, once the owner gives the fees.
-2. Labels under the icon-only buttons.
+2. ~~Labels under the icon-only buttons.~~ Done 19 Dec: "Sound" and "Menu".
 3. Inline validation and floating labels on the enquiry forms.
 4. Filter reflow on the plot search.
 5. Price odometer on 1 January.
-6. Menu grows out of the menu button (origin-aware).
+6. ~~Menu grows out of the menu button (origin-aware).~~ Done 19 Dec.

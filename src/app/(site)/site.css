@@ -1267,7 +1267,7 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   transition: opacity 260ms cubic-bezier(.32, .72, 0, 1), transform 380ms cubic-bezier(.32, .72, 0, 1);
 }
 @supports (backdrop-filter: blur(20px)) { .menu { backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); } }
-.menu.is-entering { opacity: 0; transform: scale(.9); }
+.menu.is-entering { opacity: 0; transform: scale(.86); }
 .menu__col { gap: .5rem; }
 .menu .label { margin: 0 0 0 1rem; color: var(--ios-label); font-size: .8125rem; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
 .menu ul { background: var(--ios-row); border-radius: 14px; overflow: hidden; }
@@ -1303,3 +1303,15 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .menu { padding: 1rem; gap: 1.25rem; border-radius: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .menu { transition: opacity 160ms linear; } .menu.is-entering { transform: none; } }
+
+/* ---------- labels under the icon-only header buttons (19 Dec, owner): "Sound" and "Menu" */
+.site-header .menu-btn, .site-header .sound-btn { position: relative; }
+.site-header .menu-btn span, .site-header .hbtn__cap {
+  position: absolute; top: calc(100% + 2px); left: 50%; transform: translateX(-50%);
+  display: block; width: auto; height: 14px; overflow: visible; clip: auto;
+  font-size: .875rem; font-weight: 500; line-height: 14px; white-space: nowrap; letter-spacing: .01em;
+  color: inherit; text-shadow: 0 1px 3px rgb(0 0 0 / .65); pointer-events: none;
+}
+.site-header.is-solid :is(.menu-btn span, .hbtn__cap), .site-header.is-light :is(.menu-btn span, .hbtn__cap) { text-shadow: none; }
+/* the open menu starts just under the labels instead of overlapping them */
+.site-header .menu { top: calc(100% + 6px); }
