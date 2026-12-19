@@ -62,7 +62,7 @@ Shared memory for every Claude session that works on this site. Read it first, a
    - Phone layout: WhatsApp and Call bar at the bottom, swipe row of plots.
    - Tablet layout.
    - January prices from 1 Jan 2027; a sitemap with last-changed dates; a lighter header logo.
-7. **19 Dec.** iOS-style menu dropdown (frosted sheet, grouped lists, chevrons, coloured icon tiles). It shows on phones and tablets; laptops over 1200px use the page bar instead.
+7. **19 Dec.** iOS-style menu dropdown (frosted sheet, grouped lists, chevrons, coloured icon tiles). It shows on every device. Screens 1300px and wider also show the page bar; narrower screens use the menu alone.
    - Same day: visible "Sound" and "Menu" labels under the round header buttons; the menu grows out of its button.
 
 ## Open branches worth knowing

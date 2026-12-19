@@ -1315,3 +1315,6 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
 .site-header.is-solid :is(.menu-btn span, .hbtn__cap), .site-header.is-light :is(.menu-btn span, .hbtn__cap) { text-shadow: none; }
 /* the open menu starts just under the labels instead of overlapping them */
 .site-header .menu { top: calc(100% + 6px); }
+/* the menu button on every device (owner, 19 Dec): laptops keep the page bar and also get the menu */
+@media (min-width: 1201px) { .site-header .menu-btn { display: inline-grid; } }
+@media (max-width: 1299px) { .hnav { display: none; } }
