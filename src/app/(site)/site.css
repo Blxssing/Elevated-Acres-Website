@@ -1254,3 +1254,52 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .hnav { display: flex; }
   .hnav__pill a:nth-child(5), .hnav__pill a:nth-child(6), .hnav__pill a:nth-child(7) { display: none; }
 }
+
+/* ==========================================================================
+   iOS-style menu (owner's request, 15 Dec): frosted sheet, inset grouped lists,
+   hairline separators, chevrons, coloured icon tiles, system font, spring open
+   ========================================================================== */
+.menu {
+  --ios-sep: rgb(60 60 67 / .18); --ios-label: rgb(60 60 67 / .6); --ios-row: #fff; --ios-tint: var(--maroon);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-body), system-ui, sans-serif;
+  background: rgb(242 242 247 / .95); border-radius: 26px; padding: 1.25rem; gap: 1.25rem; width: min(60rem, calc(100vw - 2 * var(--pad)));
+  box-shadow: 0 0 0 .5px rgb(0 0 0 / .12), 0 30px 60px -20px rgb(0 0 0 / .35), 0 10px 20px -10px rgb(0 0 0 / .15);
+  transition: opacity 260ms cubic-bezier(.32, .72, 0, 1), transform 380ms cubic-bezier(.32, .72, 0, 1);
+}
+@supports (backdrop-filter: blur(20px)) { .menu { backdrop-filter: blur(30px) saturate(1.8); -webkit-backdrop-filter: blur(30px) saturate(1.8); } }
+.menu.is-entering { opacity: 0; transform: scale(.9); }
+.menu__col { gap: .5rem; }
+.menu .label { margin: 0 0 0 1rem; color: var(--ios-label); font-size: .8125rem; font-weight: 400; letter-spacing: .02em; text-transform: uppercase; }
+.menu ul { background: var(--ios-row); border-radius: 14px; overflow: hidden; }
+.menu ul li { position: relative; }
+.menu ul li + li::before { content: ""; position: absolute; top: 0; right: 0; left: 1rem; height: .5px; background: var(--ios-sep); z-index: 1; }
+.menu__acts li + li::before, .menu__office li + li::before { left: 3.375rem; }
+.menu__pages a, .menu__acts a, .menu__row {
+  display: flex; align-items: center; gap: .75rem; min-height: 46px; margin: 0; padding: .55rem 1rem; border-radius: 0;
+  color: #000; font-size: 1.0625rem; font-weight: 400; letter-spacing: -.01em; line-height: 1.25; text-decoration: none; min-width: 0; overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent; transition: background-color 120ms linear;
+}
+.menu__pages a::after {
+  content: ""; margin-left: auto; flex: none; width: 8px; height: 8px; border: solid #c4c4c7; border-width: 2px 2px 0 0; border-radius: 1px; transform: rotate(45deg);
+}
+.menu__pages a[aria-current="page"] { color: var(--ios-tint); font-weight: 600; }
+.menu__pages a:active, .menu__acts a:active { background: rgb(0 0 0 / .08); }
+@media (hover: hover) and (pointer: fine) { .menu__pages a:hover, .menu__acts a:hover { background: rgb(0 0 0 / .045); } }
+/* icon tiles, like iOS Settings */
+.menu__acts .icon, .menu__row .icon { box-sizing: content-box; flex: none; width: 17px; height: 17px; padding: 5.5px; border-radius: 7px; color: #fff; background: #8e8e93; }
+.menu__acts li:nth-child(1) .icon { background: #ff3b30; }
+.menu__acts li:nth-child(2) .icon { background: #ff9500; }
+.menu__acts li:nth-child(3) .icon { background: #34c759; }
+.menu__acts li:nth-child(4) .icon { background: #34c759; }
+.menu__acts li:nth-child(5) .icon { background: #007aff; }
+.menu__office li:nth-child(1) .icon { background: #ff3b30; }
+.menu__office li:nth-child(2) .icon { background: #8e8e93; }
+.menu__acts a > span, .menu__row > span { display: grid; gap: .1rem; min-width: 0; overflow-wrap: break-word; }
+.menu__acts small, .menu__row small { color: var(--ios-label); font-size: .875rem; }
+/* the main action: an iOS filled button */
+.menu .btn { justify-self: stretch; justify-content: center; min-height: 50px; border-radius: 14px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: .25rem; }
+.menu .btn:active { transform: scale(.98); opacity: .85; }
+@media (max-width: 760px) {
+  .menu { padding: 1rem; gap: 1.25rem; border-radius: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .menu { transition: opacity 160ms linear; } .menu.is-entering { transform: none; } }

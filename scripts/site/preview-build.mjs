@@ -267,14 +267,15 @@ function page({ file, title, key, light = false, body, home = false, project = n
         <li><a href="plots.html">${icon("search")}See plot prices</a></li>
         <li><a href="${L.abroad}" target="_blank" rel="noopener">${waIcon()}Video-call visit</a></li>
         <li><a href="tel:+${pr.num}">${icon("phone")}Call ${pr.show}</a></li>
-        <li><a href="${MAIL_HELLO}">${icon("mail")}${EMAIL}</a></li>
+        <li><a href="${MAIL_HELLO}">${icon("mail")}<span>${EMAIL.replace("@", "<wbr>@")}</span></a></li>
       </ul>
     </div>
     <div class="menu__col">
       <p class="label muted">Our office</p>
-      <p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p>
-      <p class="muted small">Open Monday to Saturday, 8am to 5pm</p>
-      <a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a>
+      <ul class="menu__acts menu__office">
+        <li><a href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}<span>Lydia Arcade, Kenyatta Avenue<small>3rd Floor, Room 306, Nakuru · Open in Google Maps</small></span></a></li>
+        <li><span class="menu__row">${icon("cal")}<span>Open Monday to Saturday<small>8am to 5pm</small></span></span></li>
+      </ul>
     </div>
   </div>
 </header>
