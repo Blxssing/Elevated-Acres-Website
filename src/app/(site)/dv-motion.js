@@ -42,7 +42,41 @@ export function initDevun() {
     const reel = q("[data-dv-reel]");
     // phones (under 768px): the cards sit in a plain swipe row in CSS, so no pin and no scroll steps
     const PHONE = matchMedia("(max-width: 767px)").matches;
-    if (reel && PHONE) qa("[data-dv-rcard] a", reel).forEach((a) => (a.tabIndex = 0));
+    if (reel && PHONE) {
+      const track = q("[data-dv-track]", reel), cards = qa("[data-dv-rcard]", reel), glow = q("[data-dv-glow]", reel);
+      cards.forEach((c) => (q("a", c).tabIndex = 0));
+      let last = -1, tick = 0;
+      // the card nearest the middle grows and brightens, its neighbours shrink and veil, the glow takes its colour
+      const upd = () => {
+        tick = 0;
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let near = 0, best = 1e9;
+        cards.forEach((c, i) => {
+          const d = (c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth + 12), a = Math.abs(d);
+          c.style.setProperty("--s", (1 - Math.min(a, 2) * 0.09).toFixed(3));
+          c.style.setProperty("--v", (Math.min(a, 1.4) * 0.34).toFixed(3));
+          if (a < best) { best = a; near = i; }
+        });
+        if (near !== last) {
+          last = near;
+          cards.forEach((c, i) => c.classList.toggle("is-on", i === near));
+          glow && glow.style.setProperty("--g", cards[near].style.getPropertyValue("--glow"));
+        }
+      };
+      track.addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
+      addEventListener("resize", upd);
+      upd();
+      // one small nudge the first time the row comes into view, so people know it swipes
+      if (!RM && "IntersectionObserver" in window) {
+        const io = new IntersectionObserver((es) => {
+          if (!es[0].isIntersecting) return;
+          io.disconnect();
+          track.scrollTo({ left: 56, behavior: "smooth" });
+          setTimeout(() => track.scrollTo({ left: 0, behavior: "smooth" }), 700);
+        }, { threshold: 0.7 });
+        io.observe(track);
+      }
+    }
     if (reel && !PHONE) {
       const cards = qa("[data-dv-rcard]", reel), glow = q("[data-dv-glow]", reel), START = 2, STEPS = 3;
       const layout = (p) => {
@@ -52,6 +86,7 @@ export function initDevun() {
           gsap.set(c, { x: d * step, scale: 1 - Math.min(a, 2) * 0.17, zIndex: 10 - Math.round(a) });
           gsap.set(q(".dv-rcard__veil", c), { opacity: Math.min(a, 1.6) * 0.42 });
           q("a", c).tabIndex = a < 0.5 ? 0 : -1;
+          c.classList.toggle("is-on", a < 0.5);
         });
         glow.style.setProperty("--g", cards[Math.round(p)].style.getPropertyValue("--glow"));
       };
@@ -61,8 +96,9 @@ export function initDevun() {
         const state = { p: START };
         gsap.to(state, {
           p: START + STEPS, ease: "none", onUpdate: () => layout(state.p),
-          scrollTrigger: { trigger: reel, start: "top top", end: () => "+=" + innerHeight * 1.1 * STEPS, pin: q(".dv-reel__pin", reel), scrub: 0.8,
-            snap: { snapTo: 1 / STEPS, duration: { min: 0.25, max: 0.6 }, ease: "power2.inOut" }, invalidateOnRefresh: true },
+          scrollTrigger: { trigger: reel, start: "top top", end: () => "+=" + innerHeight * 0.85 * STEPS, pin: q(".dv-reel__pin", reel), scrub: 0.3,
+            // each scroll step lands in about half a second on a firm ease-out, like a card deck (owner's reference video, 19 Dec)
+            snap: { snapTo: 1 / STEPS, duration: { min: 0.3, max: 0.5 }, delay: 0.05, ease: "power3.out" }, invalidateOnRefresh: true },
         });
       }
     }
