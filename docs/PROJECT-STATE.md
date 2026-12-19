@@ -1,6 +1,6 @@
 # Elevated Acres website: where things stand
 
-Shared memory for every Claude session that works on this site. Read it first, and update it when you change something that matters. Last updated 18 Dec 2026, from `main` at `ba5b637` (live).
+Shared memory for every Claude session that works on this site. Read it first, and update it when you change something that matters. Last updated 19 Dec 2026, from `main` (live).
 
 ## Live now
 
@@ -62,22 +62,26 @@ Shared memory for every Claude session that works on this site. Read it first, a
    - Phone layout: WhatsApp and Call bar at the bottom, swipe row of plots.
    - Tablet layout.
    - January prices from 1 Jan 2027; a sitemap with last-changed dates; a lighter header logo.
+7. **19 Dec.** iOS-style menu dropdown (frosted sheet, grouped lists, chevrons, coloured icon tiles). It shows on phones and tablets; laptops over 1200px use the page bar instead.
 
 ## Open branches worth knowing
 
-- **`feat/devun-style` (`2418aff`):** iOS-style menu dropdown. Waiting for the owner's approval. It is now about 30 commits behind `main` and was built on the old header, so it must be rebuilt on current `main` before it can go live.
+- **`feat/devun-style`:** old branch; its iOS menu was rebuilt on the current header and went live on 19 Dec (`feat/ios-menu`). Don't merge `feat/devun-style`.
 - **`claude/seo-share-tags-analytics` (`a74b6bf`):** share tags and analytics from another session. Not merged; check it against `main` before using it.
 - **About 40 other branches.** Most are already in `main`. `fix/office-nairobi` was reverted on purpose.
 
 ## Waiting on the owner
 
-- Approval for the iOS menu.
 - Title handover details.
 - Search Console verification code.
 - Google Business Profile link.
 - Team photos.
 - Real testimonials, with consent.
 - The original drone files without the burned-in words.
+
+## Ideas the owner saved
+
+`docs/design-ideas.md`: three lists of UX tips and micro-interactions, each marked have, could add or doesn't fit, with a shortlist. Nothing there is approved to build yet.
 
 ## Rules that keep being asked for
 
