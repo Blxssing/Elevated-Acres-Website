@@ -7,6 +7,7 @@ Shared memory for every Claude session that works on this site. Read it first, a
 - Site: https://elevated-acres.vercel.app, deployed from `main`. A Vercel preview builds for every branch.
 - Eight pages, all returning 200 and all in the sitemap: Home, Projects, Plots on sale (`/plots-for-sale`), Bahati Elevated Gardens, Mwariki C, Buy safely, Buying from abroad, Locations.
 - How pages are built: `scripts/site/preview-build.mjs` generates `src/app/(site)/pages.generated.ts`, using the HTML and CSS look from the preview (`site.css`, `site-motion.js`, `dv-motion.js`, `site-sound.js`). Edit the build script, never the generated file.
+- Visit booking screen (31 Dec, branch `website/visit-booking`, not live until the owner says yes): every "book a visit" link opens one short form (land, in person or video, day, time, people, name). `site-visit.js` writes one WhatsApp message to 0705 563 546; the visitor presses send. Nothing is stored. The form markup is `visitDialog` in the build script. Without JavaScript the links go straight to WhatsApp. It is a request, so never call it "booked" or "confirmed". It doesn't know public holidays; the sales team confirms the day.
 - Checked 16 Dec: no sideways scroll at 390 or 1440, no script errors.
 
 ## Facts from the owner (the only facts the site may use)

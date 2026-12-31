@@ -1478,3 +1478,47 @@ li, dd, figcaption, .lead, .muted, .dv-cap, .ps__text, .lcard__area, .pcard p { 
 }
 /* tablets: the film heading and its line of copy stack, so the heading is not squeezed */
 @media (max-width: 1023px) { .mg .head--split { grid-template-columns: 1fr; display: grid; gap: .75rem; } }
+
+/* ------------------------------------------------------------------ visit booking screen (31 Dec 2026) */
+.vb { width: min(600px, calc(100vw - 2rem)); max-width: none; max-height: min(860px, calc(100dvh - 2rem)); margin: auto; padding: 0; border: 0; border-radius: var(--r-panel); background: #fff; color: var(--ink); overflow: hidden; }
+.vb::backdrop { background: rgb(26 26 26 / .45); }
+.vb[open] { display: flex; animation: vb-in .28s var(--ease-out); }
+@keyframes vb-in { from { opacity: 0; transform: translateY(24px); } }
+.vb__form { display: flex; flex-direction: column; width: 100%; min-height: 0; }
+.vb__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: 1.5rem 1.5rem 1rem; }
+.vb__head h2 { font-size: 1.75rem; }
+.vb__head p { margin-top: .25rem; font-size: 1rem; }
+.vb__close { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--stone); color: var(--ink); cursor: pointer; }
+.vb__close .icon { width: 20px; height: 20px; }
+.vb__body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .5rem 1.5rem 1.5rem; display: grid; gap: 1.5rem; align-content: start; }
+.vb fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.vb legend, .vb__name > span { padding: 0; margin-bottom: .6rem; font-size: 1rem; font-weight: 600; }
+.vb legend .muted, .vb__name .muted { font-weight: 400; }
+.vb__opts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vb__opt, .vb__day { position: relative; cursor: pointer; }
+.vb__opt input, .vb__day input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.vb__opt span, .vb__day > span { box-shadow: inset 0 0 0 1.5px var(--line); transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+.vb__opt span { display: flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: var(--r-pill); font-size: 1rem; font-weight: 500; }
+.vb__days { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .5rem; }
+.vb__day > span { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 76px; border-radius: var(--r-input); font-weight: 500; font-size: .9375rem; line-height: 1.25; text-align: center; }
+.vb__day b { font-size: 1.25rem; font-weight: 600; }
+.vb__day small { font-size: .875rem; }
+.vb input:checked + span { background: var(--maroon); color: #fff; box-shadow: none; }
+.vb__opt input:focus-visible + span, .vb__day input:focus-visible + span { outline: 2px solid var(--maroon); outline-offset: 2px; }
+.vb__note { margin-top: .6rem; font-size: .9375rem; color: var(--ink-2); }
+.vb__msg { margin-top: .6rem; font-size: .9375rem; font-weight: 600; color: var(--maroon); }
+.vb__name { display: grid; }
+.vb__name input { width: 100%; min-height: 48px; padding: 0 1rem; border: 0; border-radius: var(--r-input); box-shadow: inset 0 0 0 1.5px var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 1rem; }
+.vb__foot { display: grid; gap: .4rem; justify-items: center; text-align: center; padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
+.vb__foot .btn { width: 100%; justify-content: center; }
+.vb__foot a:not(.btn) { display: inline-block; padding: .3rem 0; font-weight: 600; }
+.vb [hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .vb label:hover input:not(:checked) + span { box-shadow: inset 0 0 0 1.5px var(--ink); } }
+@media (max-width: 600px) {
+  .vb { width: 100%; margin: auto 0 0; max-height: calc(100dvh - 1.5rem); border-radius: var(--r-panel) var(--r-panel) 0 0; }
+  .vb__head { padding: 1.25rem 1.25rem .75rem; }
+  .vb__body { padding: .5rem 1.25rem 1.25rem; }
+  .vb__foot { padding-inline: 1.25rem; }
+  .vb__days { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .vb[open] { animation: none; } }

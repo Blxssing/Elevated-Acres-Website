@@ -67,8 +67,10 @@ function respImgs(html) {
     // the full-screen photo viewer opens the largest WebP, not the original JPG
     .replace(/"src":"media\/([A-Za-z0-9_.-]+?)\.jpg"/g, (all, name) => WEBP[name] ? `"src":"media/${name}-w${WEBP[name][WEBP[name].length - 1]}.webp"` : all);
 }
+/* a link that asks for a visit opens the booking screen first, so it shows a calendar, not the WhatsApp mark */
+const asksVisit = (href) => /site%20visit|video-call%20visit/.test(href);
 const btn = (href, text, kind = "", ic = "arrow") =>
-  `<a class="btn ${kind}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic === "wa" ? waIcon() : ""}<span>${text}</span>${ic === "arrow" ? icon("arrow", "arrow") : ""}</a>`;
+  `<a class="btn ${kind}" href="${href}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${ic === "wa" ? (asksVisit(href) ? icon("cal") : waIcon()) : ""}<span>${text}</span>${ic === "arrow" ? icon("arrow", "arrow") : ""}</a>`;
 
 /* ---------- facts confirmed by the owner (15 Dec 2026). Never add one he hasn't given. */
 // Office pin the owner sent on 15 Dec (resolves to Lydia Arcade, Kenyatta Ave, Nakuru).
@@ -166,6 +168,30 @@ const buySection = (p) => `
     <div data-reveal>${enquiryForm(p)}</div>
   </div>
 </section>`;
+/* visit booking screen (31 Dec 2026): opens from every "book a visit" link on the site. site-visit.js
+   fills in the days and writes the WhatsApp message. Without JavaScript the links still go straight to WhatsApp. */
+const visitDialog = (project) => {
+  const pick = (name, opts, on = "") => opts.map(([v, t]) => `<label class="vb__opt"><input type="radio" name="${name}" value="${v}"${v === on ? " checked" : ""}><span>${t}</span></label>`).join("");
+  return `
+<dialog class="vb" data-visit data-project="${project ? project.key : ""}" aria-labelledby="vb-title">
+  <form class="vb__form" novalidate>
+    <div class="vb__head"><div><h2 id="vb-title">Book a site visit</h2><p class="muted">Pick what suits you. We confirm the day on WhatsApp.</p></div><button class="vb__close" type="button" data-visit-close aria-label="Close">${icon("x")}</button></div>
+    <div class="vb__body" data-lenis-prevent>
+      <fieldset data-need="land"><legend>Which land?</legend><div class="vb__opts">${pick("land", [...PROJECTS.map((p) => [p.name, p.name.split(" Elevated")[0]]), ["Both projects", "Both"]], project ? project.name : "")}</div><p class="vb__msg" id="vb-land" hidden>Choose which land you'd like to see.</p></fieldset>
+      <fieldset><legend>How would you like to see it?</legend><div class="vb__opts">${pick("how", [["In person", "In person"], ["WhatsApp video call", "By video call"]], "In person")}</div><p class="vb__note" data-visit-note></p></fieldset>
+      <fieldset data-need="day"><legend>Which day?</legend><div class="vb__days" data-visit-days></div><p class="vb__msg" id="vb-day" hidden>Choose a day, or tap "Not sure".</p></fieldset>
+      <fieldset><legend>What time? <span class="muted" data-visit-tz hidden>(Kenya time)</span></legend><div class="vb__opts">${pick("time", [["Morning", "Morning"], ["Afternoon", "Afternoon"]], "Morning")}</div></fieldset>
+      <fieldset data-visit-people><legend>How many people?</legend><div class="vb__opts">${pick("people", [["1", "1"], ["2", "2"], ["3", "3"], ["4 or more", "4 or more"]], "1")}</div></fieldset>
+      <label class="vb__name"><span>Your name <span class="muted">(optional)</span></span><input name="name" type="text" autocomplete="name" maxlength="60"></label>
+    </div>
+    <div class="vb__foot">
+      <button class="btn btn--wa" type="submit">${waIcon()}<span>Send on WhatsApp</span></button>
+      <p class="small muted" data-visit-status role="status">Nothing is sent until you press send in WhatsApp.</p>
+      <p class="small"><a data-visit-skip href="${WA_HELLO}" target="_blank" rel="noopener">Just chat on WhatsApp</a> or <a href="tel:+254705563546">call 0705 563 546</a></p>
+    </div>
+  </form>
+</dialog>`;
+};
 const shareBtn = (p, path) => `<a class="textlink" href="https://wa.me/?text=${encodeURIComponent(`${p.name}, plots on sale by Elevated Acres: https://elevated-acres.vercel.app${path}`)}" target="_blank" rel="noopener">${waIcon()}Share on WhatsApp</a>`;
 
 /* Contact us: WhatsApp, call, SMS and email to the sales team, on every page */
@@ -283,7 +309,7 @@ ${contactBand(project)}
   <a class="tab-wa" href="${project ? waTo(project, enquireMsg(project)) : WA_HELLO}" target="_blank" rel="noopener">${waIcon()}<span>WhatsApp</span></a>
   <a class="tab-call" href="tel:+254705563546">${icon("phone")}<span>Call 0705 563 546</span></a>
 </nav>
-<div class="sheet" data-sheet aria-hidden="true"><div class="sheet__backdrop" data-close></div><div class="sheet__card" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1"></div></div>
+<div class="sheet" data-sheet aria-hidden="true"><div class="sheet__backdrop" data-close></div><div class="sheet__card" role="dialog" aria-modal="true" aria-label="Details" tabindex="-1"></div></div>${visitDialog(project)}
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>

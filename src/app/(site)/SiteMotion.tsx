@@ -9,6 +9,7 @@ import { initSite } from "./site-motion";
 import { initDevun } from "./dv-motion";
 import { initSound } from "./site-sound";
 import { initPolish } from "./site-polish";
+import { initVisit } from "./site-visit";
 
 // Starts the approved motion layer once per page load. Pages are plain links (full loads, with
 // the cross-document fade), so there is nothing to tear down between routes.
@@ -22,6 +23,12 @@ export function SiteMotion() {
     // tap sounds stand apart from the motion layer, so neither can stop the other
     try {
       initSound();
+    } catch (err) {
+      console.error(err);
+    }
+    // visit booking: if it fails, the visit links still open WhatsApp directly
+    try {
+      initVisit();
     } catch (err) {
       console.error(err);
     }
