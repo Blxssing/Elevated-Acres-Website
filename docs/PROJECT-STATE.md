@@ -8,6 +8,7 @@ Shared memory for every Claude session that works on this site. Read it first, a
 - Eight pages, all returning 200 and all in the sitemap: Home, Projects, Plots on sale (`/plots-for-sale`), Bahati Elevated Gardens, Mwariki C, Buy safely, Buying from abroad, Locations.
 - How pages are built: `scripts/site/preview-build.mjs` generates `src/app/(site)/pages.generated.ts`, using the HTML and CSS look from the preview (`site.css`, `site-motion.js`, `dv-motion.js`, `site-sound.js`). Edit the build script, never the generated file.
 - Visit booking screen (31 Dec, branch `website/visit-booking`, not live until the owner says yes): every "book a visit" link opens one short form (land, in person or video, day, time, people, name). `site-visit.js` writes one WhatsApp message to 0705 563 546; the visitor presses send. Nothing is stored. The form markup is `visitDialog` in the build script. Without JavaScript the links go straight to WhatsApp. It is a request, so never call it "booked" or "confirmed". It doesn't know public holidays; the sales team confirms the day.
+- Buyer audit fixes (31 Dec, same branch, not live until the owner says yes): `/locations` said "coming soon", so it now redirects to `/projects` (`vercel.json`) and is out of the sitemap; shared links show the society's own photos (`share-*.jpg`, chosen in `src/content/seo.ts`); the "ask us for" lists include stamp duty, transfer and legal fees; the documents request no longer names only Bahati.
 - Checked 16 Dec: no sideways scroll at 390 or 1440, no script errors.
 
 ## Facts from the owner (the only facts the site may use)
@@ -77,6 +78,10 @@ Shared memory for every Claude session that works on this site. Read it first, a
 ## Waiting on the owner
 
 - Title handover details.
+- Is "50+ plots sold" right, and what is it counted from? It is on the site but not in the facts above.
+- Does the free transport from the office cover Mwariki C too? The pages differ.
+- Who pays stamp duty, transfer and legal fees, and roughly how much per plot.
+- A web address of its own (the site is on a free `vercel.app` address).
 - Search Console verification code.
 - Google Business Profile link.
 - Team photos.

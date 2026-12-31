@@ -10,7 +10,7 @@ const page = {
   description: "Every plot Elevated Acres has for sale in Nakuru, with prices. Filter by area and budget, then enquire on WhatsApp or call.",
 };
 
-export const metadata: Metadata = pageMetadata(page);
+export const metadata: Metadata = pageMetadata({ ...page, share: "mwariki" });
 
 const jsonLd = pageJsonLd({
   ...page,

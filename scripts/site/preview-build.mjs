@@ -40,7 +40,7 @@ const wa = (msg) => "https://wa.me/254705563546?text=" + encodeURIComponent(msg)
 const WA_INQ = wa("Hello Elevated Acres, I'd like to make a free inquiry about your plots.");
 const WA_VISIT = wa("Hello Elevated Acres, I'd like to book a free site visit to Bahati Elevated Gardens. The day that suits me is: ");
 const WA_ABROAD = wa("Hello Elevated Acres, I live abroad and I'd like a video-call visit of Bahati Elevated Gardens. My time zone is: ");
-const WA_DOCS = wa("Hello Elevated Acres, before I pay I'd like to see the title, survey plan and your certificate of registration for a plot at Bahati Elevated Gardens.");
+const WA_DOCS = wa("Hello Elevated Acres, before I pay I'd like to see the title, survey plan and your certificate of registration for a plot I'm looking at.");
 const EMAIL = "elevatedacres123@gmail.com";
 /* every email link opens a ready draft (owner, 16 Dec) */
 const mailTo = (subject, body) => `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -301,7 +301,7 @@ ${contactBand(project)}
     <div><h2>Explore</h2><ul><li><a href="index.html">Home</a></li><li><a href="plots.html">Plots on sale</a></li><li><a href="projects.html">Projects</a></li><li><a href="bahati.html">Bahati Elevated Gardens</a></li><li><a href="mwariki.html">Mwariki C</a></li><li><a href="bahati.html#visit">Site visits</a></li><li><a href="buy-safely.html">Buy safely</a></li><li><a href="abroad.html">Buying from abroad</a></li></ul></div>
     <div><h2>Visit our office</h2><p>Lydia Arcade, Kenyatta Avenue<br>3rd Floor, Room 306, Nakuru</p><p>Open Monday to Saturday, 8am to 5pm</p><p style="margin-top:.75rem"><a class="textlink" href="${MAPS}" target="_blank" rel="noopener">${icon("pin")}Open in Google Maps</a></p></div>
     <div><h2>Talk to us</h2><ul><li><a href="tel:+254705563546">Call 0705 563 546</a></li><li><a href="${L.hello}" target="_blank" rel="noopener">WhatsApp us</a></li><li><a href="${MAIL_HELLO}">${EMAIL}</a></li></ul></div>
-    <div class="legal"><span>© 2026 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
+    <div class="legal"><span>© 2023–2027 Elevated Acres Housing Co-operative Society · Reg. No. CS/28660</span><span>Preview only, not the live site</span></div>
   </div>
 </footer>
 <a class="wa-fab" href="${project ? waTo(project, enquireMsg(project)) : WA_HELLO}" target="_blank" rel="noopener">${waIcon()}<span>WhatsApp us</span></a>
@@ -576,7 +576,7 @@ const PS_BAHATI = [
   { src: "media/bahati-house.jpg", set: "media/bahati-house-sm.jpg 960w, media/bahati-house.jpg 1920w", alt: "A two-storey home on farmland at Bahati, with hills behind", place: "50 × 100 ft", t1: "Room to", t2: "build", text: "Every plot is 50 × 100 ft, with room for a house and a garden." },
 ];
 const PS_MWARIKI = [
-  { src: "media/mwariki-hero.jpg", set: "media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w", alt: "Drone view of the Mwariki C plots in Nakuru, with new murram roads between them", place: "Mwariki, Nakuru", t1: "Mwariki", t2: "C", text: "Wake up next to Lake Nakuru National Park. Ready-title 50 × 100 ft plots on 11 acres, 2 km off the tarmac, past Mzee Wanyama." },
+  { src: "media/mwariki-hero.jpg", set: "media/mwariki-hero-sm.jpg 960w, media/mwariki-hero.jpg 1920w", alt: "Drone view of the Mwariki C plots in Nakuru, with new murram roads between them", place: "Mwariki, Nakuru", t1: "Mwariki C", t2: "by the park", text: "Wake up next to Lake Nakuru National Park. Ready-title 50 × 100 ft plots on 11 acres, 2 km off the tarmac, past Mzee Wanyama." },
   { src: "media/mwariki-aerial.jpg", set: "media/mwariki-aerial-sm.jpg 960w, media/mwariki-aerial.jpg 1920w", alt: MWARIKI_ALT, place: "11 acres", t1: "Plots marked", t2: "out", text: "The plots are marked out on the ground. Walk them with our team and see the beacons for yourself." },
   { src: "media/mwariki-13.jpg", set: "media/mwariki-13-sm.jpg 960w, media/mwariki-13.jpg 1920w", alt: "Mwariki from the air, with homes, green fields and hills on the horizon", place: "Next door", t1: "Lake Nakuru", t2: "National Park", text: "Some plots touch the national park. Ask us which ones are still free." },
   { src: "media/mwariki-21.jpg", set: "media/mwariki-21-sm.jpg 960w, media/mwariki-21.jpg 1920w", alt: "Homes and fenced plots around Mwariki C", place: "Getting there", t1: "2 km off", t2: "the tarmac", text: "Mwariki C is 2 km off the tarmac, past Mzee Wanyama, with homes already built around it." },
@@ -653,7 +653,7 @@ ${pfile(P.bahati, { src: "media/photo-14.jpg", alt: "Bahati Elevated Gardens fro
   <div class="wrap" style="display:grid;gap:2.5rem">
     <div class="split">
       <div style="display:grid;gap:1.25rem" data-reveal><h2>Drive straight to your plot</h2><p>The highway plots touch the tarmac, so you drive right up to your own plot. Each plot has room for a house and a garden.</p><p class="muted">Want to see it? Book a visit and walk the plots with our team.</p><div class="btn-row">${btn(WA_VISIT, "Book my free site visit", "", "wa")}</div></div>
-      <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The price and payment terms, in writing.</span></li></ul><p class="muted">Then do your own official title search before you pay anything.</p></div>
+      <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The full cost in writing: the plot, stamp duty, transfer and legal fees, and when each is paid.</span></li></ul><p class="muted">Then do your own official title search before you pay anything.</p></div>
     </div>
   </div>
 </section>
@@ -762,7 +762,7 @@ ${buySection(P.mwariki)}
 <section class="section stone" id="visit">
   <div class="wrap split">
     <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk Mwariki C before you pay</h2><p>Visits run Monday to Saturday, 8am to 5pm. Tell us the day that suits you on WhatsApp and we'll confirm where to meet. Far away? We'll show you the land on a video call.</p><div class="btn-row">${btn(MW_VISIT, "Book my site visit", "", "wa")}${btn(waTo(P.mwariki, "Hello Elevated Acres, I'd like a video-call visit of Mwariki C."), "Video-call visit", "btn--ghost", "")}</div></div>
-    <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The price and payment terms, in writing.</span></li></ul><p class="muted">Then do your own official title search before you pay anything. <a class="textlink" href="buy-safely.html">How to buy safely</a></p></div>
+    <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The full cost in writing: the plot, stamp duty, transfer and legal fees, and when each is paid.</span></li></ul><p class="muted">Then do your own official title search before you pay anything. <a class="textlink" href="buy-safely.html">How to buy safely</a></p></div>
   </div>
 </section>
 <section class="section">
@@ -793,7 +793,7 @@ page({
       <li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li>
       <li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li>
       <li><span class="n">3</span><span>Our certificate of registration as a co-operative society.</span></li>
-      <li><span class="n">4</span><span>The price and payment terms, in writing.</span></li>
+      <li><span class="n">4</span><span>The full cost in writing: the plot, stamp duty, transfer and legal fees, and when each is paid.</span></li>
     </ul></div>
   </div>
 </section>

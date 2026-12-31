@@ -10,7 +10,7 @@ const page = {
   description: "Mwariki C, Nakuru: ready-title 50 × 100 ft plots on 11 acres next to Lake Nakuru National Park, 2 km off the tarmac. Prices, drone film and site visits.",
 };
 
-export const metadata: Metadata = pageMetadata(page);
+export const metadata: Metadata = pageMetadata({ ...page, share: "mwariki" });
 
 const jsonLd = pageJsonLd({
   ...page,

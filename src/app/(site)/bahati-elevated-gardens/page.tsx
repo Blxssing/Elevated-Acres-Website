@@ -10,7 +10,7 @@ const page = {
   description: "Bahati Elevated Gardens: ready-title 50 × 100 ft plots on the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project. Book a site visit on WhatsApp.",
 };
 
-export const metadata: Metadata = pageMetadata(page);
+export const metadata: Metadata = pageMetadata({ ...page, share: "bahati" });
 
 const jsonLd = pageJsonLd({
   ...page,

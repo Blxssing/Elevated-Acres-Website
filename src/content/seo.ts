@@ -17,16 +17,22 @@ export const businessId = `${siteUrl}/#business`;
 export const homeDescription =
   "Ready-title 50 × 100 ft plots for sale in Nakuru at Bahati Elevated Gardens and Mwariki C. Free site visits. Ask on WhatsApp: 0705 563 546.";
 
-const ogImage = { url: "/og.png", width: 1200, height: 630, alt: `${site.name} logo` };
+// The picture WhatsApp, Facebook and X show with a shared link: the society's own photos, 1200 x 630.
+const shareImages = {
+  members: { url: "/v2/media/share-members.jpg", alt: "Members seated under a tent on the land at a title handover" },
+  bahati: { url: "/v2/media/share-bahati.jpg", alt: "Drone view over Bahati Elevated Gardens and the highway" },
+  mwariki: { url: "/v2/media/share-mwariki.jpg", alt: "Aerial view of the Mwariki C plots in Nakuru, marked out in yellow" },
+} as const;
 
 /** Title, description, canonical and the matching Open Graph and X (Twitter) tags for one page. */
-export function pageMetadata({ path, title, description }: { path: string; title: string; description: string }): Metadata {
+export function pageMetadata({ path, title, description, share = "members" }: { path: string; title: string; description: string; share?: keyof typeof shareImages }): Metadata {
+  const image = { ...shareImages[share], width: 1200, height: 630 };
   return {
     title: { absolute: title },
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", locale: "en_KE", siteName: site.name, url: path, title, description, images: [ogImage] },
-    twitter: { card: "summary_large_image", title, description, images: [ogImage.url] },
+    openGraph: { type: "website", locale: "en_KE", siteName: site.name, url: path, title, description, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
 

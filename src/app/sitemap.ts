@@ -6,7 +6,7 @@ import { siteUrl } from "@/content/seo";
 export const dynamic = "force-static";
 
 // The date the pages last changed: bump it when the site's content changes.
-const lastModified = new Date("2026-12-16");
+const lastModified = new Date("2026-12-31");
 
 const pages: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -16,7 +16,6 @@ const pages: { path: string; priority: number; changeFrequency: "daily" | "weekl
   { path: "/projects", priority: 0.8, changeFrequency: "weekly" },
   { path: "/buy-safely", priority: 0.6, changeFrequency: "monthly" },
   { path: "/buying-from-abroad", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/locations", priority: 0.4, changeFrequency: "monthly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -10,7 +10,7 @@ const page = {
   description: "Our two land projects in Nakuru: Bahati Elevated Gardens on the Nakuru–Nyahururu Highway and Mwariki C next to Lake Nakuru National Park. Ready titles.",
 };
 
-export const metadata: Metadata = pageMetadata(page);
+export const metadata: Metadata = pageMetadata({ ...page, share: "bahati" });
 
 const jsonLd = pageJsonLd({
   ...page,
