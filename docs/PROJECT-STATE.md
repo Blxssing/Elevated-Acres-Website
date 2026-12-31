@@ -21,17 +21,13 @@ Shared memory for every Claude session that works on this site. Read it first, a
 - **Bahati Elevated Gardens:**
   - 50 × 100 ft plots with ready titles.
   - On the Nakuru–Nyahururu Highway, opposite the Affordable Housing Project.
-  - Prices: Ksh 1,500,000 on the highway, Ksh 1,200,000 further from it.
+  - Prices: see below.
 - **Mwariki C:**
   - 50 × 100 ft plots with ready titles, on 11 acres.
   - 2 km off the tarmac, past Mzee Wanyama.
-  - Prices: Ksh 750,000 close to Lake Nakuru National Park, Ksh 650,000 further from it.
+  - Prices: see below.
   - On the aerial photo, the red plots are reserved.
-- **Christmas offer:**
-  - The cash prices shown already include 5% off.
-  - The buyer pays a deposit by Thu 31 Dec 2026 and the balance within 90 days.
-  - The offer strip and banner hide themselves after that date.
-- **January prices** (approved 16 Dec; they switch in automatically at 00:00 on 1 Jan 2027, Nairobi time, and the offer and Christmas tags switch off):
+- **Prices from 1 Jan 2027** (approved 16 Dec). The Christmas offer is over and has been removed from the pages, script and llms.txt:
   - Bahati: Ksh 1,580,000 on the highway, Ksh 1,260,000 further from it.
   - Mwariki C: Ksh 790,000 close to the park, Ksh 685,000 further from it.
 - **Payment:** cash, or instalments agreed with the sales team. No paybill or bank details on the site; WhatsApp is the sales channel.

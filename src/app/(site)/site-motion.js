@@ -92,18 +92,6 @@ export function initSite() {
     f.addEventListener("change", update); update();
   });
 
-  /* ---------- Christmas offer: shown until midnight at the end of 31 Dec 2026 (Nairobi time). From
-     00:00 on 1 Jan 2027 the offer comes off and every [data-jan] text shows its January price.
-     Off the live address, ?prices=jan previews January and ?prices=dec previews December. */
-  const PRICE_VIEW = location.hostname === "elevated-acres.vercel.app" ? "" : new URLSearchParams(location.search).get("prices");
-  const OFFER_ON = PRICE_VIEW === "jan" ? false : PRICE_VIEW === "dec" ? true : Date.now() < Date.parse("2027-01-01T00:00:00+03:00");
-  if (!OFFER_ON) {
-    qa("[data-offer]").forEach((el) => (el.hidden = true));
-    qa("[data-no-offer]").forEach((el) => (el.hidden = false));
-    qa("[data-jan]").forEach((el) => (el.textContent = el.dataset.jan));
-    document.documentElement.classList.add("offer-over");
-  }
-
   /* ---------- plot search: filters read from the address, so a filtered list can be shared */
   qa("[data-filters]").forEach((form) => {
     const list = q("[data-results]"), count = q("[data-count]"), empty = q("[data-empty]");
@@ -114,7 +102,7 @@ export function initSite() {
     const apply = () => {
       const area = form.elements.area.value, budget = form.elements.budget.value, sort = form.elements.sort.value;
       const [lo, hi] = budget ? budget.split("-").map((v) => (v ? Number(v) : NaN)) : [NaN, NaN];
-      const cost = (c) => Number(OFFER_ON ? c.dataset.price : c.dataset.priceFull);
+      const cost = (c) => Number(c.dataset.price);
       let shown = 0;
       cards.forEach((c) => {
         const v = cost(c);
@@ -145,7 +133,7 @@ export function initSite() {
       const lines = [`Hello Elevated Acres, I'm interested in ${project}.`];
       if (val("name")) lines.push("Name: " + val("name"));
       lines.push("Plot: " + val("plot"));
-      lines.push("Paying: " + val("pay") + (val("pay") === "Cash" && OFFER_ON ? " (Christmas offer, 5% off)" : ""));
+      lines.push("Paying: " + val("pay"));
       lines.push("Buying: " + val("when"));
       if (val("day")) lines.push("Site visit: " + val("day"));
       if (val("live")) lines.push("I live: " + val("live"));
@@ -184,7 +172,7 @@ export function initSite() {
     card.innerHTML = `<button class="sheet__close" type="button" data-close aria-label="Close">${x}</button>` +
       (d.img ? `<div class="sheet__media"><img src="${d.img}" alt="${esc(d.alt)}"></div>` : "") +
       `<div class="sheet__body"><p class="label" style="color:var(--maroon)">${esc(d.label)}</p><h2 style="font-size:clamp(1.75rem,3vw,2.5rem)">${esc(d.title)}</h2>` +
-      ((OFFER_ON ? d.facts : d.factsJan || d.facts) ? `<dl class="facts">${(OFFER_ON ? d.facts : d.factsJan || d.facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "") +
+      (d.facts ? `<dl class="facts">${d.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "") +
       (d.text ? `<p>${esc(d.text)}</p>` : "") +
       `<div class="btn-row"><a class="btn" href="${d.cta}" target="_blank" rel="noopener"><span>${esc(d.ctaText)}</span></a>` +
       (d.call ? `<a class="btn btn--ghost" href="${d.call}"><span>${esc(d.callText)}</span></a>` : "") +

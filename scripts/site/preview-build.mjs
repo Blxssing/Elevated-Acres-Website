@@ -73,15 +73,9 @@ const btn = (href, text, kind = "", ic = "arrow") =>
 /* ---------- facts confirmed by the owner (15 Dec 2026). Never add one he hasn't given. */
 // Office pin the owner sent on 15 Dec (resolves to Lydia Arcade, Kenyatta Ave, Nakuru).
 const MAPS = "https://maps.app.goo.gl/tp5fwcMZNdkmWXPe7";
-const UPDATED = "16 Dec 2026";
-// Christmas offer: 5% off the cash price on every project, cash buyers only; a deposit by
-// 31 Dec 2026 locks it in and the balance is due within 90 days. site.js hides every
-// [data-offer] element and shows every [data-no-offer] one once this moment has passed.
-const OFFER_TERMS = "The cash prices shown already include 5% off. Pay your deposit by 31 December 2026 and the balance within 90 days.";
+const UPDATED = "1 Jan 2027"; // January prices, approved by the owner on 16 Dec 2026
 const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const ksh = (n) => "Ksh " + fmt(n);
-/* the owner's prices (15 Dec, afternoon) already have the 5% Christmas offer taken off */
-const offerPrice = (n) => n;
 // One number for everything (owner, 16 Dec): every Call, WhatsApp, SMS and form on the site goes to 0705 563 546.
 const P = {
   bahati: {
@@ -90,8 +84,8 @@ const P = {
     img: "media/photo-14-sm.jpg", imgW: 900, imgH: 552, alt: "Aerial view of the Bahati Elevated Gardens land, outlined in yellow beside the tarmac road",
     facts: ["Ready titles", "50 × 100 ft", "On the highway"],
     plots: [
-      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", short: "On the highway", price: 1500000, jan: 1580000 },
-      { id: "bahati-far", label: "Plot further from the highway", short: "Further from the highway", price: 1200000, jan: 1260000 },
+      { id: "bahati-highway", label: "Plot on the Nakuru–Nyahururu Highway", short: "On the highway", price: 1580000 },
+      { id: "bahati-far", label: "Plot further from the highway", short: "Further from the highway", price: 1260000 },
     ],
   },
   mwariki: {
@@ -100,43 +94,33 @@ const P = {
     img: "media/mwariki-c-720.jpg", imgW: 720, imgH: 404, alt: "Aerial view of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road",
     facts: ["Ready titles", "50 × 100 ft", "Next to the national park"],
     plots: [
-      { id: "mwariki-park", label: "Plot close to the national park", short: "Close to the national park", price: 750000, jan: 790000 },
-      { id: "mwariki-far", label: "Plot further from the park", short: "Further from the park", price: 650000, jan: 685000 },
+      { id: "mwariki-park", label: "Plot close to the national park", short: "Close to the national park", price: 790000 },
+      { id: "mwariki-far", label: "Plot further from the park", short: "Further from the park", price: 685000 },
     ],
   },
 };
 const PROJECTS = [P.bahati, P.mwariki];
 const lowOf = (p) => Math.min(...p.plots.map((x) => x.price));
-/* January prices (owner, 16 Dec: the December prices with the 5% put back, rounded). From
-   00:00 on 1 Jan 2027, Nairobi time, site-motion.js swaps every [data-jan] text for its January one. */
-const ALL_PLOT_LIST = () => PROJECTS.flatMap((p) => p.plots);
-const janOf = (n) => { const x = ALL_PLOT_LIST().find((y) => y.price === n); if (!x) throw new Error("no January price for " + n); return x.jan; };
-const dual = (dec, jan) => dec === jan ? dec : `<span data-jan="${jan}">${dec}</span>`;
-// January prices approved by the owner (16 Dec): full prices without the 5%
-const UPDATED_JAN = "1 Jan 2027";
 const waTo = (p, msg) => `https://wa.me/${p.num}?text=` + encodeURIComponent(msg);
 const smsTo = (p, msg) => `sms:+${p.num}?body=` + encodeURIComponent(msg);
 const enquireMsg = (p, plot) => `Hello Elevated Acres, I'm interested in ${plot ? "a " + (plot.label.charAt(0).toLowerCase() + plot.label.slice(1)) + " at " : ""}${p.name}. Please share more details.`;
-// The price with the offer applied and the old price crossed out; after the offer, the plain price.
-/* a "From" price for the key-facts strip: the offer price with the usual one crossed out, until the offer ends */
-const proofPrice = (n) => dual(ksh(n), ksh(janOf(n)));
-const price = (n) =>
-  `<span class="price"><strong>${dual(ksh(n), ksh(janOf(n)))}</strong><span class="price__tag" data-offer>Christmas price</span></span>`;
+const proofPrice = (n) => ksh(n);
+const price = (n) => `<span class="price"><strong>${ksh(n)}</strong></span>`;
 
 /* listing card: photo, badge, area, name, price, Enquire on WhatsApp and View plot */
 const lcard = (p, plot = null) => {
   const plots = plot ? [plot] : p.plots, low = Math.min(...plots.map((x) => x.price));
-  const data = plot ? ` data-plot data-area="${p.area}" data-price="${offerPrice(plot.price)}" data-price-full="${plot.jan}"` : "";
+  const data = plot ? ` data-plot data-area="${p.area}" data-price="${plot.price}"` : "";
   return `
 <article class="lcard"${data}>
-  <a class="lcard__photo" href="${p.page}" tabindex="-1" aria-hidden="true"><img sizes="(max-width: 760px) 92vw, 400px" src="${p.img}" width="${p.imgW}" height="${p.imgH}" alt="" loading="lazy" decoding="async"><span class="pcard__tag">${p.badge}</span><span class="lcard__deal" data-offer>5% off cash</span></a>
+  <a class="lcard__photo" href="${p.page}" tabindex="-1" aria-hidden="true"><img sizes="(max-width: 760px) 92vw, 400px" src="${p.img}" width="${p.imgW}" height="${p.imgH}" alt="" loading="lazy" decoding="async"><span class="pcard__tag">${p.badge}</span></a>
   <div class="lcard__body">
     <p class="lcard__area">${p.areaLine}</p>
     <h3><a href="${p.page}">${p.name}</a></h3>
     ${plot ? `<p class="lcard__plot">${plot.label}</p>` : ""}
     <p class="lcard__price">${plot ? "" : `<span class="muted">From </span>`}${price(low)}</p>
     <div class="pcard__meta">${p.facts.map((f) => `<span class="chip">${f}</span>`).join("")}</div>
-    <p class="lcard__updated small muted">Prices updated ${dual(UPDATED, UPDATED_JAN)}</p>
+    <p class="lcard__updated small muted">Prices updated ${UPDATED}</p>
     <div class="lcard__acts"><a class="btn btn--wa" href="${waTo(p, enquireMsg(p, plot))}" target="_blank" rel="noopener">${waIcon()}<span>Ask about this plot</span></a><a class="lcard__call" href="tel:+${p.num}" aria-label="Call ${p.show} about ${p.name}">${icon("phone")}</a><a class="textlink" href="${p.page}">See the plot ${icon("arrow", "arrow")}</a></div>
   </div>
 </article>`;
@@ -145,9 +129,8 @@ const lcard = (p, plot = null) => {
 /* price box on a project page */
 const priceBox = (p) => `
 <div class="panel pricebox" id="prices">
-  <p class="label muted">Prices · updated ${dual(UPDATED, UPDATED_JAN)}</p>
+  <p class="label muted">Prices · updated ${UPDATED}</p>
   <div class="pricebox__rows">${p.plots.map((x) => `<div class="pricebox__row"><span>${x.label}, cash</span>${price(x.price)}</div>`).join("")}</div>
-  <p class="pricebox__offer" data-offer><strong>Christmas offer, ends Thu 31 Dec.</strong> ${OFFER_TERMS}</p>
   ${p === P.mwariki ? '<p><strong>Mwariki C is selling fast.</strong> If a plot here feels right, book your visit this week.</p>' : ""}
   <p class="muted">Prefer to pay over time? Our sales team agrees your instalment price and plan with you in writing.</p>
   <div class="btn-row"><a class="btn btn--wa" href="${waTo(p, `Hello Elevated Acres, I'd like the cash and instalment prices for ${p.name}.`)}" target="_blank" rel="noopener">${waIcon()}<span>Ask how instalments work</span></a></div>
@@ -163,7 +146,7 @@ const enquiryForm = (p) => {
   <div style="display:grid;gap:.5rem"><h3>Enquire about ${p.name}</h3><p class="small muted">Your answers go to our sales team on ${p.show}. Nothing is sent until you press a button.</p></div>
   <label class="field field--float"><input name="name" type="text" autocomplete="name" placeholder=" " aria-describedby="name-msg-${p.key}"><span>Your name</span><small class="field__msg" id="name-msg-${p.key}" data-msg hidden>Please add your name, at least two letters.</small></label>
   <label class="field"><span>Plot</span><select name="plot">${p.plots.map((x) => `<option>${x.label}</option>`).join("")}</select></label>
-  ${radios("pay", [["Cash", 'Cash<span data-offer>&nbsp;(5% off)</span>'], ["Instalments", "Instalments"]], "How you'd like to pay")}
+  ${radios("pay", [["Cash", "Cash"], ["Instalments", "Instalments"]], "How you'd like to pay")}
   ${radios("when", [["This month", "This month"], ["In 1 to 3 months", "In 1 to 3 months"], ["Just looking", "Just looking"]], "When you plan to buy")}
   <label class="field"><span>Site visit day <em>(optional)</em></span><select name="day"><option value="">No visit yet</option>${["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"].map((d) => `<option>${d}</option>`).join("")}</select><small class="muted">Visits run Monday to Saturday. We're closed on Sundays.</small></label>
   <label class="field"><span>Where you live <em>(optional)</em></span><select name="live"><option value="">Choose</option><option value="In Kenya">In Kenya</option><option value="Abroad (I'd like a video-call visit)">Abroad, I'd like a video-call visit</option></select></label>
@@ -241,7 +224,6 @@ function page({ file, title, key, light = false, body, home = false, project = n
 <body data-page="${key}">
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="site-header${light ? " is-light" : ""}" data-header>
-  <a class="offer-strip" href="index.html#offer" data-offer><strong>Christmas offer:</strong> <span class="offer-strip__long">5% off the cash price on every project.</span><span class="offer-strip__short">5% off cash prices.</span> <span class="offer-strip__end">Ends Thu 31 Dec</span>${icon("arrow")}</a>
   <div class="wrap">
     <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
     <nav class="hnav" aria-label="Pages"><div class="hnav__pill">${nav}</div></nav>
@@ -357,19 +339,6 @@ const closeFor = (p) => `
 </section>`;
 const close = closeFor(null);
 
-const offerSection = `
-<section class="offer section on-dark" id="offer" data-offer>
-  <div class="wrap offer__in">
-    <div class="offer__copy" data-reveal>
-      <p class="eyebrow label">${icon("gift")}Christmas offer</p>
-      <h2>This Christmas, give your family land</h2>
-      <p class="lead">${OFFER_TERMS}</p>
-      <p class="offer__end">The offer ends on Thursday 31 December 2026.</p>
-    </div>
-    <ul class="offer__list" data-reveal>${PROJECTS.flatMap((p) => p.plots.map((x) => `<li><a href="${p.page}"><span><strong>${p.name}</strong><span class="muted">${x.label}</span></span>${price(x.price)}</a></li>`)).join("")}</ul>
-    <div class="btn-row" data-reveal>${btn(wa("Hello Elevated Acres, I'd like the 5% Christmas offer on a cash plot. Which plots are still available?"), "Lock in my Christmas price", "btn--light", "wa")}<a class="btn btn--glass" href="plots.html"><span>See all plots</span>${icon("arrow", "arrow")}</a></div>
-  </div>
-</section>`;
 
 /* ---------- home */
 const HL = [
@@ -438,7 +407,7 @@ const reelSection = `
         <li class="dv-rcard${PORTRAIT.test(c.src) ? "" : " dv-rcard--l"}" data-dv-rcard style="--glow:${c.glow}">
           <a href="${c.p.page}" aria-label="${c.p.name}, ${c.meta}. See the project"${i === 2 || i === 3 ? "" : ' tabindex="-1"'}${PORTRAIT.test(c.src) ? "" : ` style="background-image:url(${c.src.replace(/\.jpg$/, "-blur.jpg")})"`}>
             <img src="${c.src}" sizes="(max-width: 760px) 80vw, 400px" alt="${c.alt}" loading="lazy" decoding="async"${c.pos && PORTRAIT.test(c.src) ? ` style="object-position:${c.pos}"` : ""}>
-            <span class="dv-rcard__price"><strong>${dual(ksh(c.x.price), ksh(c.x.jan))}</strong><span class="dv-rcard__tag" data-offer>Christmas price</span></span>
+            <span class="dv-rcard__price"><strong>${ksh(c.x.price)}</strong></span>
             <span class="dv-rcard__txt"><span class="dv-rcard__badge">${c.p.badge}</span><strong>${c.p.name}</strong><span>${c.meta}</span></span>
             <span class="dv-rcard__veil" aria-hidden="true"></span>
           </a>
@@ -524,7 +493,6 @@ ${reelSection}
     </article>`).join("")}
   </div>
 </section>
-${offerSection}
 <section class="dv-sec dv-film" id="film">
   <div class="wrap">
     ${dvHead("31 seconds over the land,<br>the highway and the neighbours", "Fly over", "Bahati")}
@@ -731,10 +699,9 @@ page({
     <p class="results__count" data-count aria-live="polite">${ALL_PLOTS.length} plots</p>
     <div class="rail rail--grid results" data-results>${ALL_PLOTS.sort((a, b) => a.x.price - b.x.price).map(({ p, x }) => lcard(p, x)).join("")}</div>
     <div class="panel empty" data-empty hidden><h2>Nothing in that range yet</h2><p class="muted">Tell us your budget and area on WhatsApp and we'll tell you first when something opens.</p><div class="btn-row">${btn(wa("Hello Elevated Acres, I'm looking for a plot. My budget is ... and the area I want is ..."), "Tell me what fits", "", "wa")}<a class="textlink" href="plots.html">Show all plots</a></div></div>
-    <p class="small muted"><span data-offer>Prices updated ${UPDATED}. Cash prices include the 5% Christmas offer, for cash buyers who pay a deposit by 31 December 2026.</span><span data-no-offer hidden>Prices updated ${UPDATED_JAN}.</span></p>
+    <p class="small muted">Prices updated ${UPDATED}.</p>
   </div>
 </section>
-${offerSection}
 ${close}`,
 });
 
@@ -878,12 +845,10 @@ ${close}`,
 
 writeFileSync(new URL("js/sheets.js", out), "window.EA_SHEETS=" + JSON.stringify({
   bahati: { img: "media/photo-14-w1200.webp", alt: "Aerial view of Bahati Elevated Gardens", label: "Bahati · Nakuru County", title: "Bahati Elevated Gardens",
-    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(P.bahati.plots[0].price)} cash`], ["Further from the highway", `${ksh(P.bahati.plots[1].price)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
-    factsJan: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(P.bahati.plots[0].jan)} cash`], ["Further from the highway", `${ksh(P.bahati.plots[1].jan)} cash`]],
+    facts: [["Plot size", "50 × 100 ft"], ["Title deeds", "Ready titles"], ["Access", "Along the Nakuru–Nyahururu Highway"], ["Neighbours", "Opposite the Affordable Housing Project"], ["On the highway", `${ksh(P.bahati.plots[0].price)} cash`], ["Further from the highway", `${ksh(P.bahati.plots[1].price)} cash`]],
     cta: WA_VISIT, ctaText: "Book my free site visit", more: "bahati.html" },
   mwariki: { img: "media/mwariki-c-720.jpg", alt: MWARIKI_ALT, label: "Mwariki C · Nakuru", title: "Mwariki C",
-    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(P.mwariki.plots[0].price)} cash`], ["Plots further from the park", `${ksh(P.mwariki.plots[1].price)} cash`], ["Christmas offer", "These cash prices include 5% off, for a deposit paid by 31 Dec 2026"]],
-    factsJan: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(P.mwariki.plots[0].jan)} cash`], ["Plots further from the park", `${ksh(P.mwariki.plots[1].jan)} cash`]],
+    facts: [["Location", "Mwariki, past Mzee Wanyama"], ["Access", "2 km off the tarmac"], ["Land", "11 acres, subdivided into plots"], ["Plots close to the national park", `${ksh(P.mwariki.plots[0].price)} cash`], ["Plots further from the park", `${ksh(P.mwariki.plots[1].price)} cash`]],
     cta: "https://wa.me/254705563546?text=" + encodeURIComponent("Hello Elevated Acres, I'm interested in a plot at Mwariki C in Nakuru. Please tell me which plots are still available."), ctaText: "Ask on WhatsApp",
     call: "tel:+254705563546", callText: "Call 0705 563 546", more: "mwariki.html" },
   ...Object.fromEntries(SV.map(([, t, d, m], i) => ["sv" + i, { label: "How we help · 0" + (i + 1), title: t, text: d, cta: wa(m), ctaText: "Ask on WhatsApp" }])),
