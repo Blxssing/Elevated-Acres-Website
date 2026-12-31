@@ -761,7 +761,7 @@ ${mediaGallery({
 ${buySection(P.mwariki)}
 <section class="section stone" id="visit">
   <div class="wrap split">
-    <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk Mwariki C before you pay</h2><p>Visits run Monday to Saturday, 8am to 5pm. Tell us the day that suits you on WhatsApp and we'll confirm where to meet. Far away? We'll show you the land on a video call.</p><div class="btn-row">${btn(MW_VISIT, "Book my site visit", "", "wa")}${btn(waTo(P.mwariki, "Hello Elevated Acres, I'd like a video-call visit of Mwariki C."), "Video-call visit", "btn--ghost", "")}</div></div>
+    <div style="display:grid;gap:1.25rem" data-reveal><p class="eyebrow label">Site visits</p><h2>Walk Mwariki C before you pay</h2><p>Visits run Monday to Saturday, 8am to 5pm. Tell us the day that suits you on WhatsApp and we'll confirm where to meet. Transport to Mwariki C is not free, so ask us the cost when you book. Far away? We'll show you the land on a video call.</p><div class="btn-row">${btn(MW_VISIT, "Book my site visit", "", "wa")}${btn(waTo(P.mwariki, "Hello Elevated Acres, I'd like a video-call visit of Mwariki C."), "Video-call visit", "btn--ghost", "")}</div></div>
     <div class="panel" data-reveal><h3>Before you pay, ask us for</h3><ul class="checklist"><li><span class="n">1</span><span>The title for the exact plot you're buying.</span></li><li><span class="n">2</span><span>The survey plan, and the beacons shown to you on the ground.</span></li><li><span class="n">3</span><span>The full cost in writing: the plot, stamp duty, transfer and legal fees, and when each is paid.</span></li></ul><p class="muted">Then do your own official title search before you pay anything. <a class="textlink" href="buy-safely.html">How to buy safely</a></p></div>
   </div>
 </section>
@@ -801,7 +801,7 @@ page({
   <div class="wrap panels panels--2" data-reveal-stagger>
     <div class="panel"><h3 class="panel__head">${icon("shield")}<span>Check that we're registered</span></h3><p>Elevated Acres Housing Co-operative Society is registered under Reg. No. CS/28660. Ask to see our certificate of registration: under the Co-operative Societies Act, a certificate signed by the Commissioner for Co-operative Development is conclusive evidence that a society is registered. You can also ask the county co-operative office in Nakuru.</p></div>
     <div class="panel"><h3 class="panel__head">${icon("landmark")}<span>Do your own title search</span></h3><p>An official search shows who owns a parcel and whether anything is registered against it. It's done through the Ministry of Lands' Ardhisasa platform where the land registry is online, or at the land registry for the area. There is an official fee; check the amount on the invoice. A lawyer can do this for you.</p></div>
-    <div class="panel"><h3 class="panel__head">${icon("walk")}<span>Walk the land first</span></h3><p>See the plot, its beacons and its neighbours before you pay anything. Our site visits run Monday to Saturday, with free transport from our office.</p></div>
+    <div class="panel"><h3 class="panel__head">${icon("walk")}<span>Walk the land first</span></h3><p>See the plot, its beacons and its neighbours before you pay anything. Our site visits run Monday to Saturday. Transport from our Nakuru office is free for Bahati, but not for Mwariki C.</p></div>
     <div class="panel"><img class="panel__photo" src="media/office-door.jpg" alt="The door of our office, Room 306, with the Elevated Acres sign" width="1600" height="862" loading="lazy"><h3 class="panel__head">${icon("pin")}<span>Visit our office</span></h3><p>Lydia Arcade, Kenyatta Avenue, 3rd Floor, Room 306, Nakuru. Come in and meet the team.</p></div>
   </div>
 </section>
@@ -850,7 +850,7 @@ page({
     <ol class="steps-list" data-reveal-stagger>
       <li><span class="n">1</span><div><h3>Message us on WhatsApp</h3><p class="muted">Tell us your budget, how you'd like to pay and your time zone.</p></div></li>
       <li><span class="n">2</span><div><h3>See the plot live</h3><p class="muted">We walk the plot with you on a WhatsApp video call, at a time that suits you.</p></div></li>
-      <li><span class="n">3</span><div><h3>Send someone you trust</h3><p class="muted">A relative, friend or lawyer can join a free site visit Monday to Saturday, with free transport from our Nakuru office.</p></div></li>
+      <li><span class="n">3</span><div><h3>Send someone you trust</h3><p class="muted">A relative, friend or lawyer can join a site visit Monday to Saturday. Transport from our Nakuru office is free for Bahati, but not for Mwariki C.</p></div></li>
       <li><span class="n">4</span><div><h3>Check the documents</h3><p class="muted">Ask for the title, the survey plan and our certificate of registration, and have your lawyer run an official search. <a class="textlink" href="buy-safely.html">How to buy safely</a></p></div></li>
       <li><span class="n">5</span><div><h3>Agree in writing</h3><p class="muted">The price and payment terms are confirmed in writing before you pay anything.</p></div></li>
     </ol>

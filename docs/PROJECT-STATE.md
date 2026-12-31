@@ -33,7 +33,9 @@ Shared memory for every Claude session that works on this site. Read it first, a
   - Bahati: Ksh 1,580,000 on the highway, Ksh 1,260,000 further from it.
   - Mwariki C: Ksh 790,000 close to the park, Ksh 685,000 further from it.
 - **Payment:** cash, or instalments agreed with the sales team. No paybill or bank details on the site; WhatsApp is the sales channel.
-- **Visits:** free site visits Monday to Saturday, with free transport from the office. Buyers abroad get a WhatsApp video call.
+- **Plots sold:** 50+ (confirmed 1 Jan 2027).
+- **Stamp duty, transfer and legal fees:** the sales team tells each buyer; don't put amounts on the site.
+- **Visits:** free site visits Monday to Saturday, with free transport from the office for Bahati only; transport to Mwariki C is not free (owner, 1 Jan 2027). Buyers abroad get a WhatsApp video call.
 
 ## How the design got here (main, oldest first)
 
@@ -78,10 +80,7 @@ Shared memory for every Claude session that works on this site. Read it first, a
 ## Waiting on the owner
 
 - Title handover details.
-- Is "50+ plots sold" right, and what is it counted from? It is on the site but not in the facts above.
-- Does the free transport from the office cover Mwariki C too? The pages differ.
-- Who pays stamp duty, transfer and legal fees, and roughly how much per plot.
-- A web address of its own (the site is on a free `vercel.app` address).
+- The web address: the owner will buy one; the site stays on `vercel.app` until then.
 - Search Console verification code.
 - Google Business Profile link.
 - Team photos.
