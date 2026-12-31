@@ -265,7 +265,7 @@ function page({ file, title, key, light = false, body, home = false, project = n
 ${body}
 ${contactBand(project)}
 </main>
-<footer class="footer on-dark" id="contact">
+<footer class="footer" id="contact">
   <div class="wrap">
     <div class="brand" style="display:grid;gap:1.1rem;align-content:start">
       <a class="logo-plate" href="index.html" aria-label="Elevated Acres, home"><img src="media/logo-sm.png" width="485" height="326" alt="Elevated Acres Housing Co-op Society"></a>
@@ -322,18 +322,18 @@ function toLive(s) {
 /* ---------- shared bits */
 const MWARIKI_ALT = "Aerial photo of the Mwariki C land in Nakuru, with the plots marked out in yellow beside the access road. Plots shaded red are reserved";
 const notifyCard = `
-<a class="pcard" href="${wa("Hello Elevated Acres, please tell me first when your next project opens.")}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--night);color:#fff">
-  <div class="pcard__body" style="height:100%;align-content:end;padding:2rem">
-    <div style="display:grid;gap:.75rem"><h3>Be the first to know</h3><p style="opacity:.9">Get a WhatsApp message when a new project opens. We only message you when a project opens.</p><span class="textlink">${waIcon()}Tell me first ${icon("arrow")}</span></div>
+<a class="pcard" href="${wa("Hello Elevated Acres, please tell me first when your next project opens.")}" target="_blank" rel="noopener" style="text-decoration:none;background:var(--cream)">
+  <div class="pcard__body" style="height:100%;align-content:end">
+    <div style="display:grid;gap:.75rem"><h3>Be the first to know</h3><p class="muted">Get a WhatsApp message when a new project opens. We only message you when a project opens.</p><span class="textlink">${waIcon()}Tell me first ${icon("arrow")}</span></div>
   </div>
 </a>`;
 const closeFor = (p) => `
-<section class="close section on-dark">
+<section class="close section">
   <div class="wrap">
     <h2 data-reveal>Come and stand on it</h2>
     <div style="display:grid;gap:1.5rem" data-reveal>
       <p class="lead">Walk the plots, ask anything, then decide in your own time. We're open Monday to Saturday, 8am to 5pm.</p>
-      <div class="btn-row">${btn(p ? waTo(p, `Hello Elevated Acres, I'd like to book a site visit to ${p.name}. The day that suits me is: `) : WA_VISIT, p === P.mwariki ? "Book my site visit" : "Book my free site visit", "btn--light", "wa")}<a class="btn btn--glass" href="tel:+${(p || P.bahati).num}">${icon("phone")}<span>Call ${(p || P.bahati).show}</span></a></div>
+      <div class="btn-row">${btn(p ? waTo(p, `Hello Elevated Acres, I'd like to book a site visit to ${p.name}. The day that suits me is: `) : WA_VISIT, p === P.mwariki ? "Book my site visit" : "Book my free site visit", "", "wa")}<a class="btn btn--ghost" href="tel:+${(p || P.bahati).num}">${icon("phone")}<span>Call ${(p || P.bahati).show}</span></a></div>
     </div>
   </div>
 </section>`;

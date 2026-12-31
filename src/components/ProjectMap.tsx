@@ -10,11 +10,11 @@ import type { Project } from "@/content/listings/types";
 export function ProjectMap({ project }: { project: Project }) {
   const c = project.coordinates;
   return (
-    <div className="overflow-hidden rounded-[var(--radius-plot)] border border-line">
-      <div className="relative aspect-[16/9] bg-forest-900">
+    <div className="overflow-hidden rounded-[var(--radius-panel)] border border-line">
+      <div className="relative aspect-[16/9] bg-ivory-200">
         <SurveyPlan className="absolute inset-0 h-full w-full" />
         {!c && (
-          <p className="absolute inset-x-3 bottom-3 rounded-sm bg-white/95 px-3 py-2 text-[0.9375rem] leading-snug text-brand-maroon">
+          <p className="absolute inset-x-3 bottom-3 rounded-[var(--radius-input)] bg-white/95 px-3 py-2 text-[0.9375rem] leading-snug text-brand-maroon">
             <strong>Illustration, not a map.</strong> This sample project has no real location. Real projects will show
             their map pin here.
           </p>

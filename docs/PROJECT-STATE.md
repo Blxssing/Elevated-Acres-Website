@@ -1,6 +1,6 @@
 # Elevated Acres website: where things stand
 
-Shared memory for every Claude session that works on this site. Read it first, and update it when you change something that matters. Last updated 19 Dec 2026, from `main` (live).
+Shared memory for every Claude session that works on this site. Read it first, and update it when you change something that matters. Last updated 31 Dec 2026.
 
 ## Live now
 
@@ -64,6 +64,11 @@ Shared memory for every Claude session that works on this site. Read it first, a
 
 ## Open branches worth knowing
 
+- **`website/rounded-light` (31 Dec, built on `fix/remove-christmas-offer`):** the owner's "rounded corners, nice spacing, light themes" pass. Not live; waits for the owner's yes.
+  - One corner scale: pill buttons, 14px inputs, 20px cards and photo tiles, 28px panels, films and dialogs. The tokens are at the top of `site.css` and in `globals.css`.
+  - One section rhythm: 64px on phones, about 100px on laptops.
+  - The dark closing band, footer, "Be the first to know" card, photo viewer and tablet plot file are now white or cream. Dark gradients stay only under text on photos and films. Keep new sections light.
+  - Also fixed: on phones the home page printed each project's location, size and price over its first photo.
 - **`feat/devun-style`:** old branch; its iOS menu was rebuilt on the current header and went live on 19 Dec (`feat/ios-menu`). Don't merge `feat/devun-style`.
 - **`claude/seo-share-tags-analytics` (`a74b6bf`):** share tags and analytics from another session. Not merged; check it against `main` before using it.
 - **About 40 other branches.** Most are already in `main`. `fix/office-nairobi` was reverted on purpose.

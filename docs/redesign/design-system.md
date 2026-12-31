@@ -62,7 +62,7 @@ Sentence case everywhere. Body text no wider than 68 characters.
 
 - 4px base. Section padding: 72px mobile, 120–160px desktop. Gaps inside a section: 24 / 32 / 48 / 64.
 - 12-column grid, 1280px max content width, 1440px max for full-bleed media; 20px side margins on phones, 32px tablet, 48px desktop.
-- Radius: 2px on buttons and inputs (crisp, architectural), 4px on cards and images. No pill buttons.
+- Radius: replaced on 31 Dec 2026 by the rounded scale in `DESIGN.md` (pill buttons, 14px inputs, 20px cards, 28px panels). The first proposal was 2px and 4px. The dark bands above were dropped at the same time: light surfaces only.
 - Lines over shadows: 1px ivory-200 dividers; shadows only on floating elements (menu, floating WhatsApp button).
 
 ## Imagery and video

@@ -44,7 +44,7 @@ export function VideoRail({ videos, label, dark = false }: { videos: VideoAsset[
         {videos.map((v) => (
           <li key={v.title} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-[31.5%]">
             <figure>
-              <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-forest-800 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_video]:absolute [&_video]:inset-0 [&_video]:size-full [&_video]:bg-forest-950 [&_video]:object-contain">
+              <div className="relative aspect-video overflow-hidden rounded-[var(--radius-card)] bg-ivory-200 [&_img]:absolute [&_img]:inset-0 [&_img]:size-full [&_img]:object-cover [&_video]:absolute [&_video]:inset-0 [&_video]:size-full [&_video]:bg-forest-950 [&_video]:object-contain">
                 <VideoPlayer video={v} sizes="(min-width: 1024px) 400px, (min-width: 640px) 46vw, 82vw" />
                 {v.source === "illustration" && <IllustrationBadge className="pointer-events-none absolute right-3 top-3 z-20" />}
               </div>

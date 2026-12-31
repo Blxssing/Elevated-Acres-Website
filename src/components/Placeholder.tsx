@@ -18,7 +18,7 @@ export function Placeholder({ children, tone = "light" }: { children: ReactNode;
   return (
     <span
       data-placeholder=""
-      className={`inline-flex flex-wrap items-baseline gap-x-1.5 rounded-[var(--radius-control)] border border-dashed px-1.5 py-0.5 text-[0.9375rem] leading-snug ${inline[tone]}`}
+      className={`inline-flex flex-wrap items-baseline gap-x-1.5 rounded-[var(--radius-nest)] border border-dashed px-2 py-0.5 text-[0.9375rem] leading-snug ${inline[tone]}`}
     >
       <span className="whitespace-nowrap font-semibold">To confirm:</span>
       <span>{children}</span>
@@ -31,7 +31,7 @@ export function PlaceholderNote({ children, tone = "light" }: { children: ReactN
   return (
     <p
       data-placeholder=""
-      className={`rounded-[var(--radius-control)] border border-dashed px-4 py-3 text-[0.9375rem] leading-snug ${inline[tone]}`}
+      className={`rounded-[var(--radius-input)] border border-dashed px-4 py-3 text-[0.9375rem] leading-snug ${inline[tone]}`}
     >
       <span className="font-semibold">Placeholder. </span>
       {children}

@@ -5,19 +5,19 @@ import { Placeholder } from "@/components/Placeholder";
 import { nav, site, whatsappLink } from "@/content/site";
 
 /**
- * The site footer on forest-950. With `close`, it becomes the homepage's closing screen
+ * The site footer, on white. With `close`, it becomes the homepage's closing screen
  * (`footer.closing`): the close row first, then the link columns and the legal line, in one
  * .wrap of exactly two children.
  */
 export function SiteFooter({ close }: { close?: ReactNode }) {
   if (close) {
     return (
-      <footer className="closing on-dark bg-forest-950 text-ivory-50">
+      <footer className="closing bg-white text-charcoal-900">
         <div className="wrap container-page flex flex-col justify-between gap-10">
           <div>{close}</div>
           <div>
             <FooterColumns compact className="grid gap-8 md:grid-cols-2 lg:grid-cols-12 lg:gap-6" />
-            <p className="type-small mt-6 border-t border-ivory-50/10 pt-6 text-ivory-300">
+            <p className="type-small mt-6 border-t border-ivory-200 pt-6 text-charcoal-700">
               © {new Date().getFullYear()} {site.name}
             </p>
           </div>
@@ -26,10 +26,10 @@ export function SiteFooter({ close }: { close?: ReactNode }) {
     );
   }
   return (
-    <footer className="on-dark bg-forest-950 text-ivory-50">
-      <FooterColumns className="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12 lg:py-20" />
-      <div className="border-t border-ivory-50/10">
-        <p className="container-page type-small py-6 text-ivory-300">
+    <footer className="border-t border-ivory-200 bg-white text-charcoal-900">
+      <FooterColumns className="container-page grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-12 lg:py-18" />
+      <div className="border-t border-ivory-200">
+        <p className="container-page type-small py-6 text-charcoal-700">
           © {new Date().getFullYear()} {site.name}
         </p>
       </div>
@@ -41,7 +41,7 @@ function FooterColumns({ className, compact = false }: { className: string; comp
   return (
     <div className={className}>
       <div className={compact ? "lg:col-span-4" : "lg:col-span-5"}>
-        <div className="w-fit rounded-[var(--radius-card)] bg-white p-2">
+        <div className="w-fit">
           <Logo className={`${compact ? "h-12" : "h-16"} w-auto`} />
         </div>
         <p
@@ -49,21 +49,21 @@ function FooterColumns({ className, compact = false }: { className: string; comp
         >
           {site.tagline}
         </p>
-        {!compact && <p className="type-small mt-3 max-w-[40ch] text-ivory-300">{site.name}</p>}
+        {!compact && <p className="type-small mt-3 max-w-[40ch] text-charcoal-700">{site.name}</p>}
       </div>
 
       <nav aria-label="Footer" className="lg:col-span-3">
         {compact ? (
-          <h3 className="type-eyebrow text-gold-400">Explore</h3>
+          <h3 className="type-eyebrow text-gold-700">Explore</h3>
         ) : (
-          <h2 className="type-eyebrow text-gold-400">Explore</h2>
+          <h2 className="type-eyebrow text-gold-700">Explore</h2>
         )}
         <ul className="mt-4 space-y-1">
           {nav.map((item) => (
             <li key={item.href}>
               <a
                 href={item.href}
-                className="inline-flex min-h-11 items-center text-ivory-300 transition-colors hover:text-ivory-50"
+                className="inline-flex min-h-11 items-center text-charcoal-700 transition-colors hover:text-charcoal-900"
               >
                 {item.label}
               </a>
@@ -74,9 +74,9 @@ function FooterColumns({ className, compact = false }: { className: string; comp
 
       <div className={compact ? "lg:col-span-5" : "lg:col-span-4"}>
         {compact ? (
-          <h3 className="type-eyebrow text-gold-400">Contact</h3>
+          <h3 className="type-eyebrow text-gold-700">Contact</h3>
         ) : (
-          <h2 className="type-eyebrow text-gold-400">Contact</h2>
+          <h2 className="type-eyebrow text-gold-700">Contact</h2>
         )}
         <ul className="mt-4 space-y-4">
           <li>
@@ -84,27 +84,27 @@ function FooterColumns({ className, compact = false }: { className: string; comp
               href={whatsappLink("Hello Elevated Acres, I would like to ask about your land.")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-3 hover:text-gold-400"
+              className="inline-flex min-h-11 items-center gap-3 hover:text-gold-700"
             >
-              <Icon name="whatsapp" className="size-5 text-gold-400" />
+              <Icon name="whatsapp" className="size-5 text-gold-700" />
               <span>WhatsApp {site.whatsapp.display}</span>
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           </li>
           <li className="flex gap-3">
-            <Icon name="pin" className="mt-1 size-5 shrink-0 text-gold-400" />
-            <span className="text-ivory-300">
+            <Icon name="pin" className="mt-1 size-5 shrink-0 text-gold-700" />
+            <span className="text-charcoal-700">
               {site.office.building}, {site.office.unit}
               <span className="mt-2 block">
-                <Placeholder tone="dark">town and opening hours</Placeholder>
+                <Placeholder>town and opening hours</Placeholder>
               </span>
             </span>
           </li>
           <li>
-            <ul className={`flex gap-x-5 gap-y-2 text-ivory-300 ${compact ? "flex-col" : "flex-wrap"}`}>
+            <ul className={`flex gap-x-5 gap-y-2 text-charcoal-700 ${compact ? "flex-col" : "flex-wrap"}`}>
               {site.social.map((s) => (
                 <li key={s.network} className="flex items-center gap-2">
-                  <Icon name={s.icon} className="size-4 text-gold-400" />
+                  <Icon name={s.icon} className="size-4 text-gold-700" />
                   <span>
                     <span className="sr-only">{s.network}: </span>
                     {s.account}

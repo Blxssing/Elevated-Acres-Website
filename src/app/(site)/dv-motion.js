@@ -177,10 +177,11 @@ export function initDevun() {
         cur = next; order(); busy = false; runBar(); schedule();
       };
       if (RM) { setText(next); finish(); return; }
-      // the chosen card grows out of its place until it fills the screen
+      // the chosen card grows out of its place, with its own rounded corners, until it fills the screen
+      const round = getComputedStyle(card).borderTopLeftRadius;
       const ins = from
-        ? `inset(${from.top - box.top}px ${box.right - from.right}px ${box.bottom - from.bottom}px ${from.left - box.left}px round 14px)`
-        : "inset(50% 50% 50% 50% round 14px)";
+        ? `inset(${from.top - box.top}px ${box.right - from.right}px ${box.bottom - from.bottom}px ${from.left - box.left}px round ${round})`
+        : `inset(50% 50% 50% 50% round ${round})`;
       gsap.set(nb, { zIndex: 2, clipPath: ins, autoAlpha: 1 });
       gsap.to(card, { autoAlpha: 0, duration: 0.25 });
       const tl = gsap.timeline({ onComplete: () => { gsap.set(card, { clearProps: "opacity,visibility" }); finish(); } });

@@ -29,9 +29,9 @@ const palette: { group: string; swatches: Swatch[] }[] = [
   {
     group: "Forest",
     swatches: [
-      { token: "forest-950", hex: "#0B1F0E", use: "Footer, deepest bands, video scrims. Ivory on it 16.3:1.", text: "light" },
-      { token: "forest-900", hex: "#12301A", use: "Primary dark bands, header on scroll. Ivory on it 13.5:1.", text: "light" },
-      { token: "forest-800", hex: "#1A4425", use: "Hover on dark, cards on dark. Ivory on it 10.4:1.", text: "light" },
+      { token: "forest-950", hex: "#0B1F0E", use: "Video scrims, text on gold. Ivory on it 16.3:1.", text: "light" },
+      { token: "forest-900", hex: "#12301A", use: "Strong green text and icons. Ivory on it 13.5:1.", text: "light" },
+      { token: "forest-800", hex: "#1A4425", use: "Hover on green buttons. Ivory on it 10.4:1.", text: "light" },
       { token: "brand-green", hex: "#1C6605", use: "Logo green. Primary buttons on ivory. White on it 7.1:1.", text: "light" },
     ],
   },
@@ -131,7 +131,7 @@ export default async function DesignSystem() {
           <Eyebrow>Elevated Acres</Eyebrow>
           <h1 className="type-display mt-5">Design system</h1>
           <p className="type-lead mt-6 max-w-[56ch] text-charcoal-700">
-            Premium editorial, quiet confidence: ivory pages, deep forest bands, charcoal type and gold as a thin line.
+            Premium editorial, quiet confidence: ivory pages, light surfaces, rounded corners, charcoal type and gold as a thin line.
             Tokens live in <code className="text-[0.9em]">src/app/globals.css</code>, components in{" "}
             <code className="text-[0.9em]">src/components</code>, rules in DESIGN.md.
           </p>
@@ -148,7 +148,7 @@ export default async function DesignSystem() {
           </nav>
         </header>
 
-        <Block id="colour" title="Colour" intro="Contrast ratios are computed (WCAG 2.x). One dark band per screen at most; gold never fills a large area.">
+        <Block id="colour" title="Colour" intro="Contrast ratios are computed (WCAG 2.x). Every surface is light; gold never fills a large area.">
           <div className="space-y-10">
             {palette.map((g) => (
               <div key={g.group}>
@@ -195,7 +195,7 @@ export default async function DesignSystem() {
           </ul>
         </Block>
 
-        <Block id="buttons" title="Buttons and links" intro="48px minimum height, 2px corners. Labels say exactly what happens. One gold action per dark band.">
+        <Block id="buttons" title="Buttons and links" intro="48px minimum height, pill shape. Labels say exactly what happens.">
           <div className="grid gap-4 md:grid-cols-2">
             <div className="flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] border border-ivory-200 p-6">
               <ButtonLink href="#buttons" icon="whatsapp">
@@ -206,14 +206,14 @@ export default async function DesignSystem() {
               </ButtonLink>
               <ArrowLink href="#buttons">All developments</ArrowLink>
             </div>
-            <div className="on-dark flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] bg-forest-900 p-6 text-ivory-50">
+            <div className="flex flex-wrap items-center gap-3 rounded-[var(--radius-card)] bg-ivory-100 p-6">
               <ButtonLink href="#buttons" variant="gold" icon="whatsapp">
                 Chat on WhatsApp
               </ButtonLink>
-              <ButtonLink href="#buttons" variant="light">
+              <ButtonLink href="#buttons" variant="secondary">
                 Book a site visit
               </ButtonLink>
-              <ArrowLink href="#buttons" tone="dark">
+              <ArrowLink href="#buttons">
                 How buying works
               </ArrowLink>
             </div>
@@ -237,8 +237,8 @@ export default async function DesignSystem() {
                 action={<ArrowLink href="#headers">See all plots</ArrowLink>}
               />
             </div>
-            <div className="on-dark rounded-[var(--radius-card)] bg-forest-900 p-6 text-ivory-50 sm:p-10">
-              <SectionHeader dark eyebrow="How it works" title="From first message to title deed" />
+            <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-10">
+              <SectionHeader eyebrow="How it works" title="From first message to title deed" />
             </div>
           </div>
         </Block>
@@ -350,11 +350,11 @@ export default async function DesignSystem() {
                 <SampleBadge /> <span className="type-small text-charcoal-500">Fictional listing data</span>
               </p>
             </div>
-            <div className="on-dark space-y-4 rounded-[var(--radius-card)] bg-forest-900 p-6 text-ivory-50">
+            <div className="space-y-4 rounded-[var(--radius-card)] bg-ivory-100 p-6">
               <p>
-                Office hours: <Placeholder tone="dark">opening hours</Placeholder>
+                Office hours: <Placeholder>opening hours</Placeholder>
               </p>
-              <PlaceholderNote tone="dark">The society has not supplied this yet.</PlaceholderNote>
+              <PlaceholderNote>The society has not supplied this yet.</PlaceholderNote>
             </div>
           </div>
         </Block>

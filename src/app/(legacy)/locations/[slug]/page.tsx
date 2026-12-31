@@ -46,7 +46,7 @@ export default async function LocationPage({ params }: PageProps<"/locations/[sl
         title={<>Plots for sale in {l.name}</>}
         lead={l.summary}
       >
-        <p className="mt-4 flex items-center gap-3 text-ivory-300">
+        <p className="mt-4 flex items-center gap-3 text-charcoal-700">
           {l.county}
           {l.sample && <SampleBadge />}
         </p>

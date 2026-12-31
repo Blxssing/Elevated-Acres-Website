@@ -7,14 +7,14 @@ import { nav, whatsappLink } from "@/content/site";
 /**
  * Site navigation.
  * - "solid" (default): ivory bar, sticky.
- * - "overlay": transparent over a full-bleed hero, turning forest green once the page
- *   scrolls. The page must start with a dark hero for its text to stay readable.
+ * - "overlay": transparent over a full-bleed hero, turning ivory once the page
+ *   scrolls. The page must start with a photo hero for its text to stay readable.
  * The phone menu is a native <details>, so it works without JavaScript.
  */
 export function SiteHeader({ variant = "solid", skipTo }: { variant?: "solid" | "overlay"; skipTo?: string }) {
   const overlay = variant === "overlay";
   const frame = overlay
-    ? "on-dark fixed inset-x-0 top-0 z-40 text-ivory-50 transition-colors duration-300 data-[scrolled]:bg-forest-900/97 data-[scrolled]:shadow-[0_1px_0_rgba(201,165,106,0.18)]"
+    ? "fixed inset-x-0 top-0 z-40 text-ivory-50 transition-colors duration-300 data-[scrolled]:bg-ivory-50/97 data-[scrolled]:text-charcoal-900 data-[scrolled]:shadow-[0_1px_0_var(--color-ivory-200)]"
     : "sticky top-0 z-40 border-b border-ivory-200 bg-ivory-50/95 text-charcoal-900 backdrop-blur supports-[backdrop-filter]:bg-ivory-50/85";
 
   return (
@@ -22,7 +22,7 @@ export function SiteHeader({ variant = "solid", skipTo }: { variant?: "solid" | 
       {skipTo && (
         <a
           href={skipTo}
-          className="sr-only z-50 rounded-sm bg-white px-4 py-3 font-semibold text-charcoal-900 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
+          className="sr-only z-50 rounded-[var(--radius-control)] bg-white px-4 py-3 font-semibold text-charcoal-900 focus:not-sr-only focus:fixed focus:left-3 focus:top-3"
         >
           Skip to content
         </a>
@@ -81,17 +81,17 @@ export function SiteHeader({ variant = "solid", skipTo }: { variant?: "solid" | 
             </summary>
             <nav
               aria-label="Main"
-              className="on-dark absolute inset-x-0 top-full border-t border-gold-400/20 bg-forest-900 text-ivory-50 shadow-[0_24px_48px_-24px_rgba(11,31,14,0.7)]"
+              className="absolute inset-x-0 top-full rounded-b-[var(--radius-panel)] border-t border-ivory-200 bg-white text-charcoal-900 shadow-[0_24px_48px_-24px_rgba(40,26,12,0.35)]"
             >
               <ul className="container-page py-4">
                 {nav.map((item) => (
-                  <li key={item.href} className="border-b border-ivory-50/10 last:border-0">
+                  <li key={item.href} className="border-b border-ivory-200 last:border-0">
                     <a
                       href={item.href}
                       className="flex min-h-14 items-center justify-between font-display text-[1.375rem]"
                     >
                       {item.label}
-                      <Icon name="arrowRight" className="size-4 text-gold-400" />
+                      <Icon name="arrowRight" className="size-4 text-gold-700" />
                     </a>
                   </li>
                 ))}

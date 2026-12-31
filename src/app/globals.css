@@ -3,7 +3,7 @@
 /* Elevated Acres design tokens (premium redesign). Documented in DESIGN.md and
    docs/redesign/design-system.md, shown at /design-system. */
 @theme {
-  /* Forest: dark bands, footer, scrims */
+  /* Forest: text, icons and button hovers. No dark bands: every surface is light (owner, Dec 2026). */
   --color-forest-950: #0b1f0e;
   --color-forest-900: #12301a;
   --color-forest-800: #1a4425;
@@ -74,9 +74,13 @@
 
   --color-text: #1a1a1a; /* body text on white: 17.4:1 */
 
-  --radius-control: 2px;
-  --radius-card: 4px;
-  --radius-plot: 4px; /* legacy alias */
+  /* Corners, one scale shared with the main pages (src/app/(site)/site.css) */
+  --radius-control: 999px; /* buttons, chips, badges */
+  --radius-nest: 12px; /* small things inside a card */
+  --radius-input: 14px; /* inputs, selects, notes */
+  --radius-card: 20px; /* cards, tables, photos */
+  --radius-panel: 28px; /* panels, maps, large photos */
+  --radius-plot: 20px; /* legacy alias of --radius-card */
 
   --ease-out-quiet: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -122,7 +126,7 @@
   :focus-visible {
     outline: 2px solid var(--color-brand-maroon);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 8px;
   }
   .on-dark :focus-visible {
     outline-color: var(--color-gold-400);
@@ -142,7 +146,7 @@
 }
 
 @layer components {
-  /* Gold action on dark bands. Flat, no sheen: text on it is forest-950 (7.4:1). */
+  /* Gold action. Flat, no sheen: text on it is forest-950 (7.4:1). */
   .bg-gold {
     background-color: var(--color-gold-400);
   }
@@ -164,13 +168,9 @@
     }
   }
 
+  /* 64px on phones to 112px on big screens, the same rhythm as the main pages */
   .section-pad {
-    padding-block: 4.5rem;
-  }
-  @media (min-width: 1024px) {
-    .section-pad {
-      padding-block: 7.5rem;
-    }
+    padding-block: clamp(4rem, 3.1rem + 3.7vw, 7rem);
   }
 
   /* Type classes, for when the visual level differs from the HTML level (an h2 styled as the

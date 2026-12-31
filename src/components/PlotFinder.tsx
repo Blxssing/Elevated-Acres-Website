@@ -49,7 +49,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
 
   const field = "flex flex-col gap-1.5";
   const select =
-    "min-h-12 w-full appearance-none rounded-[var(--radius-plot)] border border-[#a9b99d] bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22none%22 stroke=%22%231c6605%22 stroke-width=%222.5%22 d=%22m6 9l6 6l6-6%22/></svg>')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat py-2 pl-3 pr-10 text-ink";
+    "min-h-12 w-full appearance-none rounded-[var(--radius-input)] border border-[#a9b99d] bg-white bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22none%22 stroke=%22%231c6605%22 stroke-width=%222.5%22 d=%22m6 9l6 6l6-6%22/></svg>')] bg-[length:1.25rem] bg-[right_0.75rem_center] bg-no-repeat py-2 pl-3 pr-10 text-ink";
 
   return (
     <>
@@ -58,7 +58,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
         method="get"
         onSubmit={onSubmit}
         aria-label="Filter plots"
-        className="grid gap-4 rounded-[var(--radius-plot)] border border-line bg-white p-4 shadow-[0_16px_40px_-24px_rgba(14,42,5,0.5)] sm:grid-cols-2 sm:p-5 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
+        className="grid gap-4 rounded-[var(--radius-panel)] border border-line bg-white p-5 shadow-[0_16px_40px_-24px_rgba(14,42,5,0.5)] sm:grid-cols-2 sm:p-6 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end"
       >
         <div className={field}>
           <label htmlFor={`${id}-loc`} className="font-semibold">
@@ -168,7 +168,7 @@ export function PlotFinder({ projects, locations, initial = EMPTY }: Props) {
               <button
                 type="button"
                 onClick={() => update(EMPTY)}
-                className="min-h-12 rounded-[var(--radius-plot)] border border-charcoal-900/80 px-5 text-[0.9375rem] font-semibold tracking-[0.02em] text-charcoal-900 hover:bg-charcoal-900 hover:text-ivory-50"
+                className="min-h-12 rounded-[var(--radius-control)] border border-charcoal-900/80 px-5 text-[0.9375rem] font-semibold tracking-[0.02em] text-charcoal-900 hover:bg-charcoal-900 hover:text-ivory-50"
               >
                 Clear filters
               </button>

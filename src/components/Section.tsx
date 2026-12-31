@@ -5,13 +5,11 @@ export type SectionTone = "ivory" | "ivory-alt" | "forest" | "forest-deep";
 const tones: Record<SectionTone, string> = {
   ivory: "bg-ivory-50 text-charcoal-900",
   "ivory-alt": "bg-ivory-100 text-charcoal-900",
-  forest: "on-dark bg-forest-900 text-ivory-50",
-  "forest-deep": "on-dark bg-forest-950 text-ivory-50",
+  forest: "bg-ivory-100 text-charcoal-900",
+  "forest-deep": "bg-ivory-200 text-charcoal-900",
 };
 
-export const isDark = (tone: SectionTone) => tone === "forest" || tone === "forest-deep";
-
-/** A page section with the standard padding and one of four backgrounds. */
+/** A page section with the standard padding and one of four light backgrounds (the forest names are kept for older markup). */
 export function Section({
   id,
   tone = "ivory",

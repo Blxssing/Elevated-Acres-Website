@@ -9,15 +9,15 @@ type Props = {
   children?: ReactNode;
 };
 
-/** The forest title band at the top of inner pages. */
+/** The ivory title band at the top of inner pages. */
 export function PageHero({ title, lead, crumbs, children }: Props) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-forest-900 text-ivory-50">
+    <section className="relative isolate overflow-hidden bg-ivory-100 text-charcoal-900">
       <ContourLines />
-      <div className="container-page relative pb-14 pt-8 lg:pb-24 lg:pt-12">
+      <div className="container-page relative pb-12 pt-8 lg:pb-20 lg:pt-12">
         <Breadcrumbs items={crumbs} />
         <h1 className="type-h1 mt-8 max-w-[20ch] lg:mt-12">{title}</h1>
-        {lead && <p className="type-lead mt-5 max-w-[52ch] text-ivory-300">{lead}</p>}
+        {lead && <p className="type-lead mt-5 max-w-[52ch] text-charcoal-700">{lead}</p>}
         {children}
       </div>
     </section>

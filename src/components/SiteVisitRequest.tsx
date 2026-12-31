@@ -24,7 +24,7 @@ export function SiteVisitRequest({ projectName }: { projectName: string }) {
     .filter(Boolean)
     .join(" ");
 
-  const input = "min-h-12 w-full rounded-[var(--radius-plot)] border border-[#a9b99d] bg-white px-3 py-2 text-ink";
+  const input = "min-h-12 w-full rounded-[var(--radius-input)] border border-[#a9b99d] bg-white px-3 py-2 text-ink";
 
   return (
     <div className="grid gap-4">

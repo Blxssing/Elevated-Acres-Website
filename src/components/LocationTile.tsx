@@ -30,7 +30,7 @@ export function LocationTile({
   return (
     <a
       href={href}
-      className="ltile group relative block aspect-[4/5] overflow-hidden rounded-[20px] bg-forest-800 text-charcoal-900"
+      className="ltile group relative block aspect-[4/5] overflow-hidden rounded-[20px] bg-ivory-200 text-charcoal-900"
     >
       {!image && <ContourLines className="z-0" />}
       {image && (

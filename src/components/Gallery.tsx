@@ -72,7 +72,7 @@ export function Gallery({ images, label = "Photo gallery" }: { images: GalleryIm
         onClick={(e) => {
           if (e.target === e.currentTarget) dialog.current?.close();
         }}
-        className="m-0 h-dvh max-h-none w-screen max-w-none bg-forest-950/95 p-0 text-ivory-50 backdrop:bg-forest-950/80"
+        className="m-0 h-dvh max-h-none w-screen max-w-none bg-ivory-50/98 p-0 text-charcoal-900 backdrop:bg-ivory-50/80"
       >
         <div
           className="flex h-full flex-col"
@@ -85,14 +85,14 @@ export function Gallery({ images, label = "Photo gallery" }: { images: GalleryIm
           }}
         >
           <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-            <p className="type-small tabular-nums text-ivory-300" aria-live="polite">
+            <p className="type-small tabular-nums text-charcoal-700" aria-live="polite">
               {index + 1} / {count}
             </p>
             <button
               type="button"
               onClick={() => dialog.current?.close()}
               autoFocus
-              className="inline-flex size-12 items-center justify-center rounded-full border border-ivory-50/30 hover:bg-ivory-50 hover:text-forest-950"
+              className="inline-flex size-12 items-center justify-center rounded-full border border-ivory-300 bg-white hover:bg-ivory-100"
             >
               <Icon name="close" className="size-5" />
               <span className="sr-only">Close</span>
@@ -108,13 +108,13 @@ export function Gallery({ images, label = "Photo gallery" }: { images: GalleryIm
               />
               {current.source === "illustration" && <IllustrationBadge className="absolute right-2 top-2" />}
             </div>
-            <figcaption className="type-small max-w-[68ch] py-4 text-center text-ivory-300">{current.alt}</figcaption>
+            <figcaption className="type-small max-w-[68ch] py-4 text-center text-charcoal-700">{current.alt}</figcaption>
             {count > 1 && (
               <>
                 <button
                   type="button"
                   onClick={() => go(-1)}
-                  className="absolute left-2 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory-50/30 hover:bg-ivory-50 hover:text-forest-950 sm:inline-flex sm:left-5"
+                  className="absolute left-2 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory-300 bg-white hover:bg-ivory-100 sm:inline-flex sm:left-5"
                 >
                   <Icon name="chevronLeft" className="size-5" />
                   <span className="sr-only">Previous picture</span>
@@ -122,7 +122,7 @@ export function Gallery({ images, label = "Photo gallery" }: { images: GalleryIm
                 <button
                   type="button"
                   onClick={() => go(1)}
-                  className="absolute right-2 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory-50/30 hover:bg-ivory-50 hover:text-forest-950 sm:inline-flex sm:right-5"
+                  className="absolute right-2 top-1/2 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full border border-ivory-300 bg-white hover:bg-ivory-100 sm:inline-flex sm:right-5"
                 >
                   <Icon name="chevronRight" className="size-5" />
                   <span className="sr-only">Next picture</span>
@@ -132,11 +132,11 @@ export function Gallery({ images, label = "Photo gallery" }: { images: GalleryIm
           </figure>
           {count > 1 && (
             <div className="flex justify-center gap-3 pb-5 sm:hidden">
-              <button type="button" onClick={() => go(-1)} className="inline-flex size-12 items-center justify-center rounded-full border border-ivory-50/30">
+              <button type="button" onClick={() => go(-1)} className="inline-flex size-12 items-center justify-center rounded-full border border-ivory-300 bg-white">
                 <Icon name="chevronLeft" className="size-5" />
                 <span className="sr-only">Previous picture</span>
               </button>
-              <button type="button" onClick={() => go(1)} className="inline-flex size-12 items-center justify-center rounded-full border border-ivory-50/30">
+              <button type="button" onClick={() => go(1)} className="inline-flex size-12 items-center justify-center rounded-full border border-ivory-300 bg-white">
                 <Icon name="chevronRight" className="size-5" />
                 <span className="sr-only">Next picture</span>
               </button>

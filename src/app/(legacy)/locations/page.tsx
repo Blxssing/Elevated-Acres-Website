@@ -47,8 +47,8 @@ export default async function LocationsPage() {
             const inLoc = projects.filter((p) => p.location === l.slug);
             const from = inLoc.length ? Math.min(...inLoc.map(fromPrice)) : null;
             return (
-              <li key={l.slug} className="group relative flex flex-col gap-3 rounded-[var(--radius-plot)] border border-line bg-white p-5 hover:shadow-[0_12px_32px_-14px_rgba(14,42,5,0.45)]">
-                <div className="flex items-center justify-between gap-3">
+              <li key={l.slug} className="group relative flex flex-col gap-3 rounded-[var(--radius-card)] border border-line bg-white p-5 lg:p-6 hover:shadow-[0_12px_32px_-14px_rgba(14,42,5,0.45)]">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
                   <p className="text-[0.9375rem] text-muted">{l.county}</p>
                   {l.sample && <SampleBadge />}
                 </div>

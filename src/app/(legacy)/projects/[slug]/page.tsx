@@ -90,26 +90,26 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               <SampleBadge />
             </li>
           )}
-          <li className="flex items-center gap-1.5 rounded-sm bg-white/12 px-2.5 py-1">
-            <Icon name="pin" className="size-4 text-gold-light" /> {locName}
+          <li className="flex items-center gap-1.5 rounded-[var(--radius-control)] bg-white px-3 py-1">
+            <Icon name="pin" className="size-4 text-gold-700" /> {locName}
           </li>
-          <li className="flex items-center gap-1.5 rounded-sm bg-white/12 px-2.5 py-1">
-            <Icon name="fileCheck" className="size-4 text-gold-light" /> Title: {titleLabel(p)}
+          <li className="flex items-center gap-1.5 rounded-[var(--radius-control)] bg-white px-3 py-1">
+            <Icon name="fileCheck" className="size-4 text-gold-700" /> Title: {titleLabel(p)}
           </li>
-          <li className="flex items-center gap-1.5 rounded-sm bg-white/12 px-2.5 py-1">
-            <Icon name="ruler" className="size-4 text-gold-light" /> {p.plots.map((x) => plotSizeLabel[x.size]).join(", ")}
+          <li className="flex items-center gap-1.5 rounded-[var(--radius-control)] bg-white px-3 py-1">
+            <Icon name="ruler" className="size-4 text-gold-700" /> {p.plots.map((x) => plotSizeLabel[x.size]).join(", ")}
           </li>
         </ul>
         <p className="mt-6 font-display text-[1.75rem] leading-none">
-          <span className="text-gold-light">From </span>
+          <span className="text-gold-700">From </span>
           {formatKES(fromPrice(p))}
         </p>
-        {p.priceNote && <p className="mt-2 max-w-[60ch] text-[0.9375rem] text-ivory-300">{p.priceNote}</p>}
+        {p.priceNote && <p className="mt-2 max-w-[60ch] text-[0.9375rem] text-charcoal-700">{p.priceNote}</p>}
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={whatsappLink(ask)} variant="gold" icon="whatsapp" external>
+          <ButtonLink href={whatsappLink(ask)} icon="whatsapp" external>
             Ask about {p.name}
           </ButtonLink>
-          <ButtonLink href="#site-visit" variant="outline-light" icon="calendar">
+          <ButtonLink href="#site-visit" variant="secondary" icon="calendar">
             Request a site visit
           </ButtonLink>
         </div>
@@ -203,7 +203,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </div>
 
         <aside className="hidden lg:col-span-4 lg:block" aria-label="Quick actions">
-          <div className="sticky top-28 rounded-[var(--radius-plot)] border border-line bg-white p-5">
+          <div className="sticky top-28 rounded-[var(--radius-panel)] border border-line bg-white p-6">
             <div className="flex items-center justify-between gap-2">
               <p className="text-muted">From</p>
               {p.sample && <SampleBadge />}

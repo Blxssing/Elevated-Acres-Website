@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 /**
  * The header's outer element. Sets data-scrolled once the page has moved, so the header
- * can switch from transparent (over a hero) to solid forest. Also closes the phone menu
+ * can switch from transparent (over a hero) to solid ivory. Also closes the phone menu
  * (a native <details>) on Escape or after a link inside it is followed.
  */
 export function HeaderFrame({ className, children }: { className: string; children: ReactNode }) {

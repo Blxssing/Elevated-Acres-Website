@@ -4,7 +4,7 @@ The live reference is the `/design-system` page (not indexed by search engines).
 
 ## Idea
 
-Premium editorial, quiet confidence: a well-made property book. Ivory pages, deep forest bands, charcoal type, gold used as a thin line and never a fill. Real photography and footage carry the emotion; the survey-plan motif survives as fine contour line work.
+Premium editorial, quiet confidence: a well-made property book. Ivory pages, light surfaces throughout, rounded corners, charcoal type, gold used as a thin line and never a fill. Real photography and footage carry the emotion; the survey-plan motif survives as fine contour line work.
 
 ## Audience and job
 
@@ -14,9 +14,9 @@ Kenyan land buyers at home and abroad, mostly on phones and often on slow mobile
 
 | Token | Hex | Use |
 |---|---|---|
-| `forest-950` | #0B1F0E | Footer, deepest bands, video scrims. Ivory on it 16.3:1 |
-| `forest-900` | #12301A | Dark bands, page heroes, header on scroll. Ivory on it 13.5:1 |
-| `forest-800` | #1A4425 | Hover on dark and on green buttons |
+| `forest-950` | #0B1F0E | Video scrims and text on gold. Ivory on it 16.3:1 |
+| `forest-900` | #12301A | Strong green text and icons. No longer used for bands. Ivory on it 13.5:1 |
+| `forest-800` | #1A4425 | Hover on green buttons |
 | `brand-green` | #1C6605 | Logo green: primary buttons on ivory. White on it 7.1:1 |
 | `ivory-50` | #FBF8F2 | Page background |
 | `ivory-100` | #F5F0E6 | Alternate sections, table heads |
@@ -54,18 +54,19 @@ Sentence case everywhere. Body text at most 68 characters a line.
 ## Space, grid, shape
 
 - `container-page`: 1280px maximum, 20 / 32 / 48px side padding (phone, tablet, desktop).
-- `section-pad`: 72px top and bottom on phones, 120px on desktop.
-- Corners: 2px on buttons and inputs (`--radius-control`), 4px on cards and media (`--radius-card`). No pill buttons; round only for icon buttons.
+- `section-pad`: 64px top and bottom on phones, about 100px on a laptop, 112px at most.
+- Corners, bigger surface means rounder: pill for buttons and chips (`--radius-control`), 12px for small things inside a card (`--radius-nest`), 14px for inputs and notes (`--radius-input`), 20px for cards and photos (`--radius-card`), 28px for panels, maps and films (`--radius-panel`). The main pages use the same scale in `site.css` (`--r-pill`, `--r-input`, `--r-card`, `--r-panel`).
+- Light theme only: no dark bands, cards or footer. A dark gradient is allowed only under text on a photo or film.
 - Lines over shadows. Shadows only on floating things: the phone menu, the WhatsApp button, the play button.
 
 ## Components
 
 | Component | File | Notes |
 |---|---|---|
-| `ButtonLink`, `ArrowLink` | Button.tsx | primary, gold (on dark), secondary, light. 48px tall |
-| `Section`, `SectionHeader`, `Eyebrow` | Section.tsx | Four tones: ivory, ivory-alt, forest, forest-deep |
-| `SiteHeader` | SiteHeader.tsx, HeaderFrame.tsx | `solid`, or `overlay` (transparent over a dark hero, forest once scrolled). Phone menu is a native `<details>`; Escape closes it |
-| `SiteFooter`, `WhatsAppFab` | | Footer on forest-950; floating button below 1024px |
+| `ButtonLink`, `ArrowLink` | Button.tsx | primary, gold, secondary, light (over photos only). 48px tall, pill |
+| `Section`, `SectionHeader`, `Eyebrow` | Section.tsx | Four light tones: ivory, ivory-alt, forest (now ivory-100), forest-deep (now ivory-200) |
+| `SiteHeader` | SiteHeader.tsx, HeaderFrame.tsx | `solid`, or `overlay` (transparent over a photo hero, ivory once scrolled). Phone menu is a native `<details>`; Escape closes it |
+| `SiteFooter`, `WhatsAppFab` | | Footer on white; floating button below 1024px |
 | `PageShell`, `PageHero`, `Breadcrumbs` | | Every inner page |
 | `ProjectCard` | ProjectCard.tsx | Development card. One link per card; badges top right |
 | `LocationTile` | LocationTile.tsx | 4:5 picture, name over a scrim |

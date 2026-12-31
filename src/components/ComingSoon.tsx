@@ -8,7 +8,7 @@ import { whatsappLink } from "@/content/site";
  */
 export function ComingSoon({ what = "Plots" }: { what?: string }) {
   return (
-    <div className="rounded-[var(--radius-card)] border border-line bg-white p-6 sm:p-8">
+    <div className="rounded-[var(--radius-panel)] border border-line bg-white p-5 sm:p-7">
       <h2 className="type-h3">{what} coming soon</h2>
       <p className="mt-3 max-w-[56ch] text-charcoal-700">
         The society is preparing its listings: plot sizes, prices, title details and payment terms will be published here

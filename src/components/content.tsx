@@ -115,20 +115,20 @@ export function CtaBand({
   secondary?: { href: string; label: string };
 }) {
   return (
-    <section className="on-dark relative isolate overflow-hidden bg-forest-900 text-ivory-50">
+    <section className="relative isolate overflow-hidden border-t border-line bg-white text-charcoal-900">
       <ContourLines />
       <div className="container-page section-pad grid gap-10 lg:grid-cols-12 lg:items-end">
         <div className="lg:col-span-7">
-          <Eyebrow dark>{eyebrow}</Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="type-h1 mt-5 max-w-[18ch]">{title}</h2>
-          {body && <p className="type-lead mt-5 max-w-[48ch] text-ivory-300">{body}</p>}
+          {body && <p className="type-lead mt-5 max-w-[48ch] text-charcoal-700">{body}</p>}
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-          <ButtonLink href={whatsappLink(message)} variant="gold" icon="whatsapp" external>
+          <ButtonLink href={whatsappLink(message)} icon="whatsapp" external>
             Chat on WhatsApp
           </ButtonLink>
           {secondary && (
-            <ButtonLink href={secondary.href} variant="light">
+            <ButtonLink href={secondary.href} variant="secondary">
               {secondary.label}
             </ButtonLink>
           )}
@@ -148,7 +148,7 @@ export function ContourLines({ className = "" }: { className?: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      <g fill="none" stroke="#c9a56a" strokeOpacity="0.14" strokeWidth="1">
+      <g fill="none" stroke="#c9a56a" strokeOpacity="0.4" strokeWidth="1">
         {[50, 90, 130, 170, 210, 250, 290, 330].map((r) => (
           <ellipse key={r} cx="700" cy="220" rx={r * 1.5} ry={r} />
         ))}
