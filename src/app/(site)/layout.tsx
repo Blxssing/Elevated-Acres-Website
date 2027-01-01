@@ -1,3 +1,4 @@
+import ScrollHint from "@/components/ScrollHint";
 import type { Metadata, Viewport } from "next";
 import { Allura, Inter, Inter_Tight, Oswald, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
@@ -87,6 +88,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <ScrollHint />
         <SiteMotion />
       </body>
     </html>
