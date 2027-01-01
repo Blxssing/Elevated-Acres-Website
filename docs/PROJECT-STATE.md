@@ -11,6 +11,12 @@ Shared memory for every Claude session that works on this site. Read it first, a
 - Buyer audit fixes (31 Dec, same branch, not live until the owner says yes): `/locations` said "coming soon", so it now redirects to `/projects` (`vercel.json`) and is out of the sitemap; shared links show the society's own photos (`share-*.jpg`, chosen in `src/content/seo.ts`); the "ask us for" lists include stamp duty, transfer and legal fees; the documents request no longer names only Bahati.
 - Checked 16 Dec: no sideways scroll at 390 or 1440, no script errors.
 
+## Cloudflare test copy (branch `website/cloudflare-test`, 1 Jan 2027)
+
+- Reason: Vercel's free plan is for non-commercial use only. Kev asked for a free test on a `workers.dev` address with no domain. Production stays on Vercel until the owner says otherwise.
+- Files: `wrangler.jsonc`, `public/_headers`, `public/_redirects`. Sample listings are hidden on Cloudflare builds (`WORKERS_CI`).
+- Still to check: films playing on an iPhone.
+
 ## Facts from the owner (the only facts the site may use)
 
 - **Society:** Elevated Acres Housing Co-operative Society, Reg. CS/28660. "Transforming lives since 2023". It is 2023, not 2013 (the owner corrected this).

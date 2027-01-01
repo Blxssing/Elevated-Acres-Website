@@ -11,7 +11,8 @@ export type * from "./types";
  * production site (Vercel sets VERCEL_ENV=production for builds from main). The production
  * site shows its empty states until the society's real records replace demo-data.ts.
  */
-export const showDemo = process.env.VERCEL_ENV !== "production";
+// Cloudflare builds (WORKERS_CI is set there) can be opened by anyone, so they hide samples too.
+export const showDemo = process.env.VERCEL_ENV !== "production" && !process.env.WORKERS_CI;
 
 const locations: Location[] = showDemo ? demoLocations : [];
 const projects: Project[] = showDemo ? demoProjects : [];

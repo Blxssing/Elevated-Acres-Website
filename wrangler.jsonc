@@ -1,0 +1,6 @@
+// Cloudflare test copy. Vercel ignores this file. "name" must match the Worker's name in Cloudflare.
+{
+  "name": "elevated-acres",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./out", "not_found_handling": "404-page" }
+}
