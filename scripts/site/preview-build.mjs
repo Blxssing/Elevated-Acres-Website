@@ -121,7 +121,7 @@ const lcard = (p, plot = null) => {
     <h3><a href="${p.page}">${p.name}</a></h3>
     ${plot ? `<p class="lcard__plot">${plot.label}</p>` : ""}
     <p class="lcard__price">${plot ? "" : `<span class="muted">From </span>`}${price(low)}</p>
-    <div class="pcard__meta">${p.facts.map((f) => `<span class="chip">${f}</span>`).join("")}</div>
+    <div class="pcard__meta">${(plot ? [...p.facts.slice(0, 2), plot.short] : p.facts).map((f) => `<span class="chip">${f}</span>`).join("")}</div>
     <p class="lcard__updated small muted">Prices updated ${UPDATED}</p>
     <div class="lcard__acts"><a class="btn btn--wa" href="${waTo(p, enquireMsg(p, plot))}" target="_blank" rel="noopener">${waIcon()}<span>Ask about this plot</span></a><a class="lcard__call" href="tel:+${p.num}" aria-label="Call ${p.show} about ${p.name}">${icon("phone")}</a><a class="textlink" href="${p.page}">See the plot ${icon("arrow", "arrow")}</a></div>
   </div>
