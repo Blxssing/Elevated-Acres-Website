@@ -1,6 +1,6 @@
 # Elevated Acres website: where things stand
 
-Shared memory for every Claude session that works on this site. Read it first, and update it when you change something that matters. Last updated 31 Dec 2026.
+Shared memory for every Claude session that works on this site. Read it first, and update it when you change something that matters. Last updated 1 Jan 2027.
 
 ## Live now
 
@@ -10,6 +10,8 @@ Shared memory for every Claude session that works on this site. Read it first, a
 - Visit booking screen (31 Dec, branch `website/visit-booking`, not live until the owner says yes): every "book a visit" link opens one short form (land, in person or video, day, time, people, name). `site-visit.js` writes one WhatsApp message to 0705 563 546; the visitor presses send. Nothing is stored. The form markup is `visitDialog` in the build script. Without JavaScript the links go straight to WhatsApp. It is a request, so never call it "booked" or "confirmed". It doesn't know public holidays; the sales team confirms the day.
 - Buyer audit fixes (31 Dec, same branch, not live until the owner says yes): `/locations` said "coming soon", so it now redirects to `/projects` (`vercel.json`) and is out of the sitemap; shared links show the society's own photos (`share-*.jpg`, chosen in `src/content/seo.ts`); the "ask us for" lists include stamp duty, transfer and legal fees; the documents request no longer names only Bahati.
 - Checked 16 Dec: no sideways scroll at 390 or 1440, no script errors.
+
+- 1 Jan 2027 audit (branch `claude/audit-0101`, not pushed or live): plot cards show each plot's own location (from `fix/plot-tags-jan`); the Bahati card and copy no longer say every plot is on the highway; `llms.txt` says free transport is Bahati only; "on sale" wording; "50+ plots sold" no longer adds that buyers hold their plots. Open: mobile Lighthouse performance on Home (67) and Bahati (74) is under the 90 target (measured from a cloud machine).
 
 ## Facts from the owner (the only facts the site may use)
 
