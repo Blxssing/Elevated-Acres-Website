@@ -13,6 +13,8 @@ Shared memory for every Claude session that works on this site. Read it first, a
 
 - 1 Jan 2027 audit (branch `claude/audit-0101`, not pushed or live): plot cards show each plot's own location (from `fix/plot-tags-jan`); the Bahati card and copy no longer say every plot is on the highway; `llms.txt` says free transport is Bahati only; "on sale" wording; "50+ plots sold" no longer adds that buyers hold their plots. Open: mobile Lighthouse performance on Home (67) and Bahati (74) is under the 90 target (measured from a cloud machine).
 
+- 1 Jan 2027 scroll hint (branch `claude/hint-0101`, not live until the owner says yes): a "Scroll down" button on long pages (`src/components/ScrollHint.tsx`), with one small peek after 5 seconds.
+
 ## Facts from the owner (the only facts the site may use)
 
 - **Society:** Elevated Acres Housing Co-operative Society, Reg. CS/28660. "Transforming lives since 2023". It is 2023, not 2013 (the owner corrected this).
