@@ -1,6 +1,6 @@
 /* eslint-disable */
 // Motion for the reference-style homepage (loader, curtain, split headings, sliding cards,
-// mosaics, closing panel) and the product-page card slider. Owner's references, 15 Dec.
+// closing panel) and the product-page card slider. Owner's references, 15 Dec.
 // Only transform, opacity and clip-path move. Reduced motion: everything static, no autoplay.
 export function initDevun() {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -38,71 +38,6 @@ export function initDevun() {
       ["keydown", "wheel", "touchstart"].forEach((ev) => addEventListener(ev, skip, { once: true, passive: true }));
     }
 
-    // project reel: one card per scroll step, the centre card large, the rest smaller and veiled
-    const reel = q("[data-dv-reel]");
-    // phones (under 768px): the cards sit in a plain swipe row in CSS, so no pin and no scroll steps
-    const PHONE = matchMedia("(max-width: 767px)").matches;
-    if (reel && PHONE) {
-      const track = q("[data-dv-track]", reel), cards = qa("[data-dv-rcard]", reel), glow = q("[data-dv-glow]", reel);
-      cards.forEach((c) => (q("a", c).tabIndex = 0));
-      let last = -1, tick = 0;
-      // the card nearest the middle grows and brightens, its neighbours shrink and veil, the glow takes its colour
-      const upd = () => {
-        tick = 0;
-        const mid = track.scrollLeft + track.clientWidth / 2;
-        let near = 0, best = 1e9;
-        cards.forEach((c, i) => {
-          const d = (c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth + 12), a = Math.abs(d);
-          c.style.setProperty("--s", (1 - Math.min(a, 2) * 0.09).toFixed(3));
-          c.style.setProperty("--v", (Math.min(a, 1.4) * 0.34).toFixed(3));
-          if (a < best) { best = a; near = i; }
-        });
-        if (near !== last) {
-          last = near;
-          cards.forEach((c, i) => c.classList.toggle("is-on", i === near));
-          glow && glow.style.setProperty("--g", cards[near].style.getPropertyValue("--glow"));
-        }
-      };
-      track.addEventListener("scroll", () => { if (!tick) tick = requestAnimationFrame(upd); }, { passive: true });
-      addEventListener("resize", upd);
-      upd();
-      // one small nudge the first time the row comes into view, so people know it swipes
-      if (!RM && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver((es) => {
-          if (!es[0].isIntersecting) return;
-          io.disconnect();
-          track.scrollTo({ left: 56, behavior: "smooth" });
-          setTimeout(() => track.scrollTo({ left: 0, behavior: "smooth" }), 700);
-        }, { threshold: 0.7 });
-        io.observe(track);
-      }
-    }
-    if (reel && !PHONE) {
-      const cards = qa("[data-dv-rcard]", reel), glow = q("[data-dv-glow]", reel), START = 2, STEPS = 3;
-      const layout = (p) => {
-        const step = cards[0].offsetWidth * 0.84;
-        cards.forEach((c, i) => {
-          const d = i - p, a = Math.abs(d);
-          gsap.set(c, { x: d * step, scale: 1 - Math.min(a, 2) * 0.17, zIndex: 10 - Math.round(a) });
-          gsap.set(q(".dv-rcard__veil", c), { opacity: Math.min(a, 1.6) * 0.42 });
-          q("a", c).tabIndex = a < 0.5 ? 0 : -1;
-          c.classList.toggle("is-on", a < 0.5);
-        });
-        glow.style.setProperty("--g", cards[Math.round(p)].style.getPropertyValue("--glow"));
-      };
-      layout(START);
-      addEventListener("resize", () => layout(START));
-      if (!RM) {
-        const state = { p: START };
-        gsap.to(state, {
-          p: START + STEPS, ease: "none", onUpdate: () => layout(state.p),
-          scrollTrigger: { trigger: reel, start: "top top", end: () => "+=" + innerHeight * 0.85 * STEPS, pin: q(".dv-reel__pin", reel), scrub: 0.3,
-            // each scroll step lands in about half a second on a firm ease-out, like a card deck (owner's reference video, 19 Dec)
-            snap: { snapTo: 1 / STEPS, duration: { min: 0.3, max: 0.5 }, delay: 0.05, ease: "power3.out" }, invalidateOnRefresh: true },
-        });
-      }
-    }
-
     if (!RM) {
       const st = (trigger, start, end) => ({ trigger, start, end, scrub: 0.6 });
       // hero: the photo drifts, the wordmark lifts away
@@ -121,12 +56,6 @@ export function initDevun() {
       // the outlined wordmark down the side drifts with the scroll
       const vert = q("[data-dv-vert]");
       vert && gsap.fromTo(vert, { yPercent: 10 }, { yPercent: -30, ease: "none", scrollTrigger: st(q(".dv-about"), "top bottom", "bottom top") });
-      // project mosaics: each tile comes in from its own side and settles into the grid
-      const off = { l: [-40, 0], r: [40, 0], u: [0, -40], d: [0, 40] };
-      qa("[data-dv-tile]").forEach((el, i) => {
-        const [x, y] = off[el.dataset.dvTile] || [0, 30];
-        gsap.fromTo(el, { xPercent: x, yPercent: y, autoAlpha: 0 }, { xPercent: 0, yPercent: 0, autoAlpha: 1, ease: "none", scrollTrigger: st(el, "top 100%", `top ${62 - (i % 3) * 6}%`) });
-      });
       // closing panel: the photo rises into place, the headline slides in from the right
       const close = q("[data-dv-close]");
       if (close) {

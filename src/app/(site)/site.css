@@ -996,28 +996,6 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
 .dv-stat__media--tall img { aspect-ratio: 4 / 5; object-position: 50% 55%; }
 .dv-stat__n { font-size: clamp(2.5rem, 5vw, 4.25rem); font-weight: 300; line-height: 1; letter-spacing: -.04em; }
 
-/* projects: a header row and a mosaic of photos that assembles as you scroll */
-.dv-proj + .dv-proj { margin-top: clamp(4rem, 8vw, 7rem); }
-.dv-mosaic { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto clamp(150px, 17vw, 260px) clamp(150px, 17vw, 260px); gap: var(--gap-photo); }
-.dv-proj__head { grid-column: 2 / 5; grid-row: 1; position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; padding: 1.5rem 1.5rem 2rem; background: #fff; border-radius: var(--r-card); }
-.dv-proj__copy { display: grid; gap: .9rem; align-content: start; }
-.dv-proj__copy h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
-.dv-proj__copy p { color: var(--dv-muted); line-height: 1.6; }
-.dv-proj__facts { display: grid; gap: .1rem; align-content: start; padding-left: 1.25rem; border-left: 1px solid var(--dv-hair); }
-.dv-proj__facts dt { font-size: .875rem; color: var(--dv-muted); }
-.dv-proj__facts dd { font-size: clamp(1.125rem, 1.6vw, 1.375rem); text-transform: uppercase; letter-spacing: -.01em; margin-bottom: .6rem; }
-.dv-proj__facts s { font-size: .8em; color: var(--dv-muted); }
-.dv-proj__head .dv-num { top: .5rem; right: 1rem; transform: none; }
-.dv-tile { margin: 0; overflow: hidden; border-radius: var(--r-card); background: var(--stone); }
-.dv-tile img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s var(--ease-out); }
-@media (hover: hover) and (pointer: fine) { .dv-tile:hover img { transform: scale(1.03); } }
-.dv-tile--0 { grid-column: 1; grid-row: 1 / 3; }
-.dv-tile--1 { grid-column: 2 / 4; grid-row: 2; }
-.dv-tile--2 { grid-column: 4; grid-row: 2 / 4; }
-.dv-tile--3 { grid-column: 1; grid-row: 3; }
-.dv-tile--4 { grid-column: 2; grid-row: 3; }
-.dv-tile--5 { grid-column: 3; grid-row: 3; }
-.dv-frame--proj { inset: -22px -22px auto auto; width: 34%; height: 46%; z-index: -1; }
 
 /* closing panel */
 .dv-close { position: relative; color: #fff; overflow: hidden; isolation: isolate; min-height: 100svh; display: grid; }
@@ -1041,14 +1019,6 @@ h2.eyebrow { font-family: var(--font-body); font-size: var(--text-label); font-w
   .dv-card, .dv-stat { grid-template-columns: 1fr; gap: 2rem; }
   .dv-card--flip .dv-card__media { order: 0; }
   .dv-card__txt p, .dv-stat__txt p { text-align: left; }
-  .dv-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: 140px; } /* first row fits the words, so the facts never run onto the photo */
-  .dv-proj__head { grid-column: 1 / -1; grid-row: auto; grid-template-columns: 1fr; padding: 0 0 1.5rem; }
-  .dv-proj__facts { border-left: 0; padding-left: 0; grid-template-columns: auto 1fr; column-gap: 1rem; }
-  .dv-proj__head .dv-num { display: none; }
-  .dv-tile--0, .dv-tile--1, .dv-tile--2, .dv-tile--3, .dv-tile--4, .dv-tile--5 { grid-column: auto; grid-row: auto; }
-  .dv-tile--0 { grid-column: 1 / -1; grid-row: span 2; }
-  .dv-tile--1 { grid-column: 1 / -1; } /* six photos fill five rows with no empty corner */
-  .dv-frame--proj { display: none; }
   .dv-close__in { justify-items: start; text-align: left; padding-bottom: 7rem; }
   .dv-close__in .dv-cap { position: static; }
   .dv-close__acts { justify-content: start; }
@@ -1110,40 +1080,6 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .ps__arrow { width: 44px; height: 44px; }
 }
 
-/* project reel, second on the homepage: white ground, a soft glow in the project's colour */
-.dv-reel { background: #fff; }
-.dv-reel__pin { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; padding-top: calc(var(--header-h) + 1.5rem); overflow: hidden; }
-.dv-reel__head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
-.dv-reel__head .dv-cap { margin: 0; order: 2; text-align: right; }
-.dv-reel__h { display: grid; font-size: clamp(2.5rem, 6vw, 5.5rem); line-height: .92; }
-.dv-reel__h span + span { margin-left: clamp(2rem, 8vw, 8rem); color: var(--dv-brown); }
-.dv-reel__stage { position: relative; display: grid; place-items: center; min-height: clamp(420px, 62svh, 640px); }
-.dv-reel__glow { position: absolute; left: 50%; top: 50%; width: min(1100px, 130vw); height: min(560px, 80vw); translate: -50% -50%; border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--g) 85%, transparent), color-mix(in srgb, var(--g) 35%, transparent) 50%, transparent); transition: background 500ms var(--ease-out); pointer-events: none; }
-.dv-reel__track { position: relative; list-style: none; width: clamp(200px, 19vw, 280px); aspect-ratio: 2 / 3; }
-.dv-rcard { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
-.dv-rcard a { position: relative; display: block; height: 100%; border-radius: var(--r-card); overflow: hidden; color: #fff; text-decoration: none; background: var(--stone); box-shadow: 0 24px 50px -18px rgb(40 30 20 / .45); }
-.dv-rcard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* wide drone shots: shown nearly whole across the top of the tall card, over a blurred copy, instead of cropped in */
-.dv-rcard--l a { background-size: cover; background-position: center; }
-.dv-rcard--l img { object-fit: contain; object-position: 50% 36%; transform: scale(1.4); transform-origin: 50% 36%; }
-.dv-rcard a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.720) 0%, rgb(0 0 0 / 0.689) 7%, rgb(0 0 0 / 0.607) 14%, rgb(0 0 0 / 0.492) 21%, rgb(0 0 0 / 0.360) 28%, rgb(0 0 0 / 0.228) 34%, rgb(0 0 0 / 0.112) 41%, rgb(0 0 0 / 0.031) 48%, transparent 55%), linear-gradient(to bottom, rgb(0 0 0 / 0.350) 0%, rgb(0 0 0 / 0.335) 4%, rgb(0 0 0 / 0.295) 8%, rgb(0 0 0 / 0.239) 11%, rgb(0 0 0 / 0.175) 15%, rgb(0 0 0 / 0.111) 19%, rgb(0 0 0 / 0.055) 22%, rgb(0 0 0 / 0.015) 26%, transparent 30%); }
-.dv-rcard__price, .dv-rcard__txt { position: absolute; z-index: 1; }
-.dv-rcard__badge { justify-self: start; margin-bottom: .2rem; padding: .3rem .65rem; border-radius: 999px; background: var(--dv-sand); color: var(--dv-sand-ink); font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.dv-rcard__price { top: .75rem; right: .85rem; display: grid; justify-items: end; gap: .3rem; font-size: 1rem; font-weight: 500; text-align: right; }
-.dv-rcard__price strong { font-weight: 600; font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgb(0 0 0 / .45); }
-.dv-rcard__tag { padding: .2rem .55rem; border-radius: 999px; background: var(--maroon); color: #fff; font-size: .6875rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.dv-rcard__tag[hidden] { display: none; }
-.dv-rcard__txt { left: 1rem; right: 1rem; bottom: 1rem; display: grid; gap: .3rem; }
-.dv-rcard__txt strong { font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 500; line-height: 1.15; letter-spacing: -.01em; }
-.dv-rcard__txt > span:last-child { font-size: .8125rem; opacity: .92; }
-.dv-rcard__veil { position: absolute; inset: 0; z-index: 2; border-radius: inherit; background: #fff; opacity: 0; pointer-events: none; }
-.dv-rcard a:focus-visible { outline: 3px solid var(--dv-brown); outline-offset: 4px; }
-@media (max-width: 760px) {
-  .dv-reel__head { flex-direction: column; align-items: start; gap: 1rem; }
-  .dv-reel__head .dv-cap { order: 0; text-align: left; }
-  .dv-reel__track { width: 56vw; }
-}
 .price__tag { display: inline-flex; align-items: center; padding: .1rem .55rem; border-radius: 999px; background: var(--maroon); color: #fff; font-size: .75rem; font-weight: 600; line-height: 1.6; white-space: nowrap; }
 
 /* motto with the Kenyan flag (16 Dec): a glass pill over the home photo, plain in the footer */
@@ -1177,17 +1113,6 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .dv-hero__acts .dv-btn { width: 100%; justify-content: center; }
   .dv-hero__acts .dv-hero__more { justify-self: center; }
 
-  /* plot reel: a plain swipe row of rounded photo cards on a cream ground */
-  .dv-reel { background: var(--ph-cream); }
-  .dv-reel__pin { min-height: 0; grid-template-columns: minmax(0, 1fr); padding-top: 3rem; padding-bottom: 2.75rem; overflow: hidden; }
-  .dv-reel__stage { display: block; width: 100%; min-width: 0; min-height: 0; margin-top: 1.5rem; }
-  .dv-reel__glow { display: block; width: 120vw; height: 78vw; opacity: .8; }
-  .dv-reel__track { width: 100%; aspect-ratio: auto; box-sizing: border-box; display: flex; gap: 12px; padding: 1.5rem calc((100% - min(70vw, 320px)) / 2) 4rem; margin-block: -.75rem -2.75rem; overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .dv-reel__track::-webkit-scrollbar { display: none; }
-  .dv-rcard { position: relative; inset: auto; flex: 0 0 min(70vw, 320px); aspect-ratio: 4 / 5; scroll-snap-align: center; scroll-snap-stop: always; transform: scale(var(--s, 1)); will-change: transform; transition: transform 160ms var(--ease-out); }
-  .dv-rcard a { box-shadow: 0 14px 30px -16px rgb(19 35 58 / .45); }
-  .dv-rcard__veil { opacity: var(--v, 0); }
 
   /* plot cards: photo on top, name with the price on the same line, outlined fact chips */
   .lcard { box-shadow: 0 0 0 1px rgb(19 35 58 / .08), 0 12px 28px -16px rgb(19 35 58 / .35); }
@@ -1210,8 +1135,6 @@ body[data-page="bahati"] main h2, body[data-page="mwariki"] main h2 { font-famil
   .tabbar a .icon { width: 20px; height: 20px; }
 }
 @media (max-width: 380px) { .tabbar a { font-size: .9375rem; } .tabbar a.tab-call span { font-size: .875rem; } }
-.ph-only { display: none; }
-@media (max-width: 767px) { .ph-only { display: inline; } .ph-hide { display: none; } }
 
 /* ============================================================
    Tablet layout, 768 to 1199px (Kev's "Estate" pick, 16 Dec).
@@ -1407,11 +1330,6 @@ body:has(#site-menu:not([hidden]))::after { opacity: 1; }
 .btn--light { box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgb(40 26 12 / .08); }
 
 
-/* plot reel (owner's reference video, 19 Dec): the centre card wears a ring in its project's colour and its badge pops in */
-.dv-rcard a { transition: box-shadow 300ms var(--ease-out); }
-.dv-rcard.is-on a { box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 75%, #fff), 0 30px 60px -22px color-mix(in srgb, var(--glow) 60%, #281e14); }
-@keyframes badge-pop { 0% { transform: scale(.72); } 55% { transform: scale(1.08); } 100% { transform: scale(1); } }
-@media (prefers-reduced-motion: no-preference) { .dv-rcard.is-on .dv-rcard__badge { animation: badge-pop 380ms cubic-bezier(.23, 1, .32, 1) both; } }
 
 /* polish pass (owner's saved list 11, 19 Dec): buttons stay on one line; registration numbers use a slashed zero */
 .btn, .ps__pill { white-space: nowrap; }
@@ -1424,7 +1342,7 @@ body:has(#site-menu:not([hidden]))::after { opacity: 1; }
 .btn:has(wbr), .btn[href^="mailto:"] { white-space: normal; overflow-wrap: anywhere; text-wrap: balance; text-align: center; padding-block: .6rem; }
 
 /* text wrap (owner's saved list 13, 19 Dec): headlines balance, paragraphs avoid a lone last word */
-h1, h2, h3, h4, [class*="__h"], .ps__title, .dv-hero__tagline, .dv-rcard__txt strong, .lcard__plot, .dv-close__h, .item > strong { text-wrap: balance; }
+h1, h2, h3, h4, [class*="__h"], .ps__title, .dv-hero__tagline, .lcard__plot, .dv-close__h, .item > strong { text-wrap: balance; }
 li, dd, figcaption, .lead, .muted, .dv-cap, .ps__text, .lcard__area, .pcard p { text-wrap: pretty; }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
@@ -1445,16 +1363,16 @@ li, dd, figcaption, .lead, .muted, .dv-cap, .ps__text, .lcard__area, .pcard p { 
 @keyframes pill-tick { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 /* shimmer: a soft-edged sweep across the offer tags now and then */
 @media (prefers-reduced-motion: no-preference) {
-  .dv-rcard__tag, [data-offer] { background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .42) 50%, transparent 70%); background-size: 260% 100%; background-repeat: no-repeat; background-position: 140% 0; animation: tag-shimmer 5s var(--ease-in-out) 1.5s infinite; }
+  [data-offer] { background-image: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / .42) 50%, transparent 70%); background-size: 260% 100%; background-repeat: no-repeat; background-position: 140% 0; animation: tag-shimmer 5s var(--ease-in-out) 1.5s infinite; }
 }
 @keyframes tag-shimmer { 0%, 60% { background-position: 140% 0; } 100% { background-position: -40% 0; } }
 /* tiny phones: let the buttons wrap rather than push the page wider */
 @media (max-width: 340px) { .btn { white-space: normal; text-wrap: balance; text-align: center; padding-block: .6rem; } }
 
 /* hover (owner's taste test, 19 Dec): 2% growth over about 200ms at most, never bigger or slower */
-.pcard__photo img, .film img, .gallery figure img, .lcard__photo img, .mg__tile img, .dv-tile img { transition-duration: 200ms; }
+.pcard__photo img, .film img, .gallery figure img, .lcard__photo img, .mg__tile img { transition-duration: 200ms; }
 @media (hover: hover) and (pointer: fine) {
-  .pcard:hover .pcard__photo img, .film:hover img, .gallery figure:hover img, .lcard:hover .lcard__photo img, .mg__tile:hover img, .dv-tile:hover img { transform: scale(1.02); }
+  .pcard:hover .pcard__photo img, .film:hover img, .gallery figure:hover img, .lcard:hover .lcard__photo img, .mg__tile:hover img { transform: scale(1.02); }
   .film:hover .film__play { transform: scale(1.02); }
 }
 /* tap targets (owner's list of 20 animation tips, 19 Dec): at least 44px, with invisible padding where the look must not change */
@@ -1467,7 +1385,7 @@ li, dd, figcaption, .lead, .muted, .dv-cap, .ps__text, .lcard__area, .pcard p { 
 
 /* niche details (owner's list of 20, 19 Dec): a calm colour behind photos while they load; continuous corners where the browser has them; drag-to-close photo on phones */
 .pcard__photo, .lcard__photo, .gallery figure, .sheet__media, .film { background: var(--stone-2); }
-@supports (corner-shape: squircle) { .pcard, .lcard, .sheet__card, .dv-rcard a, .panel, .dv-tile, .gallery figure { corner-shape: squircle; } }
+@supports (corner-shape: squircle) { .pcard, .lcard, .sheet__card, .panel, .gallery figure { corner-shape: squircle; } }
 
 /* phones: even button rows, no lone button on its own line (rounded and light pass, 31 Dec) */
 @media (max-width: 520px) {

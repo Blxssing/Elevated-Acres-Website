@@ -15,6 +15,8 @@ Shared memory for every Claude session that works on this site. Read it first, a
 
 - 1 Jan 2027 scroll hint (branch `claude/hint-0101`, not live until the owner says yes): a "Scroll down" button on long pages (`src/components/ScrollHint.tsx`), with one small peek after 5 seconds.
 
+- 2 Jan 2027 scroll introduction (branch `claude/tour-0102`, not live until the owner says yes): straight after the home hero, six chapters open one by one as the visitor scrolls (plots on sale, Bahati, Mwariki C, visit the land, buy safely, buying from abroad), each with a "Tap to see" button. It replaces the plot reel and the "Our projects" mosaic. Chapters and words: `scripts/site/tour.mjs`; look and motion: `src/app/(site)/tour.css` (CSS scroll timelines, no JavaScript; a still version for reduced motion, short screens and older browsers).
+
 ## Facts from the owner (the only facts the site may use)
 
 - **Society:** Elevated Acres Housing Co-operative Society, Reg. CS/28660. "Transforming lives since 2023". It is 2023, not 2013 (the owner corrected this).
