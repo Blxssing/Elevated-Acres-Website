@@ -1,0 +1,11 @@
+# Used by Cloudflare only. Vercel takes its headers from vercel.json.
+/v2/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/brand/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=2592000
+
+# Keep the test address out of Google.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
