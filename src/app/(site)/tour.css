@@ -1,0 +1,77 @@
+/* The scroll introduction on the home page (markup and chapters: scripts/site/tour.mjs).
+   Base rules are the still version: every chapter laid out, photos open. Browsers with CSS scroll
+   timelines get tall chapters with a sticky stage, and the scroll position opens and closes the photos. */
+.tour { background: #fff; }
+.tour__stage { padding-block: clamp(2.5rem, 6vw, 4.5rem); overflow-x: clip; }
+.tour__in { display: flex; flex-direction: column; gap: clamp(.9rem, 2.6svh, 2rem); }
+.tour__copy { display: grid; gap: clamp(.5rem, 1.4svh, 1.1rem); align-content: start; }
+.tour__meta { display: flex; align-items: center; gap: .85rem; max-width: none; font-size: .875rem; line-height: 1.3; font-weight: 500; color: var(--dv-muted); white-space: nowrap; }
+.tour__line { flex: 1; max-width: 11rem; height: 2px; border-radius: 2px; background: var(--stone-2); overflow: hidden; }
+.tour__line i { display: block; height: 100%; background: var(--maroon); transform: scaleX(var(--to)); transform-origin: left; }
+.tour__more { display: inline-flex; align-items: center; gap: .3rem; margin-left: auto; }
+.tour__more .icon { width: 1rem; height: 1rem; }
+.tour h2 { font-size: clamp(2rem, 9.4vw, 4.5rem); line-height: .98; }
+.tour__text { max-width: 34rem; font-size: clamp(1rem, 1.35vw, 1.1875rem); line-height: 1.5; color: var(--dv-muted); }
+.tour__act .dv-btn { white-space: nowrap; }
+
+/* the photos: a 100 x 70 canvas, --u is one unit of it */
+.tour__deck { display: block; width: 100%; aspect-ratio: 100 / 70; container-type: size; border-radius: var(--r-card); }
+.tour__canvas { --u: min(1cqw, calc(100cqh / 70)); position: relative; display: block; width: 100%; height: 100%; }
+.tour__card {
+  position: absolute; left: calc(50% - var(--w) * var(--u) / 2); top: calc(50% - var(--h) * var(--u) / 2);
+  width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); overflow: hidden; border-radius: clamp(16px, calc(3 * var(--u)), var(--r-card));
+  background: var(--stone-2); box-shadow: 0 0 0 1px rgb(20 20 20 / .1), 0 18px 34px -18px rgb(40 30 20 / .5);
+  transform: translate(calc(var(--x) * var(--u)), calc(var(--y) * var(--u))) rotate(var(--r));
+}
+.tour__card img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); } /* trims the dark line some drone frames have along the top */
+.tour__cap { position: absolute; inset: auto 0 0; display: grid; padding: 2.2rem .75rem .6rem; color: #fff; font-size: .8125rem; line-height: 1.3;
+  background: linear-gradient(to top, rgb(0 0 0 / .82) 45%, rgb(0 0 0 / .5) 72%, transparent); }
+.tour__cap b { font-size: clamp(1rem, calc(3.4 * var(--u)), 1.375rem); font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.tour__note { position: absolute; left: .6rem; bottom: .6rem; padding: .25rem .65rem; border-radius: 999px; background: #fff; color: var(--dv-ink); font-size: .8125rem; font-weight: 500; line-height: 1.4; }
+.tour__tap { position: absolute; left: 50%; top: 50%; padding: .4rem .8rem; border-radius: 999px; background: var(--maroon); color: #fff; font-size: .875rem; font-weight: 500; line-height: 1.3; white-space: nowrap;
+  box-shadow: 0 0 0 2px #fff, 0 8px 18px -8px rgb(40 20 10 / .6); transform-origin: 1.1rem 100%;
+  transform: translate(calc(var(--x) * var(--u) - 50%), calc(var(--y) * var(--u) - 50%)); }
+.tour__tap::after { content: ""; position: absolute; left: 1.1rem; bottom: -4px; width: 11px; height: 11px; background: inherit; border-radius: 0 0 3px; transform: rotate(45deg); z-index: -1; }
+@media (hover: hover) and (pointer: fine) { .tour__deck:hover ~ .tour__act .dv-btn { background: #e0c784; } .tour__deck:hover ~ .tour__act .dv-btn svg { transform: translate(2px, -2px); } }
+
+@media (max-width: 380px) { .tour__cap { font-size: .75rem; padding-inline: .6rem .4rem; } .tour__tap { font-size: .8125rem; padding: .3rem .7rem; } }
+
+/* laptop: words on one side, photos on the other, sides swap each chapter */
+@media (min-width: 900px) {
+  .tour__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-areas: "copy deck" "act deck"; column-gap: clamp(2.5rem, 5vw, 5.5rem); row-gap: 1.75rem; }
+  .tour__ch--flip .tour__in { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-areas: "deck copy" "deck act"; }
+  .tour__copy { grid-area: copy; align-self: end; gap: 1.25rem; }
+  .tour__act { grid-area: act; align-self: start; }
+  .tour__deck { grid-area: deck; align-self: center; }
+  .tour h2 { font-size: clamp(2.5rem, 5vw, 5.25rem); }
+}
+@media (min-width: 1600px) { .tour .wrap { max-width: min(96rem, 92vw); } }
+
+@supports (animation-timeline: view()) and (animation-range: contain 0% contain 100%) {
+  /* short screens (a phone on its side) keep the still version, where nothing has to fit one screen */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+    .tour__ch { height: 170vh; view-timeline: --tour block; }
+    .tour__stage { position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); padding-block: 1.25rem 88px; }
+    .tour__in { height: 100%; justify-content: center; }
+    .tour__deck { flex: 0 1 auto; min-height: 0; }
+
+    .tour__card { animation: tour-open linear both, tour-gather linear forwards; animation-timeline: --tour;
+      animation-range: entry 78% contain calc(24% + var(--i) * 3%), contain calc(80% + var(--i) * 1.5%) contain 100%; }
+    .tour__word { animation: tour-word linear both; animation-timeline: --tour; animation-range: entry calc(50% + var(--i) * 12%) entry calc(74% + var(--i) * 12%); }
+    .tour__tap { animation: tour-tap linear both, tour-tap-out linear forwards; animation-timeline: --tour; animation-range: contain 26% contain 34%, contain 78% contain 83%; }
+    .tour__line i { animation: tour-line linear both; animation-timeline: --tour; animation-range: contain 0% contain 100%; }
+    .tour__more .icon { animation: tour-bob 1.8s ease-in-out infinite; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 540px) and (max-width: 767px) {
+    .tour__stage { padding-block: .75rem calc(92px + env(safe-area-inset-bottom)); }
+  }
+}
+
+/* closed: one neat pile in the middle of the photo area */
+@keyframes tour-open { from { transform: rotate(calc(var(--i) * 5deg - 8deg)) scale(.8); animation-timing-function: cubic-bezier(.45, 0, .2, 1); } }
+@keyframes tour-gather { from { animation-timing-function: cubic-bezier(.45, 0, .2, 1); } to { transform: rotate(calc(var(--i) * 5deg - 8deg)) scale(.8); } }
+@keyframes tour-word { from { opacity: .25; } }
+@keyframes tour-tap { from { opacity: 0; transform: translate(calc(var(--x) * var(--u) - 50%), calc(var(--y) * var(--u) - 50%)) scale(.6); animation-timing-function: ease-out; } }
+@keyframes tour-tap-out { to { opacity: 0; } }
+@keyframes tour-line { from { transform: scaleX(var(--from)); } }
+@keyframes tour-bob { 50% { transform: translateY(3px); } }

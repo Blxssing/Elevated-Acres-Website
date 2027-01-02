@@ -6,6 +6,7 @@ import { businessId, homeDescription, ldJson, siteUrl } from "@/content/seo";
 import { SiteMotion } from "./SiteMotion";
 import "lenis/dist/lenis.css";
 import "./site.css";
+import "./tour.css";
 
 // Root layout of the redesigned pages (Home, Projects, Bahati Elevated Gardens), approved by
 // the owner on 8 Dec. It is separate from the older pages' layout in (legacy), so the two
