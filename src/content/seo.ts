@@ -15,7 +15,7 @@ export const businessId = `${siteUrl}/#business`;
 
 // The homepage's description, also the default for any page that sets none.
 export const homeDescription =
-  "Ready-title 50 × 100 ft plots for sale in Nakuru at Bahati Elevated Gardens and Mwariki C. Free site visits. Ask on WhatsApp: 0705 563 546.";
+  "Ready-title 50 × 100 ft plots on sale in Nakuru at Bahati Elevated Gardens and Mwariki C. Free site visits. Ask on WhatsApp: 0705 563 546.";
 
 // The picture WhatsApp, Facebook and X show with a shared link: the society's own photos, 1200 x 630.
 const shareImages = {

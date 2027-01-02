@@ -6,7 +6,7 @@ import { siteUrl } from "@/content/seo";
 export const dynamic = "force-static";
 
 // The date the pages last changed: bump it when the site's content changes.
-const lastModified = new Date("2026-12-31");
+const lastModified = new Date("2027-01-01");
 
 const pages: { path: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },

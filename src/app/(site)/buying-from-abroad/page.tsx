@@ -7,7 +7,7 @@ import { pages } from "../pages.generated";
 const page = {
   path: "/buying-from-abroad",
   title: pages.abroad.title,
-  description: "Buy a plot at Bahati Elevated Gardens from abroad: a live video walk of the plot, free site visits for someone you trust, and documents checked before you pay.",
+  description: "Buy a plot at Bahati Elevated Gardens or Mwariki C from abroad: a live video walk, free site visits for someone you trust, and documents checked before you pay.",
 };
 
 export const metadata: Metadata = pageMetadata(page);

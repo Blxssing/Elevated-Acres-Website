@@ -22,14 +22,14 @@ Cash prices as updated on 1 Jan 2027; the plots page has the current ones. Insta
 
 ## Buying
 
-- Free site visits run Monday to Saturday, with free transport from the Nakuru office.
+- Free site visits run Monday to Saturday. Transport from the Nakuru office is free for Bahati Elevated Gardens, not for Mwariki C.
 - Buyers who live abroad can see a plot live on a WhatsApp video call.
 - Before paying, buyers can ask for the title for the exact plot, the survey plan, the society's certificate of registration, and the price and payment terms in writing, and should run their own official title search.
 
 ## Pages
 
 - [Home](https://elevated-acres.vercel.app/)
-- [Plots for sale](https://elevated-acres.vercel.app/plots-for-sale): every plot on sale, with prices
+- [Plots on sale](https://elevated-acres.vercel.app/plots-for-sale): every plot on sale, with prices
 - [Projects](https://elevated-acres.vercel.app/projects)
 - [Bahati Elevated Gardens](https://elevated-acres.vercel.app/bahati-elevated-gardens)
 - [Mwariki C](https://elevated-acres.vercel.app/mwariki-c)

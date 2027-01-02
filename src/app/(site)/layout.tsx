@@ -1,3 +1,4 @@
+import ScrollHint from "@/components/ScrollHint";
 import type { Metadata, Viewport } from "next";
 import { Allura, Inter, Inter_Tight, Oswald, Playfair_Display } from "next/font/google";
 import { site } from "@/content/site";
@@ -5,6 +6,7 @@ import { businessId, homeDescription, ldJson, siteUrl } from "@/content/seo";
 import { SiteMotion } from "./SiteMotion";
 import "lenis/dist/lenis.css";
 import "./site.css";
+import "./tour.css";
 
 // Root layout of the redesigned pages (Home, Projects, Bahati Elevated Gardens), approved by
 // the owner on 8 Dec. It is separate from the older pages' layout in (legacy), so the two
@@ -87,6 +89,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <ScrollHint />
         <SiteMotion />
       </body>
     </html>
